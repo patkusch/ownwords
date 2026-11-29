@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Callable
 
-from . import plain, quirks, tells
+from . import added, plain, quirks, tells
 from .cli import PLAIN, check
 
 PAGE = Path(__file__).with_name("web.html")
@@ -53,11 +53,9 @@ FIX = """A check compared your rewrite with the original draft and found these p
 Put back what went missing and take out what appeared. Change nothing else. Reply with the full corrected text only."""
 
 
-POLISH = """Your rewrite kept every fact. These phrases are still in it:
+POLISH = """
 
-{phrases}
-
-Cut each phrase, or say it in plain words. If a sentence says nothing once its phrase is gone, cut the sentence. Do not touch any number, name, date, quotation or link. Reply with the full text only."""
+Cut each phrase, or say it in plain words. If a sentence says nothing once its phrase is gone, cut the sentence."""
 
 
 class ModelError(Exception):
@@ -130,8 +128,10 @@ def leftovers(text: str) -> list[str]:
     return list(dict.fromkeys(found))[:25]
 
 
-def _weight(text: str) -> float:
-    return tells.score(text)["per_1000_words"] + plain.measure(text)["heavy_per_1000_words"]
+def _weight(before: str, after: str) -> float:
+    """Lower is better: fewer stock phrases, heavy words and new sentences."""
+    return (tells.score(after)["per_1000_words"] + plain.measure(after)["heavy_per_1000_words"]
+            + 50 * len(added.new_sentences(before, after)))
 
 
 def rewrite(text: str, send: Callable[[list[dict]], str], slips: bool = False) -> dict:
@@ -149,7 +149,8 @@ def rewrite(text: str, send: Callable[[list[dict]], str], slips: bool = False) -
             raise ModelError("The model gave an empty answer.")
         result = check(text, reply)
         better = (best is None or len(result["fail"]) < len(best_result["fail"])
-                  or (len(result["fail"]) == len(best_result["fail"]) and _weight(reply) < _weight(best)))
+                  or (len(result["fail"]) == len(best_result["fail"])
+                      and _weight(text, reply) < _weight(text, best)))
         if better:
             best, best_result = reply, result
         if result["fail"]:
@@ -158,11 +159,17 @@ def rewrite(text: str, send: Callable[[list[dict]], str], slips: bool = False) -
             problems = "\n".join(f"- {PLAIN.get(f['kind'], f['kind'])}: {f['detail']}" for f in result["fail"])
             ask = FIX.format(problems=problems)
         else:
-            still = leftovers(reply)
-            if polished or not still:
+            still, new = leftovers(reply), added.new_sentences(text, reply)
+            if polished or not (still or new):
                 break
-            polished = True     # one more pass for stock phrases, kept only if the lock still passes
-            ask = POLISH.format(phrases="\n".join("- " + s for s in still))
+            polished = True     # one more pass, kept only if the lock still passes
+            ask = "Your rewrite kept every fact."
+            if still:
+                ask += " These phrases are still in it:\n\n" + "\n".join("- " + s for s in still) + POLISH
+            if new:
+                ask += ("\n\nThese sentences say something the draft did not say:\n\n"
+                        + "\n".join("- " + s for s in new) + "\n\nCut each one, unless the draft says the same thing in other words.")
+            ask += "\n\nDo not touch any number, name, date, quotation or link. Reply with the full text only."
         messages += [{"role": "assistant", "content": reply}, {"role": "user", "content": ask}]
     out = checked(text, best)
     out.update({"rewrite": best, "tries": tries, "slips": [], "with_slips": None})

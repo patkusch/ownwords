@@ -26,6 +26,7 @@ The lock compares the original with the rewrite. It reports each of these if it 
 - The text got more than a fifth longer.
 - More than half the words are gone.
 - There are noticeably more sentences than before.
+- A sentence in the rewrite uses words the original did not. It may be new, so a person should look.
 
 ## What comes back
 
@@ -35,4 +36,4 @@ The report also says whether the rewrite came out plainer or heavier. That is a 
 
 ## What it does not check
 
-It does not understand meaning. The blind spots are measured in the [README](../README.md#what-the-checker-catches).
+It does not understand meaning. The blind spots are measured in the [results page](RESULTS.md#what-it-does-not-catch).

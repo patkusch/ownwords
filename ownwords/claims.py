@@ -120,4 +120,7 @@ def compare(before: str, after: str) -> list[dict]:
     if sent_b > sent_a * 1.34 + 1:
         findings.append({"level": "review", "kind": "sentences-added",
                          "detail": f"{sent_a} before, {sent_b} after"})
+    from . import added
+    for sentence in added.new_sentences(before, after)[:5]:
+        findings.append({"level": "review", "kind": "sentence-new", "detail": f'"{sentence}"'})
     return findings

@@ -6,6 +6,9 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ### 2026-11-29
 
+- The check now points at sentences in a rewrite that use words the original did not. It notices 27 of 32 planted empty sentences, up from none.
+- The browser page asks the model to cut any sentence it added.
+- The README is shorter. The measurements moved to `docs/RESULTS.md`.
 - Added a page for your browser: `ownwords web`. Paste text, get a rewrite, and see the check beside it. The text stays on your computer.
 - The page can also check a rewrite you already have, with no model needed.
 

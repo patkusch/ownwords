@@ -38,6 +38,7 @@ PLAIN = {
     "text-grew": "The text got more than a fifth longer",
     "text-halved": "More than half the words are gone",
     "sentences-added": "There are noticeably more sentences than before",
+    "sentence-new": "A sentence uses words the original did not, so it may be new",
 }
 
 

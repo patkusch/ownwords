@@ -115,6 +115,8 @@ python3 <this skill's folder>/scripts/ownwords check original.txt rewrite.txt
 - **FAIL:** something that must not change has changed. Fix the rewrite and run the check again. Do not hand over a failing rewrite.
 - **REVIEW:** no fact changed, but the script saw something worth a look, such as much shorter text. Check each point. Fix it, or keep it and tell the person.
 
+If the check says a sentence may be new, compare it with the original. Cut it unless the original says the same thing in other words.
+
 A comment tacked on the end of a sentence sometimes carries a real claim, such as a cause. Keep the claim as a plain clause. Do not cut it.
 
 If the original holds a mistake of its own, such as two dates that disagree or a repeated word, do not fix a fact yourself. Keep it, and ask the person. A plainly repeated word may be fixed, and you say so.

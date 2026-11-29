@@ -276,6 +276,31 @@ class CommandLine(unittest.TestCase):
         self.assertIn("do_not_enforce", json.loads(self.run_cli("tells", "--json").stdout))
 
 
+class Added(unittest.TestCase):
+    BEFORE = ("The pilot ran across 12 clinics. In order to facilitate this, the team utilized a scheduling tool. "
+              "Wait times may have fallen by 15%.")
+
+    def kinds(self, after):
+        return [f for f in check(self.BEFORE, after)["review"] if f["kind"] == "sentence-new"]
+
+    def test_a_sentence_from_nowhere_is_a_point_to_review(self):
+        found = self.kinds("The pilot ran across 12 clinics. The team used a scheduling tool. It helped them. "
+                           "Wait times may have fallen by 15%.")
+        self.assertEqual([f["detail"] for f in found], ['"It helped them."'])
+
+    def test_rewording_is_not_reported(self):
+        self.assertEqual(self.kinds("The pilot ran in 12 clinics. The team used a tool for scheduling. "
+                                    "Wait times may have fallen by 15%."), [])
+
+    def test_same_text_reports_nothing(self):
+        self.assertEqual(self.kinds(self.BEFORE), [])
+
+    def test_a_dot_inside_a_number_does_not_split_a_sentence(self):
+        from ownwords import added
+        self.assertEqual(added.new_sentences("The work cost €2.4m and version v0.3 shipped.",
+                                             "Version v0.3 shipped. The work cost €2.4m."), [])
+
+
 class Web(unittest.TestCase):
     """The browser page, with a stand-in for the model so no model is needed."""
 
@@ -351,6 +376,12 @@ class Web(unittest.TestCase):
         self.assertEqual(asked["rewrite"], long_good)
         self.assertTrue(asked["slips"])
         self.assertNotEqual(asked["with_slips"], long_good)
+
+    def test_model_is_asked_to_cut_a_sentence_it_added(self):
+        self.start([self.GOOD + " This matters a great deal to everyone involved.", self.GOOD])
+        data = json.loads(self.call("/api/rewrite", {"text": self.DRAFT})[1])
+        self.assertEqual((data["verdict"], data["tries"], data["rewrite"]), ("pass", 2, self.GOOD))
+        self.assertIn("This matters a great deal", self.asked[1][-1]["content"])
 
     def test_check_only(self):
         self.start([self.GOOD])
