@@ -1,18 +1,53 @@
-# ownwords
+<h1 align="center">ownwords</h1>
 
-[![tests](https://github.com/patkusch/ownwords/actions/workflows/tests.yml/badge.svg)](https://github.com/patkusch/ownwords/actions/workflows/tests.yml)
+<p align="center"><b>Make machine-sounding text read like a person wrote it.<br>Without changing a single fact.</b></p>
 
-**Make machine-sounding text read like a person wrote it, without changing what it says.**
+<p align="center">
+  <a href="https://github.com/patkusch/ownwords/actions/workflows/tests.yml"><img src="https://github.com/patkusch/ownwords/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python 3.10 or newer">
+  <img src="https://img.shields.io/badge/installs-nothing-brightgreen" alt="Nothing to install">
+  <img src="https://img.shields.io/badge/licence-MIT-lightgrey" alt="MIT licence">
+</p>
 
-Paste in a stiff draft. Get back a plainer one. A check then proves that no number, name, date, quotation, link or claim changed.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/rewrite-dark.png">
+    <img src="docs/img/rewrite-light.png" alt="The ownwords page. A stiff draft on the left, a plainer rewrite on the right, and a green banner saying every number, date, name, link, quotation and word of doubt is still there." width="900">
+  </picture>
+</p>
+
+<p align="center"><i>A real run on a local model. Nothing left the computer.</i></p>
+
+## Before and after
+
+A piece of the run above:
+
+> **Before.** It is important to note that the pilot ran from 3 March 2025 to June 2025 across 12 clinics, serving as a testament to the team's dedication. About 1,200 patients took part, and wait times may have fallen by 15%, highlighting the need for further work.
+
+> **After.** The pilot ran from 3 March 2025 to June 2025 across 12 clinics. About 1,200 patients took part, and wait times may have fallen by 15%.
+
+The padding is gone. "About" and "may" are still there, because they are part of the claim.
 
 ## What it does
 
 - **Cuts the padding.** Sentences that say nothing go. Heavy words become everyday words.
-- **Keeps your facts.** If "about 1,200" became "1,300", or "may" became "will", the rewrite fails and is fixed before you see it.
+- **Keeps your facts.** Every rewrite is checked. If a number, name, date, quotation, link or claim changed, it fails.
 - **Stays on your computer.** The check sends your text nowhere.
 
 It does not help text get past AI detectors, and it is not meant to.
+
+## It catches what other tools let through
+
+Most rewriting tools hand back whatever the model wrote. This one checks it first.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/failed-dark.png">
+    <img src="docs/img/failed-light.png" alt="The ownwords page showing a failed check. A red banner says do not use this rewrite, and a list shows a changed number, a changed quotation and two removed words of doubt." width="900">
+  </picture>
+</p>
+
+Here "about 1,200" became "1,300", "may have fallen" became "fell", and a quotation was changed. The page lists each one.
 
 ## Use it in your browser
 
