@@ -12,7 +12,7 @@
 | Finding | One thing the checker noticed, such as "a number is missing". |
 | Waiver | Accepting one kind of finding as a false alarm, with a stated reason. The reason is printed in the report. |
 | False alarm | The checker failed a rewrite that changed nothing in meaning. |
-| Blind spot | A kind of change the checker is known to miss. They are listed in the README. |
+| Blind spot | A kind of change the checker is known to miss. They are listed on the [results page](RESULTS.md). |
 | Slip | A small mistake added on purpose, such as a typo. Only added when asked for. |
 | Human habit | A way people really write, such as contractions and uneven sentences. |
 | Heavy word | A long or formal word with an everyday word that says the same thing. |
