@@ -16,7 +16,7 @@ Yes. Give it any original and any rewrite, whoever or whatever wrote them.
 That is a false alarm. Run the check again with `--waive` and a reason. The reason is printed in the report, so nothing is hidden. Please also open an issue so the false alarm can be fixed.
 
 **The checker passed a rewrite that changed something. How?**
-It compares key items, not meaning. It misses two numbers swapped with each other, and a fact moved onto the wrong subject. The README lists what it misses and how often. Read the rewrite once yourself.
+It compares key items, not meaning. It misses two numbers swapped with each other, and a fact moved onto the wrong subject. The [results page](RESULTS.md) lists what it misses and how often. Read the rewrite once yourself.
 
 **Does it work in other languages?**
 Partly. Numbers, links and quotations are checked in any language. The signs of machine drafting are English only.
