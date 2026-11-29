@@ -5,6 +5,7 @@
   ownwords tells                list the signs, their sources and check dates
   ownwords kept REWRITE FINAL   record what the person changed in a rewrite
   ownwords quirks FILE          add a few small human slips, never to a fact
+  ownwords web                  open a page in your browser: paste text, get a rewrite
 """
 from __future__ import annotations
 
@@ -157,7 +158,21 @@ def main(argv: list[str] | None = None) -> int:
     p_quirks.add_argument("--every", type=int, default=90, metavar="WORDS",
                           help="roughly one slip per this many words (default 90)")
 
+    p_web = sub.add_parser("web", help="open a page in your browser: paste text, get a rewrite")
+    p_web.add_argument("--port", type=int, default=8787)
+    p_web.add_argument("--model", default="gemma3:12b", help="the local model that writes the rewrite")
+    p_web.add_argument("--ollama", default="http://127.0.0.1:11434", metavar="URL",
+                       help="where the local model answers")
+
     args = parser.parse_args(argv)
+
+    if args.command == "web":
+        from . import web
+        try:
+            return web.run(args.port, args.model, args.ollama)
+        except OSError as error:
+            print(f"Could not open the page on port {args.port}: {error}", file=sys.stderr)
+            return EXIT_USAGE
 
     if args.command == "quirks":
         try:

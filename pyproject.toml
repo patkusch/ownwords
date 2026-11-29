@@ -31,4 +31,4 @@ ownwords = "ownwords.cli:main"
 packages = ["ownwords"]
 
 [tool.setuptools.package-data]
-ownwords = ["tells.json"]
+ownwords = ["tells.json", "web.html"]

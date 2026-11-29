@@ -276,5 +276,104 @@ class CommandLine(unittest.TestCase):
         self.assertIn("do_not_enforce", json.loads(self.run_cli("tells", "--json").stdout))
 
 
+class Web(unittest.TestCase):
+    """The browser page, with a stand-in for the model so no model is needed."""
+
+    DRAFT = "The pilot may cut costs by about 12% in 2024. It serves as a testament to teamwork."
+    GOOD = "The pilot may cut costs by about 12% in 2024."
+    BAD = "The pilot will cut costs by 15% in 2024."
+
+    def start(self, replies):
+        import threading
+        from ownwords import web
+        self.asked = []
+
+        def send(messages):
+            self.asked.append(messages)
+            reply = replies[min(len(self.asked), len(replies)) - 1]
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+
+        server = web.serve(0, send, lambda: {"model": "stand-in", "running": True, "has_model": True})
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        self.base = f"http://127.0.0.1:{server.server_address[1]}"
+
+    def call(self, path, body=None, headers=None):
+        import urllib.error
+        import urllib.request
+        data = json.dumps(body).encode() if body is not None else None
+        head = {"Content-Type": "application/json"} if body is not None else {}
+        head.update(headers or {})
+        try:
+            with urllib.request.urlopen(urllib.request.Request(self.base + path, data, head), timeout=10) as r:
+                return r.status, r.read().decode()
+        except urllib.error.HTTPError as error:
+            with error:
+                return error.code, error.read().decode()
+
+    def test_page_and_status(self):
+        self.start([self.GOOD])
+        code, page = self.call("/")
+        self.assertEqual(code, 200)
+        self.assertIn("Rewrite my text", page)
+        self.assertTrue(json.loads(self.call("/api/status")[1])["running"])
+
+    def test_good_rewrite_passes_first_time(self):
+        self.start([self.GOOD])
+        code, body = self.call("/api/rewrite", {"text": self.DRAFT})
+        data = json.loads(body)
+        self.assertEqual((code, data["verdict"], data["tries"]), (200, "pass", 1))
+        self.assertEqual(data["rewrite"], self.GOOD)
+        self.assertLess(data["after"]["words"], data["before"]["words"])
+
+    def test_model_is_told_what_it_changed_and_fixes_it(self):
+        self.start(["Sure, here is the rewrite:\n" + self.BAD, self.GOOD])
+        data = json.loads(self.call("/api/rewrite", {"text": self.DRAFT})[1])
+        self.assertEqual((data["verdict"], data["tries"], data["rewrite"]), ("pass", 2, self.GOOD))
+        self.assertIn("12", self.asked[1][-1]["content"])
+
+    def test_a_rewrite_that_stays_wrong_is_shown_as_failed(self):
+        self.start([self.BAD])
+        data = json.loads(self.call("/api/rewrite", {"text": self.DRAFT})[1])
+        self.assertEqual((data["verdict"], data["tries"]), ("fail", 3))
+        self.assertTrue(any(f["kind"] == "number-lost" for f in data["findings"]))
+
+    def test_slips_only_when_asked_and_clean_copy_is_kept(self):
+        long_draft = " ".join([self.DRAFT] + ["We think the team definitely received their separate budget because it was necessary."] * 12)
+        long_good = long_draft.replace(" It serves as a testament to teamwork.", "")
+        self.start([long_good])
+        plain_run = json.loads(self.call("/api/rewrite", {"text": long_draft})[1])
+        self.assertIsNone(plain_run["with_slips"])
+        asked = json.loads(self.call("/api/rewrite", {"text": long_draft, "slips": True})[1])
+        self.assertEqual(asked["rewrite"], long_good)
+        self.assertTrue(asked["slips"])
+        self.assertNotEqual(asked["with_slips"], long_good)
+
+    def test_check_only(self):
+        self.start([self.GOOD])
+        code, body = self.call("/api/check", {"before": self.DRAFT, "after": self.BAD})
+        self.assertEqual((code, json.loads(body)["verdict"]), (200, "fail"))
+        self.assertEqual(self.asked, [])
+
+    def test_refuses_what_it_should(self):
+        from ownwords import web
+        self.start([web.ModelError("down")])
+        self.assertEqual(self.call("/api/rewrite", {"text": "  "})[0], 400)
+        self.assertEqual(self.call("/api/rewrite", {"text": "x" * (web.MOST_CHARACTERS + 1)})[0], 413)
+        self.assertEqual(self.call("/api/rewrite", {"text": self.DRAFT})[0], 503)
+        self.assertEqual(self.call("/api/rewrite", {"text": self.DRAFT}, {"Content-Type": "text/plain"})[0], 415)
+        self.assertEqual(self.call("/api/check", {"before": "a", "after": "b"}, {"Origin": "https://example.com"})[0], 403)
+        self.assertEqual(self.call("/", headers={"Host": "example.com"})[0], 403)
+
+    def test_tidy_drops_wrapping_only(self):
+        from ownwords import web
+        self.assertEqual(web.tidy("Here's the rewrite:\nPlain text."), "Plain text.")
+        self.assertEqual(web.tidy("```\nPlain text.\n```"), "Plain text.")
+        self.assertEqual(web.tidy("Sure: the team met.\nThen left."), "Sure: the team met.\nThen left.")
+
+
 if __name__ == "__main__":
     unittest.main()

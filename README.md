@@ -76,6 +76,25 @@ git clone https://github.com/patkusch/ownwords ~/.claude/skills/ownwords
 
 Then ask it to "humanize this", "make this sound less like AI", or "what makes this read as AI?".
 
+## Use it in a browser
+
+There is also a page where you paste text and get a rewrite back, with the check next to it.
+
+```bash
+python3 scripts/ownwords web
+```
+
+Then open http://127.0.0.1:8787 in your browser.
+
+- **Your text stays on your computer.** The page only answers on your own machine. The rewrite is written by a model that also runs on your machine, through [Ollama](https://ollama.com).
+- **Every rewrite goes through the lock.** If a number, name or word of doubt changed, the model is told what it changed and asked to put it back. If it still gets it wrong, the page says "Failed" in red and lists what changed.
+- **Leftover stock phrases get a second pass.** The page names the ones still in the rewrite and asks the model to cut them.
+- **No model? The second tab still works.** Paste an original and a rewrite from anywhere, and the page checks them.
+
+The page uses the model `gemma3:12b` unless you name another with `--model`. A smaller model is quicker but weaker. On one 94-word test paragraph, the 12B model removed every scored sign in 15 seconds. The 4B model kept three of them. That is one paragraph, not a measurement.
+
+The model can still add a short sentence of its own that carries no number or name, such as "It helped them." The lock does not catch that. Read the rewrite once before you use it.
+
 ## What the checker catches
 
 Each sample text was damaged in one known way, and the checker was asked whether anything changed. There are 32 sample texts: 16 machine drafts and 16 pieces of human writing from 2021.

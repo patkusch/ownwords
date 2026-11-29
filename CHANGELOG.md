@@ -4,6 +4,11 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ## Not yet released
 
+### 2026-11-29
+
+- Added a page for your browser: `ownwords web`. Paste text, get a rewrite, and see the check beside it. The text stays on your computer.
+- The page can also check a rewrite you already have, with no model needed.
+
 ### 2026-11-27
 
 - Added pages for common questions, what the lock checks, and the words the project uses.

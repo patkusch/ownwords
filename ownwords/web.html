@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ownwords</title>
+<style>
+  :root {
+    --bg: #faf8f4; --card: #ffffff; --ink: #1d1b18; --soft: #6b655c; --line: #e3ddd2;
+    --accent: #2f5d50; --accent-ink: #ffffff;
+    --pass: #1f6b3a; --pass-bg: #e6f3ea; --review: #7a5200; --review-bg: #fbf0d4;
+    --fail: #9b1c1c; --fail-bg: #fbe6e3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171614; --card: #201f1c; --ink: #ece8e1; --soft: #a39c90; --line: #35322d;
+      --accent: #7fc4ae; --accent-ink: #10201b;
+      --pass: #8fd6a6; --pass-bg: #18301f; --review: #f0cf7a; --review-bg: #33290f;
+      --fail: #f3a39b; --fail-bg: #3a1a17;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font: 600 28px/1.2 ui-serif, Georgia, serif; margin: 0 0 4px; }
+  .lede { color: var(--soft); margin: 0 0 20px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tabs button { background: none; border: 1px solid var(--line); color: var(--soft); padding: 8px 14px;
+                 border-radius: 999px; font: inherit; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px;
+          display: flex; flex-direction: column; min-width: 0; }
+  .card h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--soft);
+             margin: 0 0 8px; font-weight: 600; }
+  textarea, .out { width: 100%; min-height: 300px; resize: vertical; border: 1px solid var(--line);
+                   border-radius: 8px; padding: 12px; background: var(--bg); color: var(--ink);
+                   font: 15px/1.55 ui-serif, Georgia, serif; }
+  .out { white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto; }
+  .out.empty { color: var(--soft); font-family: inherit; }
+  textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row { display: flex; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+  .grow { flex: 1; }
+  .small { color: var(--soft); font-size: 13px; }
+  .go { background: var(--accent); color: var(--accent-ink); border: 0; padding: 10px 18px; border-radius: 8px;
+        font: 600 15px/1 inherit; cursor: pointer; }
+  .go[disabled] { opacity: .55; cursor: default; }
+  .plainbtn { background: none; border: 1px solid var(--line); color: var(--ink); padding: 7px 12px;
+              border-radius: 8px; font: inherit; font-size: 14px; cursor: pointer; }
+  label.tick { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--soft); }
+  .banner { border-radius: 10px; padding: 12px 14px; margin-top: 16px; font-weight: 600; }
+  .banner.pass { background: var(--pass-bg); color: var(--pass); }
+  .banner.review { background: var(--review-bg); color: var(--review); }
+  .banner.fail, .banner.error { background: var(--fail-bg); color: var(--fail); }
+  .banner.note { background: var(--review-bg); color: var(--review); font-weight: 400; }
+  .banner span { display: block; font-weight: 400; margin-top: 2px; }
+  .report { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .report { grid-template-columns: 1fr; } }
+  .report ul { margin: 0; padding-left: 18px; }
+  .report li { margin: 4px 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 999px; margin-right: 6px; }
+  .tag.fail { background: var(--fail-bg); color: var(--fail); }
+  .tag.review { background: var(--review-bg); color: var(--review); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); }
+  th { color: var(--soft); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  [hidden] { display: none !important; }
+  footer { margin-top: 28px; color: var(--soft); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ownwords</h1>
+  <p class="lede">Paste stiff, machine-sounding text. Get a plainer version, checked so that no fact or claim changed.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-rewrite" aria-selected="true" aria-controls="panel-rewrite">Rewrite my text</button>
+    <button role="tab" id="tab-check" aria-selected="false" aria-controls="panel-check">Check a rewrite I already have</button>
+  </div>
+
+  <div id="model-note" class="banner note" hidden></div>
+
+  <section id="panel-rewrite" role="tabpanel" aria-labelledby="tab-rewrite">
+    <div class="grid">
+      <div class="card">
+        <h2><label for="draft">Your text</label></h2>
+        <textarea id="draft" placeholder="Paste your text here." spellcheck="false"></textarea>
+        <div class="row">
+          <span class="small" id="draft-count">0 words</span>
+          <span class="grow"></span>
+          <label class="tick"><input type="checkbox" id="slips"> Add a few small typos</label>
+          <button class="go" id="go-rewrite">Rewrite</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Rewrite</h2>
+        <div class="out empty" id="result" aria-live="polite">The rewrite will appear here.</div>
+        <div class="row">
+          <span class="small" id="result-count"></span>
+          <span class="grow"></span>
+          <button class="plainbtn" id="show-slips" hidden>Show the version with typos</button>
+          <button class="plainbtn" id="copy" hidden>Copy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-check" role="tabpanel" aria-labelledby="tab-check" hidden>
+    <div class="grid">
+      <div class="card">
+        <h2><label for="before">The original</label></h2>
+        <textarea id="before" placeholder="Paste the original text here." spellcheck="false"></textarea>
+      </div>
+      <div class="card">
+        <h2><label for="after">The rewrite</label></h2>
+        <textarea id="after" placeholder="Paste the rewrite here." spellcheck="false"></textarea>
+        <div class="row"><span class="grow"></span><button class="go" id="go-check">Check it</button></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="banner" class="banner" hidden role="status"></div>
+
+  <div class="report" id="report" hidden>
+    <div class="card">
+      <h2>What the check found</h2>
+      <ul id="findings"></ul>
+    </div>
+    <div class="card">
+      <h2>Before and after</h2>
+      <table>
+        <thead><tr><th></th><th class="num">Before</th><th class="num">After</th></tr></thead>
+        <tbody id="numbers"></tbody>
+      </table>
+      <p class="small" id="signs"></p>
+    </div>
+  </div>
+
+  <footer>
+    Your text stays on this computer. The check compares numbers, dates, names, links, quotations and words of doubt.
+    It does not understand meaning, so read the rewrite once yourself. This does not hide that a text was machine-drafted and is not meant to.
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var clean = "", slipped = "", showing = "clean";
+
+  function words(text) { var m = text.trim().match(/\S+/g); return m ? m.length : 0; }
+  function plural(n, word) { return n.toLocaleString() + " " + word + (n === 1 ? "" : "s"); }
+
+  function tab(name) {
+    ["rewrite", "check"].forEach(function (key) {
+      $("tab-" + key).setAttribute("aria-selected", String(key === name));
+      $("panel-" + key).hidden = key !== name;
+    });
+    $("banner").hidden = true;
+    $("report").hidden = true;
+  }
+  $("tab-rewrite").onclick = function () { tab("rewrite"); };
+  $("tab-check").onclick = function () { tab("check"); };
+
+  $("draft").addEventListener("input", function () { $("draft-count").textContent = plural(words(this.value), "word"); });
+
+  function banner(kind, title, detail) {
+    var box = $("banner");
+    box.className = "banner " + kind;
+    box.textContent = title;
+    if (detail) { var extra = document.createElement("span"); extra.textContent = detail; box.appendChild(extra); }
+    box.hidden = false;
+  }
+
+  function post(path, body) {
+    return fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (response) {
+        return response.json().then(function (data) {
+          if (!response.ok) { throw new Error(data.error || "Something went wrong."); }
+          return data;
+        });
+      });
+  }
+
+  function row(label, before, after) {
+    var tr = document.createElement("tr");
+    [label, before, after].forEach(function (value, i) {
+      var td = document.createElement("td");
+      if (i) { td.className = "num"; }
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+    return tr;
+  }
+
+  function report(data, rewriting) {
+    var titles = {
+      pass: ["Passed.", "Every number, date, name, link, quotation and word of doubt is still there."],
+      review: ["Passed, with points to look at.", "No fact changed. Read the points below before you use it."],
+      fail: ["Failed. Do not use this rewrite as it is.", rewriting
+        ? "The model changed something it must not change, and did not put it back when asked. The problems are listed below."
+        : "The rewrite changed something it must not change. The problems are listed below."]
+    };
+    banner(data.verdict, titles[data.verdict][0], titles[data.verdict][1]);
+
+    var list = $("findings");
+    list.textContent = "";
+    data.findings.forEach(function (finding) {
+      var li = document.createElement("li"), tag = document.createElement("span");
+      tag.className = "tag " + finding.level;
+      tag.textContent = finding.level === "fail" ? "Must fix" : "Look at";
+      li.appendChild(tag);
+      li.appendChild(document.createTextNode(finding.plain + ": " + finding.detail));
+      list.appendChild(li);
+    });
+    data.plain_notes.forEach(function (note) {
+      var li = document.createElement("li");
+      li.textContent = note.charAt(0).toUpperCase() + note.slice(1) + ".";
+      list.appendChild(li);
+    });
+    if (rewriting && data.tries > 1) {
+      var li = document.createElement("li");
+      li.textContent = "The model was asked to look again. Tries: " + data.tries + ".";
+      list.appendChild(li);
+    }
+    (data.slips || []).forEach(function (slip) {
+      var li = document.createElement("li");
+      li.textContent = "Typo added on purpose: " + slip;
+      list.appendChild(li);
+    });
+    if (!list.children.length) {
+      var none = document.createElement("li");
+      none.textContent = "Nothing to report.";
+      list.appendChild(none);
+    }
+
+    var table = $("numbers");
+    table.textContent = "";
+    table.appendChild(row("Words", data.before.words.toLocaleString(), data.after.words.toLocaleString()));
+    table.appendChild(row("Words per sentence", data.before.words_per_sentence, data.after.words_per_sentence));
+    table.appendChild(row("Heavy words per 1,000 words", data.before.heavy_per_1000_words, data.after.heavy_per_1000_words));
+    table.appendChild(row("Signs of machine drafting, points per 1,000 words",
+                          data.before.points_per_1000_words, data.after.points_per_1000_words));
+    var left = data.after.signs.map(function (s) { return s.label + " (" + s.count + ")"; });
+    $("signs").textContent = left.length ? "Signs still in the rewrite: " + left.join(", ") + "."
+                                         : "No scored signs are left in the rewrite. The list of signs is short, so this is not proof of anything.";
+    $("report").hidden = false;
+  }
+
+  function show(which) {
+    showing = which;
+    var text = which === "slips" ? slipped : clean;
+    $("result").textContent = text;
+    $("result").classList.remove("empty");
+    $("result-count").textContent = plural(words(text), "word");
+    $("show-slips").textContent = which === "slips" ? "Show the clean version" : "Show the version with typos";
+  }
+  $("show-slips").onclick = function () { show(showing === "slips" ? "clean" : "slips"); };
+
+  $("copy").onclick = function () {
+    var button = this, text = showing === "slips" ? slipped : clean;
+    function done() { button.textContent = "Copied"; setTimeout(function () { button.textContent = "Copy"; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var area = document.createElement("textarea");
+      area.value = text; document.body.appendChild(area); area.select();
+      try { document.execCommand("copy"); done(); } catch (e) { /* the person can still select the text */ }
+      area.remove();
+    }
+  };
+
+  $("go-rewrite").onclick = function () {
+    var button = this, text = $("draft").value;
+    if (!text.trim()) { banner("error", "Paste some text first."); return; }
+    button.disabled = true; button.textContent = "Rewriting…";
+    $("report").hidden = true; $("copy").hidden = true; $("show-slips").hidden = true;
+    banner("note", "Working on it.", "A model on this computer is writing the rewrite. Longer texts take longer.");
+    post("/api/rewrite", { text: text, slips: $("slips").checked }).then(function (data) {
+      clean = data.rewrite; slipped = data.with_slips || "";
+      show(slipped ? "slips" : "clean");
+      $("copy").hidden = false;
+      $("show-slips").hidden = !slipped;
+      report(data, true);
+    }).catch(function (error) {
+      banner("error", error.message);
+    }).then(function () { button.disabled = false; button.textContent = "Rewrite"; });
+  };
+
+  $("go-check").onclick = function () {
+    var button = this;
+    button.disabled = true;
+    post("/api/check", { before: $("before").value, after: $("after").value }).then(function (data) {
+      report(data, false);
+    }).catch(function (error) {
+      $("report").hidden = true;
+      banner("error", error.message);
+    }).then(function () { button.disabled = false; });
+  };
+
+  fetch("/api/status").then(function (r) { return r.json(); }).then(function (state) {
+    var note = $("model-note");
+    if (!state.running) {
+      note.textContent = "The model on this computer is not running, so the page cannot write a rewrite yet. " +
+                         "You can still check a rewrite you already have.";
+      note.hidden = false;
+    } else if (!state.has_model) {
+      note.textContent = "The model \"" + state.model + "\" is not installed on this computer. " +
+                         "Start the page again with a model you have.";
+      note.hidden = false;
+    }
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
