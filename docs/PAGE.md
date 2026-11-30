@@ -38,7 +38,7 @@ A smaller model answers faster but leaves more stock phrases in. In one short te
 
 ## If something looks wrong
 
-- **"The model is not running."** Start Ollama, then reload the page.
+- **The page says the model is not running.** Start Ollama, then reload the page.
 - **The page did not change after an update.** Stop it and start it again.
 - **The rewrite takes a long time.** A paragraph takes about a quarter of a minute on the 12B model. Long text takes longer, and the page takes at most 20,000 characters.
 
