@@ -9,4 +9,6 @@
 | `make_ai_samples.py` | Wrote the machine drafts in `evals/ai`. Needs a local model. |
 | `fetch_human_samples.py` | Fetched the human samples in `evals/human` from Wikipedia. |
 
+`make check` runs the tests and the bench together. `make web` opens the page.
+
 The last two were used once to build the sample sets. You do not need to run them again.
