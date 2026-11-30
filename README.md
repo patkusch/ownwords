@@ -106,6 +106,7 @@ Every number, and what it does not show, is in [docs/RESULTS.md](docs/RESULTS.md
 - [Questions people ask](docs/FAQ.md)
 - [What the lock checks](docs/WHAT-IS-CHECKED.md)
 - [Words this project uses](docs/GLOSSARY.md)
+- [Not done yet](docs/OPEN.md)
 - [How it is allowed to change](docs/SHIP-RULE.md)
 - [What changed and when](CHANGELOG.md)
 - [How to contribute](CONTRIBUTING.md)
