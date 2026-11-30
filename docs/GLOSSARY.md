@@ -13,6 +13,11 @@
 | Waiver | Accepting one kind of finding as a false alarm, with a stated reason. The reason is printed in the report. |
 | False alarm | The checker failed a rewrite that changed nothing in meaning. |
 | Blind spot | A kind of change the checker is known to miss. They are listed on the [results page](RESULTS.md). |
+| Review | The middle result. No fact changed, but there is something a person should look at. |
+| New sentence, new part | A sentence, or a part of one between commas, made mostly of words the original did not use. Reported for review. |
+| Kept word | A word or phrase you told the tool to leave exactly as it is. If it goes missing, the rewrite fails. |
+| Voice | How the rewrite should sound: your own, casual, professional, academic or simple. |
+| School grade | The US school year a reader needs to follow the text easily. Lower is easier. |
 | Slip | A small mistake added on purpose, such as a typo. Only added when asked for. |
 | Human habit | A way people really write, such as contractions and uneven sentences. |
 | Heavy word | A long or formal word with an everyday word that says the same thing. |
