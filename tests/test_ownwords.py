@@ -196,6 +196,26 @@ class Quirks(unittest.TestCase):
                          "\"suggest that the effect is real\"", "https://example.org/the-report"):
                 self.assertIn(kept, changed, seed)
 
+    def test_each_kind_can_be_asked_for_alone(self):
+        text = self.TEXT + (" The staff liked it a lot, but they're not sure it would have worked in winter. "
+                            "The plan was simple, and the team did well.")
+        words = {"spelling": ("spelled",), "grammar": ("written as", "typed twice", "no capital", "small"),
+                 "punctuation": ("comma", "apostrophe", "full stop"), "spacing": ("space",)}
+        for kind, marks in words.items():
+            changed, notes = quirks.add(text, seed=2, every=15, kinds=[kind])
+            self.assertTrue(notes, kind)
+            for note in notes:
+                self.assertTrue(any(mark in note for mark in marks), (kind, note))
+            self.assertEqual(check(text, changed)["verdict"], "pass", kind)
+
+    def test_spacing_slips_change_nothing_but_spaces(self):
+        changed, notes = quirks.add(self.TEXT, seed=5, every=10, kinds=["spacing"])
+        self.assertTrue(notes)
+        self.assertEqual(changed.replace(" ", ""), self.TEXT.replace(" ", ""))
+
+    def test_an_unknown_kind_adds_nothing(self):
+        self.assertEqual(quirks.add(self.TEXT, kinds=["nonsense"]), (self.TEXT, []))
+
     def test_real_rewrites_still_pass_the_lock(self):
         for path in sorted((ROOT / "evals" / "trial" / "with").glob("[0-9]*.txt")):
             if path.name.endswith(".original.txt"):
@@ -269,6 +289,11 @@ class CommandLine(unittest.TestCase):
         before = str(ROOT / "examples" / "before.txt")
         self.assertEqual(self.run_cli("check", before, str(ROOT / "examples" / "good-rewrite.txt")).returncode, 0)
         self.assertEqual(self.run_cli("check", before, str(ROOT / "examples" / "bad-rewrite.txt")).returncode, 1)
+
+    def test_quirks_takes_a_list_of_kinds(self):
+        a = str(self.dir / "a.txt")
+        self.assertEqual(self.run_cli("quirks", a, "--kinds", "spacing,grammar").returncode, 0)
+        self.assertEqual(self.run_cli("quirks", a, "--kinds", "nonsense").returncode, 2)
 
     def test_json(self):
         a, bad = str(self.dir / "a.txt"), str(self.dir / "bad.txt")
@@ -382,6 +407,16 @@ class Web(unittest.TestCase):
         data = json.loads(self.call("/api/rewrite", {"text": self.DRAFT})[1])
         self.assertEqual((data["verdict"], data["tries"], data["rewrite"]), ("pass", 2, self.GOOD))
         self.assertIn("This matters a great deal", self.asked[1][-1]["content"])
+
+    def test_only_the_kinds_ticked_are_added(self):
+        long_good = " ".join(["The plan was simple, and the team did well because it was clear."] * 14)
+        self.start([long_good])
+        data = json.loads(self.call("/api/rewrite", {"text": long_good, "slips": ["spacing"], "how_many": "many"})[1])
+        self.assertTrue(data["slips"])
+        self.assertTrue(all("space" in note for note in data["slips"]), data["slips"])
+        self.assertEqual(data["with_slips"].replace(" ", ""), long_good.replace(" ", ""))
+        none = json.loads(self.call("/api/rewrite", {"text": long_good, "slips": ["nonsense"]})[1])
+        self.assertIsNone(none["with_slips"])
 
     def test_check_only(self):
         self.start([self.GOOD])

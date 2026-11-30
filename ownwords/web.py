@@ -134,7 +134,11 @@ def _weight(before: str, after: str) -> float:
             + 50 * len(added.new_sentences(before, after)))
 
 
-def rewrite(text: str, send: Callable[[list[dict]], str], slips: bool = False) -> dict:
+HOW_MANY = {"few": 120, "some": 60, "many": 25}     # roughly one slip per this many words
+
+
+def rewrite(text: str, send: Callable[[list[dict]], str], slips: bool | list[str] = False,
+            how_many: str = "some") -> dict:
     """Ask the model for a rewrite, check it, and ask for fixes if the lock fails."""
     first = "Here is the draft to edit:\n\n" + text
     seen = leftovers(text)
@@ -174,10 +178,22 @@ def rewrite(text: str, send: Callable[[list[dict]], str], slips: bool = False) -
     out = checked(text, best)
     out.update({"rewrite": best, "tries": tries, "slips": [], "with_slips": None})
     if slips and out["verdict"] != "fail":
-        changed, notes = quirks.add(best)
+        kinds = [k for k in slips if k in quirks.KINDS] if isinstance(slips, list) else None
+        changed, notes = quirks.add(best, every=HOW_MANY.get(how_many, 90), kinds=kinds,
+                                    most=16 if how_many == "many" else 8)
         if notes and check(best, changed)["verdict"] == "pass":
             out.update({"with_slips": changed, "slips": notes})
     return out
+
+
+def _slips(value) -> bool | list[str]:
+    """What the page asked for: nothing, every kind, or a list of kinds."""
+    if value is True:
+        return True
+    if isinstance(value, list):
+        kinds = [k for k in value if isinstance(k, str) and k in quirks.KINDS]
+        return kinds or False
+    return False
 
 
 def _name(address: str) -> str:
@@ -259,7 +275,8 @@ def handler(send: Callable[[list[dict]], str], status: Callable[[], dict]):
                 if len(text) > MOST_CHARACTERS:
                     return self._json(413, {"error": f"Keep the text under {MOST_CHARACTERS:,} characters."})
                 try:
-                    return self._json(200, rewrite(text, send, slips=data.get("slips") is True))
+                    return self._json(200, rewrite(text, send, slips=_slips(data.get("slips")),
+                                                        how_many=str(data.get("how_many") or "some")))
                 except ModelError:
                     return self._json(503, {"error": "The model on this computer did not answer. "
                                                      "Check that it is running, then try again."})

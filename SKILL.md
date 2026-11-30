@@ -143,7 +143,14 @@ When they do ask, add the slips with the script after the lock passes:
 python3 <this skill's folder>/scripts/ownwords quirks rewrite.txt -o final.txt
 ```
 
-The script adds roughly one slip per 90 words: a common misspelling, a dropped apostrophe or comma, two spaces after a full stop, a small "i". It lists each one. It never touches a number, a name, a quotation, a link, a citation, code, a heading, or a word that says how sure a claim is, and it checks its own result against the lock.
+The script adds roughly one slip per 90 words and lists each one. There are four kinds:
+
+- **Spelling:** a common misspelling, such as "recieve".
+- **Grammar:** the wrong one of two words that sound alike ("their" for "they're", "would of"), a word typed twice, a small "i", a sentence with no capital.
+- **Punctuation:** a dropped apostrophe or comma, a comma typed twice, the last full stop left off.
+- **Spacing:** two spaces where one belongs, no space after a comma, a space before a comma.
+
+If the person asks for only some kinds, name them: `--kinds grammar,spacing`. With no `--kinds`, all four are used. It never touches a number, a name, a quotation, a link, a citation, code, a heading, or a word that says how sure a claim is, and it checks its own result against the lock.
 
 - Use the script, not your own hand. Slips you make yourself can land on a fact.
 - Use `--every 150` for a formal document and `--every 60` for a casual message. Use `--seed 2` (or any number) for a different set.

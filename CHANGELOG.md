@@ -4,6 +4,13 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ## Not yet released
 
+### 2026-11-30
+
+- Small mistakes now come in four kinds you can pick from: spelling, grammar, punctuation and spacing. Grammar and most of the punctuation and spacing mistakes are new.
+- `ownwords quirks --kinds grammar,spacing` adds only the kinds you name.
+- The browser page has a tick box for each kind, and a choice of a few, some or a lot. All are off unless you tick one.
+- Each mistake is tried against the lock before it is kept, so one that would touch a fact or a claim is skipped.
+
 ### 2026-11-29
 
 - The check now points at sentences in a rewrite that use words the original did not. It notices 27 of 32 planted empty sentences, up from none.

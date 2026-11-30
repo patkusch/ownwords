@@ -119,7 +119,7 @@ The skill gives a rewrite the habits of someone writing by hand: contractions, u
 python3 scripts/ownwords quirks rewrite.txt -o final.txt
 ```
 
-This adds roughly one slip per 90 words: a common misspelling, a dropped apostrophe or comma, two spaces after a full stop. It lists every slip it made. It never touches a number, name, quotation, link, citation, code, heading, or a word that says how sure a claim is, and it checks its own result against the fact lock. In the trial, 13 of 16 rewrites with habits and slips passed the lock outright, and the other 3 were false alarms of the kinds described above.
+This adds roughly one slip per 90 words and lists every slip it made. Since 2026-11-30 there are four kinds to pick from: spelling, grammar, punctuation and spacing. The trial and the reader test below used the earlier, smaller set. The grammar slips and the newer punctuation and spacing slips have not been through either. It never touches a number, name, quotation, link, citation, code, heading, or a word that says how sure a claim is, and it checks its own result against the fact lock. In the trial, 13 of 16 rewrites with habits and slips passed the lock outright, and the other 3 were false alarms of the kinds described above.
 
 The slips are off unless you ask, because the reader test above went against them 10 to 1. When they are used, the skill lists each one and keeps a clean copy. The habits and the slips were tested together, so the habits have no reading of their own yet.
 

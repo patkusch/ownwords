@@ -49,6 +49,12 @@
   .go[disabled] { opacity: .55; cursor: default; }
   .plainbtn { background: none; border: 1px solid var(--line); color: var(--ink); padding: 7px 12px;
               border-radius: 8px; font: inherit; font-size: 14px; cursor: pointer; }
+  .mistakes { border: 1px solid var(--line); border-radius: 8px; margin: 12px 0 0; padding: 8px 12px 4px;
+              display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+  .mistakes legend { font-size: 13px; color: var(--soft); padding: 0 6px; }
+  .mistakes p { margin: 2px 0 6px; flex-basis: 100%; }
+  select { font: inherit; font-size: 14px; background: var(--bg); color: var(--ink); border: 1px solid var(--line);
+           border-radius: 6px; padding: 3px 6px; }
   label.tick { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--soft); }
   .banner { border-radius: 10px; padding: 12px 14px; margin-top: 16px; font-weight: 600; }
   .banner.pass { background: var(--pass-bg); color: var(--pass); }
@@ -91,9 +97,23 @@
         <div class="row">
           <span class="small" id="draft-count">0 words</span>
           <span class="grow"></span>
-          <label class="tick"><input type="checkbox" id="slips"> Add a few small typos</label>
           <button class="go" id="go-rewrite">Rewrite</button>
         </div>
+        <fieldset class="mistakes">
+          <legend>Add small mistakes on purpose</legend>
+          <label class="tick"><input type="checkbox" class="slip" value="spelling"> Spelling</label>
+          <label class="tick"><input type="checkbox" class="slip" value="grammar"> Grammar</label>
+          <label class="tick"><input type="checkbox" class="slip" value="punctuation"> Punctuation</label>
+          <label class="tick"><input type="checkbox" class="slip" value="spacing"> Spacing</label>
+          <label class="tick">How many
+            <select id="how-many">
+              <option value="few">A few</option>
+              <option value="some" selected>Some</option>
+              <option value="many">A lot</option>
+            </select>
+          </label>
+          <p class="small">Off unless you tick a box. They never touch a number, a name, a quotation or a link, and each one is listed. A clean copy is always kept.</p>
+        </fieldset>
       </div>
       <div class="card">
         <h2>Rewrite</h2>
@@ -101,7 +121,7 @@
         <div class="row">
           <span class="small" id="result-count"></span>
           <span class="grow"></span>
-          <button class="plainbtn" id="show-slips" hidden>Show the version with typos</button>
+          <button class="plainbtn" id="show-slips" hidden>Show the version with mistakes</button>
           <button class="plainbtn" id="copy" hidden>Copy</button>
         </div>
       </div>
@@ -228,7 +248,7 @@
     }
     (data.slips || []).forEach(function (slip) {
       var li = document.createElement("li");
-      li.textContent = "Typo added on purpose: " + slip;
+      li.textContent = "Mistake added on purpose: " + slip;
       list.appendChild(li);
     });
     if (!list.children.length) {
@@ -256,7 +276,7 @@
     $("result").textContent = text;
     $("result").classList.remove("empty");
     $("result-count").textContent = plural(words(text), "word");
-    $("show-slips").textContent = which === "slips" ? "Show the clean version" : "Show the version with typos";
+    $("show-slips").textContent = which === "slips" ? "Show the clean version" : "Show the version with mistakes";
   }
   $("show-slips").onclick = function () { show(showing === "slips" ? "clean" : "slips"); };
 
@@ -277,10 +297,11 @@
   $("go-rewrite").onclick = function () {
     var button = this, text = $("draft").value;
     if (!text.trim()) { banner("error", "Paste some text first."); return; }
+    var kinds = Array.prototype.map.call(document.querySelectorAll(".slip:checked"), function (box) { return box.value; });
     button.disabled = true; button.textContent = "Rewriting…";
     $("report").hidden = true; $("copy").hidden = true; $("show-slips").hidden = true;
     banner("note", "Working on it.", "A model on this computer is writing the rewrite. Longer texts take longer.");
-    post("/api/rewrite", { text: text, slips: $("slips").checked }).then(function (data) {
+    post("/api/rewrite", { text: text, slips: kinds, how_many: $("how-many").value }).then(function (data) {
       clean = data.rewrite; slipped = data.with_slips || "";
       show(slipped ? "slips" : "clean");
       $("copy").hidden = false;

@@ -25,7 +25,7 @@ Partly. Numbers, links and quotations are checked in any language. The signs of 
 Usually. Sentences that say nothing are cut. Nothing that carries a fact is cut.
 
 **Can it add typos so the text looks more human?**
-Only if you ask. In a blind test, a reader preferred the clean version 10 times and the version with slips once.
+Only if you ask. You can pick spelling, grammar, punctuation or spacing mistakes, or any mix. None of them touches a number, a name, a quotation or a link. In a blind test, a reader preferred the clean version 10 times and the version with slips once.
 
 **Why do the signs have dates?**
 The words machines overuse change from year to year. Each sign has a day it must be checked again. After that day it is no longer scored.
