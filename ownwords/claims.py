@@ -123,4 +123,6 @@ def compare(before: str, after: str) -> list[dict]:
     from . import added
     for sentence in added.new_sentences(before, after)[:5]:
         findings.append({"level": "review", "kind": "sentence-new", "detail": f'"{sentence}"'})
+    for part in added.new_parts(before, after)[:5]:
+        findings.append({"level": "review", "kind": "part-new", "detail": f'"{part}"'})
     return findings

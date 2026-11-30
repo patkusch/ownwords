@@ -31,6 +31,7 @@ The lock compares the original with the rewrite. It reports each of these if it 
 - More than half the words are gone.
 - There are noticeably more sentences than before.
 - A sentence in the rewrite uses words the original did not. It may be new, so a person should look.
+- Part of a longer sentence does the same.
 
 ## What comes back
 

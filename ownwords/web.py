@@ -136,7 +136,7 @@ def leftovers(text: str) -> list[str]:
 def _weight(before: str, after: str) -> float:
     """Lower is better: fewer stock phrases, heavy words and new sentences."""
     return (tells.score(after)["per_1000_words"] + plain.measure(after)["heavy_per_1000_words"]
-            + 50 * len(added.new_sentences(before, after)))
+            + 50 * len(added.new_text(before, after)))
 
 
 HOW_MANY = {"few": 120, "some": 60, "many": 25}     # roughly one slip per this many words
@@ -205,7 +205,7 @@ def rewrite(text: str, send: Callable[[list[dict]], str], slips: bool | list[str
             problems = "\n".join(f"- {PLAIN.get(f['kind'], f['kind'])}: {f['detail']}" for f in result["fail"])
             ask = FIX.format(problems=problems)
         else:
-            still, new = leftovers(reply), added.new_sentences(text, reply)
+            still, new = leftovers(reply), added.new_text(text, reply)
             if polished or not (still or new):
                 break
             polished = True     # one more pass, kept only if the lock still passes
@@ -213,7 +213,7 @@ def rewrite(text: str, send: Callable[[list[dict]], str], slips: bool | list[str
             if still:
                 ask += " These phrases are still in it:\n\n" + "\n".join("- " + s for s in still) + POLISH
             if new:
-                ask += ("\n\nThese sentences say something the draft did not say:\n\n"
+                ask += ("\n\nThese sentences, or parts of sentences, say something the draft did not say:\n\n"
                         + "\n".join("- " + s for s in new) + "\n\nCut each one, unless the draft says the same thing in other words.")
             ask += "\n\nDo not touch any number, name, date, quotation or link. Reply with the full text only."
         messages += [{"role": "assistant", "content": reply}, {"role": "user", "content": ask}]

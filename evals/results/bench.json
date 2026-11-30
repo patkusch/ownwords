@@ -139,14 +139,12 @@
       "plant": "A vague sentence with no fact added",
       "tried": 32,
       "failed": 0,
-      "flagged_for_review": 27,
-      "missed": 5,
+      "flagged_for_review": 29,
+      "missed": 3,
       "missed_in": [
         "wiki-compost.txt",
         "wiki-suez-canal.txt",
-        "02-readme.txt",
-        "14-event.txt",
-        "16-update.txt"
+        "14-event.txt"
       ]
     }
   ],

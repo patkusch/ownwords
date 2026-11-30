@@ -333,6 +333,18 @@ class Added(unittest.TestCase):
                            "Wait times may have fallen by 15%.")
         self.assertEqual([f["detail"] for f in found], ['"It helped them."'])
 
+    def test_a_new_claim_tucked_into_a_longer_sentence_is_reported(self):
+        after = ("The pilot ran across 12 clinics. The team found this encouraging, and it used a scheduling tool. "
+                 "Wait times may have fallen by 15%.")
+        found = [f["detail"] for f in check(self.BEFORE, after)["review"] if f["kind"] == "part-new"]
+        self.assertEqual(found, ['"The team found this encouraging"'])
+        self.assertEqual(self.kinds(after), [])
+
+    def test_a_reworded_part_is_not_reported(self):
+        after = ("The pilot ran across 12 clinics, and the team used a tool for scheduling. "
+                 "Wait times may have fallen by 15%.")
+        self.assertEqual([f for f in check(self.BEFORE, after)["review"] if f["kind"] == "part-new"], [])
+
     def test_rewording_is_not_reported(self):
         self.assertEqual(self.kinds("The pilot ran in 12 clinics. The team used a tool for scheduling. "
                                     "Wait times may have fallen by 15%."), [])

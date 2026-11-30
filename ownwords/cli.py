@@ -39,6 +39,7 @@ PLAIN = {
     "text-halved": "More than half the words are gone",
     "sentences-added": "There are noticeably more sentences than before",
     "kept-word-lost": "A word you asked to keep is missing",
+    "part-new": "Part of a sentence uses words the original did not, so it may be new",
     "sentence-new": "A sentence uses words the original did not, so it may be new",
 }
 

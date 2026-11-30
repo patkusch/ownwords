@@ -27,11 +27,15 @@ Each sample text was damaged in one known way, and the checker was asked whether
 |---|---|---|
 | Two numbers swapped with each other | 30 | 11 |
 | A sentence with no number or name removed | 26 | 13 |
-| A vague sentence with no fact added | 32 | 27 (all as a point to review) |
+| A vague sentence with no fact added | 32 | 29 (all as a point to review) |
 
 The last row was 0 of 32 until 2026-11-29. The checker now looks at each sentence of the rewrite. If most of its words appear nowhere in the original, it reports the sentence for a person to look at. This only compares words. A new sentence built from words the original already used is still missed.
 
 That check also fires on honest rewording now and then. Across the 80 saved rewrites made with the skill, it pointed at 4 sentences, and all 4 were rewordings. Across the 16 rewrites made without the skill, it pointed at 11 sentences in 7 texts. I chose how strict to make it after looking at these same rewrites, so treat the counts as a best case.
+
+Since 2026-11-30 the same test is also run on each part of a longer sentence, between commas. This is because a live rewrite added "The team found this encouraging" in front of a true clause, and the check passed it. A part is reported when it has at least three meaning-carrying words and most of them are new. That raised the last row from 27 to 29.
+
+The part check adds its own false alarms. Across the same 80 skill rewrites it pointed at 5 parts, and all 5 were rewordings, such as "The system went live anyway" for "Despite this, the system was activated". Across the 16 rewrites made without the skill it pointed at 14 parts in 11 texts. Again I set the strictness after looking at these rewrites, held-out ones included, so this is a best case and not a clean test.
 
 The checker compares lists of facts. It does not read for meaning. So it cannot see a fact attached to the wrong thing, or a sentence that says something different using the same key words. The skill tells the assistant to read the rewrite against the original as well, for this reason. No sample held a citation, so removed citations are covered only by the unit tests.
 

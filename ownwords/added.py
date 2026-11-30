@@ -5,6 +5,10 @@ sentence of the rewrite and asks how many of its meaning-carrying words can
 be found anywhere in the original. If most cannot, the sentence is reported
 for a person to look at.
 
+It also looks inside longer sentences. A part between commas that is mostly
+new words is reported too, because a rewrite can tuck a new claim in front of
+a true one.
+
 It only compares words. A new sentence built from words the original already
 used is not noticed.
 """
@@ -27,7 +31,9 @@ with won would wouldn you your yours yourself yourselves yet ever still even tho
 may might per via upon within without among around against let lets got get gets getting d m
 """.split())
 MOSTLY_NEW = 0.75
+PART_MOSTLY_NEW = 0.6      # for a part of a sentence, with at least two new words out of three or more
 SENTENCE_RE = re.compile(r"(?<=[.!?])[\"'”’)*]*\s+|\n+")   # a dot inside "2.4" or "v0.3" does not end a sentence
+CLAUSE_RE = re.compile(r"[,;:]\s+|\s+[—–-]\s+")
 WORD_RE = re.compile(r"[A-Za-z][A-Za-z'’-]*")
 
 
@@ -66,3 +72,32 @@ def new_sentences(before: str, after: str, share: float = MOSTLY_NEW) -> list[st
         if len(fresh) / len(content) >= share:
             out.append(sentence)
     return out
+
+
+def new_parts(before: str, after: str, share: float = PART_MOSTLY_NEW) -> list[str]:
+    """Parts of longer sentences in `after` whose words are mostly absent from `before`.
+
+    A sentence already reported whole by `new_sentences` is left out.
+    """
+    known = set(_content(before))
+    starts = {w[:5] for w in known if len(w) >= 5}
+    whole = set(new_sentences(before, after))
+    out = []
+    for sentence in SENTENCE_RE.split(_prose(after)):
+        sentence = sentence.strip()
+        parts = CLAUSE_RE.split(sentence)
+        if sentence in whole or len(parts) < 2:
+            continue
+        for part in parts:
+            content = _content(part)
+            if len(content) < 3:
+                continue
+            fresh = [w for w in content if w not in known and not (len(w) >= 5 and w[:5] in starts)]
+            if len(fresh) >= 2 and len(fresh) / len(content) >= share:
+                out.append(part.strip())
+    return out
+
+
+def new_text(before: str, after: str) -> list[str]:
+    """Every sentence or part of a sentence that may be new."""
+    return new_sentences(before, after) + new_parts(before, after)

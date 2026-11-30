@@ -6,6 +6,7 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ### 2026-11-30
 
+- The check now also looks inside longer sentences. A part between commas that is mostly new words is pointed at, so a new claim tucked in front of a true one is noticed.
 - The page lets you pick a voice: keep your own, casual, professional, academic, or as simple as possible.
 - The page lets you say how much to change: a little, a fair amount, or a lot.
 - You can name words to keep exactly. If one goes missing the rewrite fails and is sent back. `ownwords check --keep "front light"` does the same on the command line.
