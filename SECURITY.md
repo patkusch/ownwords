@@ -6,4 +6,8 @@ Use the **Report a vulnerability** button on the [Security tab](https://github.c
 
 Include what you found, how to reproduce it, and what you think the impact is. I aim to reply within a week.
 
+## What the browser page exposes
+
+`ownwords web` answers only on your own computer (127.0.0.1). It turns away requests that come from another website, and it does not save or log the text you paste. A way around any of these is a security problem worth reporting.
+
 This is a personal project, so there is no bounty and no guaranteed fix time, but a real problem will be taken seriously and credited if you want.
