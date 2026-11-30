@@ -58,5 +58,13 @@
   "why": "Leaving good text alone is a valid result.",
   "before": "We met on Tuesday at 10:30 and agreed three actions.",
   "after": "We met on Tuesday at 10:30 and agreed three actions.",
-  "expect": "pass", "kinds": []}
+  "expect": "pass", "kinds": []},
+ {
+  "name": "opinion tucked in front of a true clause",
+  "why": "A live rewrite on 2026-11-30 added that the team found the result encouraging, and the check passed it.",
+  "before": "The pilot ran in 12 clinics. The full report is at https://example.org/report.",
+  "after": "The pilot ran in 12 clinics. The team found this encouraging, and the full report is at https://example.org/report.",
+  "expect": "review",
+  "kinds": ["part-new"]
+ }
 ]

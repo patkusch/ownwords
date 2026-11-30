@@ -247,6 +247,10 @@ class Regressions(unittest.TestCase):
                 result = check(case["before"], case["after"])
                 if case["expect"] == "pass":
                     self.assertEqual(result["verdict"], "pass", result)
+                elif case["expect"] == "review":
+                    self.assertEqual(result["verdict"], "review", result)
+                    found = {f["kind"] for f in result["review"]}
+                    self.assertTrue(set(case["kinds"]) <= found, found)
                 else:
                     self.assertEqual(result["verdict"], "fail", result)
                     found = {f["kind"] for f in result["fail"]}
