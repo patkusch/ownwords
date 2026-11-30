@@ -6,6 +6,10 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ### 2026-11-30
 
+- Added a guide to the browser page, and an example of a rewrite that slips in an opinion.
+- The results page now says a reshaped date can slip through: "3 March 2025 to June 2025" became "March 3 to June 2025" and passed.
+- The word count on the page now matches the checker's.
+- A test now checks that every link between the pages leads somewhere.
 - The check now also looks inside longer sentences. A part between commas that is mostly new words is pointed at, so a new claim tucked in front of a true one is noticed.
 - The page lets you pick a voice: keep your own, casual, professional, academic, or as simple as possible.
 - The page lets you say how much to change: a little, a fair amount, or a lot.
