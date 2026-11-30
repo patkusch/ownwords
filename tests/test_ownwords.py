@@ -343,6 +343,15 @@ class Docs(unittest.TestCase):
         self.assertEqual(broken, [])
 
 
+class Versions(unittest.TestCase):
+    def test_the_version_is_the_same_everywhere(self):
+        import re
+        import ownwords
+        package = re.search(r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(), re.M).group(1)
+        cited = re.search(r"^version: (\S+)", (ROOT / "CITATION.cff").read_text(), re.M).group(1)
+        self.assertEqual({package, cited}, {ownwords.__version__})
+
+
 class Added(unittest.TestCase):
     BEFORE = ("The pilot ran across 12 clinics. In order to facilitate this, the team utilized a scheduling tool. "
               "Wait times may have fallen by 15%.")
