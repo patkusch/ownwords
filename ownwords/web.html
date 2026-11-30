@@ -207,7 +207,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var clean = "", slipped = "", showing = "clean", original = "", version = 0;
 
-  function words(text) { var m = text.trim().match(/\S+/g); return m ? m.length : 0; }
+  // Counted the same way the checker counts, so the two figures agree.
+  function words(text) { var m = text.match(/[A-Za-z0-9][\w'’-]*/g); return m ? m.length : 0; }
   function plural(n, word) { return n.toLocaleString() + " " + word + (n === 1 ? "" : "s"); }
 
   function tab(name) {
