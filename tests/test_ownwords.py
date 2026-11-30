@@ -343,6 +343,19 @@ class Docs(unittest.TestCase):
         self.assertEqual(broken, [])
 
 
+class PageGuide(unittest.TestCase):
+    def test_the_guide_names_the_real_settings(self):
+        from ownwords import web
+        guide = (ROOT / "docs" / "PAGE.md").read_text()
+        helped = subprocess.run([sys.executable, str(ROOT / "scripts" / "ownwords"), "web", "--help"],
+                                capture_output=True, text=True).stdout
+        for flag in ("--port", "--model", "--ollama"):
+            self.assertIn(flag, guide)
+            self.assertIn(flag, helped)
+        self.assertIn("8787", guide)
+        self.assertIn(f"{web.MOST_CHARACTERS:,} characters", guide)
+
+
 class Versions(unittest.TestCase):
     def test_the_version_is_the_same_everywhere(self):
         import re
