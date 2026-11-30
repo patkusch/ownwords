@@ -4,7 +4,7 @@
 No. It is not built for that and is never tuned against a detector.
 
 **Does my text leave my computer?**
-The checker sends nothing anywhere. It reads the two files and prints a report. The rewrite itself is done by whichever AI assistant you use, under that assistant's own terms.
+The checker sends nothing anywhere. It reads the two files and prints a report. On the browser page, the rewrite is written by a model running on your own computer, so the text stays there too. If you use the skill with an AI assistant instead, the rewrite is done by that assistant, under its own terms.
 
 **What do I need to install?**
 Python 3.10 or newer. Nothing else.
