@@ -425,6 +425,12 @@ class Web(unittest.TestCase):
         self.assertIn("Rewrite my text", page)
         self.assertTrue(json.loads(self.call("/api/status")[1])["running"])
 
+    def test_a_link_you_follow_is_not_told_where_you_came_from(self):
+        import urllib.request
+        self.start([self.GOOD])
+        with urllib.request.urlopen(self.base + "/", timeout=10) as reply:
+            self.assertEqual(reply.headers["Referrer-Policy"], "no-referrer")
+
     def test_the_icon_a_browser_asks_for_is_not_an_error(self):
         self.start([self.GOOD])
         self.assertEqual(self.call("/favicon.ico")[0], 204)
