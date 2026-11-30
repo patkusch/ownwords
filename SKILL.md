@@ -115,6 +115,12 @@ python3 <this skill's folder>/scripts/ownwords check original.txt rewrite.txt
 - **FAIL:** something that must not change has changed. Fix the rewrite and run the check again. Do not hand over a failing rewrite.
 - **REVIEW:** no fact changed, but the script saw something worth a look, such as much shorter text. Check each point. Fix it, or keep it and tell the person.
 
+If the person named words or phrases that must stay as they are, such as a product name or a term of their trade, pass each one to the check:
+
+```bash
+python3 <this skill's folder>/scripts/ownwords check original.txt rewrite.txt --keep "front light" --keep "blast radius"
+```
+
 If the check says a sentence may be new, compare it with the original. Cut it unless the original says the same thing in other words.
 
 A comment tacked on the end of a sentence sometimes carries a real claim, such as a cause. Keep the claim as a plain clause. Do not cut it.

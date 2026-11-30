@@ -168,6 +168,18 @@ class Plain(unittest.TestCase):
             self.assertEqual(findings, [], (heavy, simple))
 
 
+class ReadingGrade(unittest.TestCase):
+    def test_simple_text_scores_lower_than_heavy_text(self):
+        simple = plain.measure("The cat sat on the mat. It was a big cat. We like it.")["reading_grade"]
+        heavy = plain.measure("The implementation of comprehensive organisational methodologies necessitates "
+                              "considerable deliberation regarding institutional accountability.")["reading_grade"]
+        self.assertLess(simple, 3)
+        self.assertGreater(heavy, 16)
+
+    def test_empty_text_is_zero(self):
+        self.assertEqual(plain.measure("")["reading_grade"], 0.0)
+
+
 class Quirks(unittest.TestCase):
     TEXT = ("However, the pilot ran from 3 March 2025 across 12 clinics, and it's fair to say "
             "the staff liked it. Dr. Amara Osei said the results \"suggest that the effect is real\" "
@@ -295,6 +307,14 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(self.run_cli("quirks", a, "--kinds", "spacing,grammar").returncode, 0)
         self.assertEqual(self.run_cli("quirks", a, "--kinds", "nonsense").returncode, 2)
 
+    def test_keep_fails_when_the_word_is_gone(self):
+        a = self.dir / "keep-a.txt"; b = self.dir / "keep-b.txt"
+        a.write_text("The front light is bright."); b.write_text("The light is bright.")
+        self.assertEqual(self.run_cli("check", str(a), str(b)).returncode in (0, 3), True)
+        done = self.run_cli("check", str(a), str(b), "--keep", "front light")
+        self.assertEqual(done.returncode, 1)
+        self.assertIn("kept-word-lost", done.stdout)
+
     def test_json(self):
         a, bad = str(self.dir / "a.txt"), str(self.dir / "bad.txt")
         self.assertEqual(json.loads(self.run_cli("check", a, bad, "--json").stdout)["verdict"], "fail")
@@ -417,6 +437,33 @@ class Web(unittest.TestCase):
         self.assertEqual(data["with_slips"].replace(" ", ""), long_good.replace(" ", ""))
         none = json.loads(self.call("/api/rewrite", {"text": long_good, "slips": ["nonsense"]})[1])
         self.assertIsNone(none["with_slips"])
+
+    def test_what_the_person_asks_for_reaches_the_model(self):
+        self.start([self.GOOD])
+        self.call("/api/rewrite", {"text": self.DRAFT, "tone": "academic", "strength": "light",
+                                   "keep": ["pilot"], "sample": "I keep it short. Always have."})
+        asked = self.asked[0][-1]["content"]
+        for part in ("Voice: academic", "Change as little as you can", '"pilot"', "I keep it short. Always have."):
+            self.assertIn(part, asked)
+
+    def test_plain_request_adds_no_extra_asks(self):
+        self.start([self.GOOD])
+        self.call("/api/rewrite", {"text": self.DRAFT, "tone": "nonsense", "strength": "nonsense"})
+        self.assertNotIn("What the author asked for", self.asked[0][-1]["content"])
+
+    def test_a_word_to_keep_that_goes_missing_fails_and_is_sent_back(self):
+        lost = "The trial may cut costs by about 12% in 2024."
+        self.start([lost, self.GOOD])
+        data = json.loads(self.call("/api/rewrite", {"text": self.DRAFT, "keep": ["pilot"]})[1])
+        self.assertEqual((data["verdict"], data["tries"], data["rewrite"]), ("pass", 2, self.GOOD))
+        self.assertIn('"pilot"', self.asked[1][-1]["content"])
+        still = json.loads(self.call("/api/check", {"before": self.DRAFT, "after": lost, "keep": ["pilot"]})[1])
+        self.assertTrue(any(f["kind"] == "kept-word-lost" for f in still["findings"]))
+
+    def test_reading_grade_is_reported(self):
+        self.start([self.GOOD])
+        data = json.loads(self.call("/api/check", {"before": self.DRAFT, "after": self.GOOD})[1])
+        self.assertIn("reading_grade", data["before"])
 
     def test_check_only(self):
         self.start([self.GOOD])

@@ -62,6 +62,26 @@ def _prose(text: str) -> str:
     return text
 
 
+def _syllables(word: str) -> int:
+    """A rough count of the beats in a word. Good enough for a reading grade."""
+    word = re.sub(r"[^a-z]", "", word.lower())
+    if len(word) <= 3:
+        return 1
+    word = re.sub(r"(?:es|ed|e)$", "", word) or word
+    return max(1, len(re.findall(r"[aeiouy]+", word)))
+
+
+def reading_grade(words: list[str], sentences: int) -> float:
+    """The US school grade needed to read the text (Flesch-Kincaid grade level).
+
+    Grade = 0.39 x words per sentence + 11.8 x syllables per word - 15.59.
+    """
+    if not words or not sentences:
+        return 0.0
+    beats = sum(_syllables(w) for w in words)
+    return round(max(0.0, 0.39 * len(words) / sentences + 11.8 * beats / len(words) - 15.59), 1)
+
+
 def measure(text: str) -> dict:
     prose = _prose(text)
     words = re.findall(r"[A-Za-z][A-Za-z'’-]*", prose)
@@ -83,6 +103,7 @@ def measure(text: str) -> dict:
         "words": len(words),
         "words_per_sentence": round(len(words) / max(len(sentences), 1), 1),
         "longest_sentence": max(lengths, default=0),
+        "reading_grade": reading_grade(words, len(sentences)),
         "sentences_over_30_words": sum(1 for n in lengths if n > LONG_SENTENCE),
         "long_words_percent": round(100 * sum(1 for w in words if len(w) >= LONG_WORD) / total, 1),
         "heavy_per_1000_words": round(1000 * (len(heavy) + len(noun_heavy)) / total, 1),

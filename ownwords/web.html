@@ -53,6 +53,14 @@
               display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
   .mistakes legend { font-size: 13px; color: var(--soft); padding: 0 6px; }
   .mistakes p { margin: 2px 0 6px; flex-basis: 100%; }
+  .mistakes .wide { flex-basis: 100%; font-size: 14px; color: var(--soft); margin-top: 4px; }
+  .mistakes input[type="text"] { flex-basis: 100%; font: inherit; font-size: 14px; background: var(--bg); color: var(--ink);
+                                 border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; margin-bottom: 4px; }
+  .mistakes details { flex-basis: 100%; margin-bottom: 6px; }
+  .mistakes summary { cursor: pointer; font-size: 14px; color: var(--soft); }
+  textarea.short { min-height: 110px; font-size: 14px; margin-top: 4px; }
+  .out ins { background: var(--pass-bg); color: var(--pass); text-decoration: none; border-radius: 3px; }
+  .out del { background: var(--fail-bg); color: var(--fail); border-radius: 3px; }
   select { font: inherit; font-size: 14px; background: var(--bg); color: var(--ink); border: 1px solid var(--line);
            border-radius: 6px; padding: 3px 6px; }
   label.tick { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--soft); }
@@ -100,6 +108,32 @@
           <button class="go" id="go-rewrite">Rewrite</button>
         </div>
         <fieldset class="mistakes">
+          <legend>How it should sound</legend>
+          <label class="tick">Voice
+            <select id="tone">
+              <option value="same" selected>Keep my voice</option>
+              <option value="casual">Casual</option>
+              <option value="professional">Professional</option>
+              <option value="academic">Academic</option>
+              <option value="simple">As simple as possible</option>
+            </select>
+          </label>
+          <label class="tick">Change
+            <select id="strength">
+              <option value="light">A little</option>
+              <option value="standard" selected>A fair amount</option>
+              <option value="strong">A lot</option>
+            </select>
+          </label>
+          <label class="wide" for="keep">Words to keep exactly, with commas between</label>
+          <input type="text" id="keep" placeholder="For example: Fennel 3, blast radius" spellcheck="false">
+          <details>
+            <summary>Sound like me</summary>
+            <label class="wide" for="sample">Paste something you wrote yourself. The rewrite copies its habits, never its facts.</label>
+            <textarea id="sample" class="short" placeholder="A few paragraphs of your own writing." spellcheck="false"></textarea>
+          </details>
+        </fieldset>
+        <fieldset class="mistakes">
           <legend>Add small mistakes on purpose</legend>
           <label class="tick"><input type="checkbox" class="slip" value="spelling"> Spelling</label>
           <label class="tick"><input type="checkbox" class="slip" value="grammar"> Grammar</label>
@@ -122,6 +156,8 @@
           <span class="small" id="result-count"></span>
           <span class="grow"></span>
           <button class="plainbtn" id="show-slips" hidden>Show the version with mistakes</button>
+          <button class="plainbtn" id="show-changes" hidden>Show what changed</button>
+          <button class="plainbtn" id="another" hidden>Another version</button>
           <button class="plainbtn" id="copy" hidden>Copy</button>
         </div>
       </div>
@@ -169,7 +205,7 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var clean = "", slipped = "", showing = "clean";
+  var clean = "", slipped = "", showing = "clean", original = "", version = 0;
 
   function words(text) { var m = text.trim().match(/\S+/g); return m ? m.length : 0; }
   function plural(n, word) { return n.toLocaleString() + " " + word + (n === 1 ? "" : "s"); }
@@ -261,6 +297,7 @@
     table.textContent = "";
     table.appendChild(row("Words", data.before.words.toLocaleString(), data.after.words.toLocaleString()));
     table.appendChild(row("Words per sentence", data.before.words_per_sentence, data.after.words_per_sentence));
+    table.appendChild(row("School grade needed to read it (US)", data.before.reading_grade, data.after.reading_grade));
     table.appendChild(row("Heavy words per 1,000 words", data.before.heavy_per_1000_words, data.after.heavy_per_1000_words));
     table.appendChild(row("Signs of machine drafting, points per 1,000 words",
                           data.before.points_per_1000_words, data.after.points_per_1000_words));
@@ -270,7 +307,48 @@
     $("report").hidden = false;
   }
 
+  // Mark what the rewrite cut and what it added, word by word.
+  function changes(before, after) {
+    var a = before.split(/(\s+)/), b = after.split(/(\s+)/), n = a.length, m = b.length, i, j;
+    if (n * m > 9000000) { return null; }
+    var table = [];
+    for (i = 0; i <= n; i++) { table.push(new Uint16Array(m + 1)); }
+    for (i = n - 1; i >= 0; i--) {
+      for (j = m - 1; j >= 0; j--) {
+        table[i][j] = a[i] === b[j] ? table[i + 1][j + 1] + 1 : Math.max(table[i + 1][j], table[i][j + 1]);
+      }
+    }
+    var out = document.createDocumentFragment();
+    function put(tag, text) {
+      if (!text) { return; }
+      if (!tag || !text.trim()) { out.appendChild(document.createTextNode(tag === "del" ? "" : text)); return; }
+      var node = document.createElement(tag); node.textContent = text; out.appendChild(node);
+      if (tag === "del") { out.appendChild(document.createTextNode(" ")); }
+    }
+    i = 0; j = 0;
+    while (i < n && j < m) {
+      if (a[i] === b[j]) { put("", b[j]); i++; j++; }
+      else if (table[i + 1][j] >= table[i][j + 1]) { put("del", a[i]); i++; }
+      else { put("ins", b[j]); j++; }
+    }
+    while (i < n) { put("del", a[i]); i++; }
+    while (j < m) { put("ins", b[j]); j++; }
+    return out;
+  }
+  var marked = false;
+  $("show-changes").onclick = function () {
+    marked = !marked;
+    if (marked) {
+      var view = changes(original, clean);
+      if (!view) { marked = false; return; }
+      $("result").textContent = ""; $("result").appendChild(view);
+      this.textContent = "Hide what changed";
+      $("result-count").textContent = "Green was added. Red was cut.";
+    } else { show(showing); }
+  };
+
   function show(which) {
+    marked = false; $("show-changes").textContent = "Show what changed";
     showing = which;
     var text = which === "slips" ? slipped : clean;
     $("result").textContent = text;
@@ -295,14 +373,19 @@
   };
 
   $("go-rewrite").onclick = function () {
-    var button = this, text = $("draft").value;
+    var button = $("go-rewrite"), text = $("draft").value;
     if (!text.trim()) { banner("error", "Paste some text first."); return; }
     var kinds = Array.prototype.map.call(document.querySelectorAll(".slip:checked"), function (box) { return box.value; });
     button.disabled = true; button.textContent = "Rewriting…";
     $("report").hidden = true; $("copy").hidden = true; $("show-slips").hidden = true;
+    $("show-changes").hidden = true; $("another").hidden = true;
     banner("note", "Working on it.", "A model on this computer is writing the rewrite. Longer texts take longer.");
-    post("/api/rewrite", { text: text, slips: kinds, how_many: $("how-many").value }).then(function (data) {
-      clean = data.rewrite; slipped = data.with_slips || "";
+    post("/api/rewrite", { text: text, slips: kinds, how_many: $("how-many").value,
+                           tone: $("tone").value, strength: $("strength").value, sample: $("sample").value,
+                           keep: $("keep").value.split(",").map(function (k) { return k.trim(); }).filter(Boolean),
+                           another: version }).then(function (data) {
+      clean = data.rewrite; slipped = data.with_slips || ""; original = text;
+      $("show-changes").hidden = false; $("another").hidden = false;
       show(slipped ? "slips" : "clean");
       $("copy").hidden = false;
       $("show-slips").hidden = !slipped;
@@ -311,6 +394,9 @@
       banner("error", error.message);
     }).then(function () { button.disabled = false; button.textContent = "Rewrite"; });
   };
+
+  $("another").onclick = function () { version += 1; $("go-rewrite").onclick(); };
+  $("draft").addEventListener("input", function () { version = 0; });
 
   $("go-check").onclick = function () {
     var button = this;

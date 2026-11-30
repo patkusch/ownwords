@@ -38,13 +38,26 @@ PLAIN = {
     "text-grew": "The text got more than a fifth longer",
     "text-halved": "More than half the words are gone",
     "sentences-added": "There are noticeably more sentences than before",
+    "kept-word-lost": "A word you asked to keep is missing",
     "sentence-new": "A sentence uses words the original did not, so it may be new",
 }
 
 
-def check(before: str, after: str, waive: dict | None = None) -> dict:
+def kept_words(before: str, after: str, keep: list[str]) -> list[dict]:
+    """A word or phrase the person asked to keep must be in the rewrite as often as in the original."""
+    count = lambda text, phrase: len(re.findall(rf"(?<!\w){re.escape(phrase)}(?!\w)", text, re.I))
+    out = []
+    for phrase in dict.fromkeys(p.strip() for p in keep if p.strip()):
+        was, now = count(before, phrase), count(after, phrase)
+        if now < was:
+            out.append({"level": "fail", "kind": "kept-word-lost",
+                        "detail": f'"{phrase}" ({was} before, {now} after)'})
+    return out
+
+
+def check(before: str, after: str, waive: dict | None = None, keep: list[str] | None = None) -> dict:
     waive = waive or {}
-    findings = facts.compare(before, after) + claims.compare(before, after)
+    findings = facts.compare(before, after) + claims.compare(before, after) + kept_words(before, after, keep or [])
     waived = []
     kept = []
     for finding in findings:
@@ -89,6 +102,7 @@ def _print_score(result: dict, name: str) -> None:
             print(f"      and {len(item['hits']) - 5} more")
     m = result.get("plain")
     if m:
+        print(f"  Reading level: school grade {m['reading_grade']} (US)")
         print(f"  How plain it is: {m['words_per_sentence']} words per sentence, "
               f"{m['long_words_percent']}% long words, "
               f"{m['sentences_over_30_words']} sentences over 30 words")
@@ -134,6 +148,8 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("after")
     p_check.add_argument("--waive", action="append", default=[], metavar="KIND=REASON",
                          help="accept one kind of finding, with a reason that is shown in the report")
+    p_check.add_argument("--keep", action="append", default=[], metavar="WORDS",
+                         help="a word or phrase the rewrite must keep exactly; may be given more than once")
     p_check.add_argument("--strict", action="store_true", help="treat review points as failures")
     p_check.add_argument("--json", action="store_true")
 
@@ -225,7 +241,7 @@ def main(argv: list[str] | None = None) -> int:
                 return EXIT_USAGE
             waive[kind.strip()] = reason.strip()
         try:
-            result = check(_read(args.before), _read(args.after), waive)
+            result = check(_read(args.before), _read(args.after), waive, keep=args.keep)
         except OSError as error:
             print(error, file=sys.stderr)
             return EXIT_USAGE

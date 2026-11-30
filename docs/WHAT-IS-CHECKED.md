@@ -21,6 +21,10 @@ The lock compares the original with the rewrite. It reports each of these if it 
 - A word of certainty was added, such as "definitely".
 - The number of "not" words changed. A meaning may have flipped.
 
+## Words you asked to keep
+
+- A word or phrase you named with `--keep`, or in the "Words to keep" box on the page, appears less often than in the original.
+
 ## Size
 
 - The text got more than a fifth longer.

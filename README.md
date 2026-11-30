@@ -61,7 +61,14 @@ python3 ownwords/scripts/ownwords web
 
 Open http://127.0.0.1:8787, paste your text, and press Rewrite.
 
-You can also tick boxes to add small spelling, grammar, punctuation or spacing mistakes. They are off unless you ask, and none of them touches a fact.
+On the page you can also:
+
+- **Pick a voice:** keep your own, casual, professional, academic, or as simple as possible.
+- **Say how much to change:** a little, a fair amount, or a lot.
+- **Name words to keep.** The rewrite fails if one goes missing.
+- **Paste your own writing,** so the rewrite copies your habits.
+- **See what changed,** word by word, and ask for another version.
+- **Add small mistakes on purpose:** spelling, grammar, punctuation or spacing. Off unless you tick a box.
 
 The rewrite is written by a model on your own computer, through [Ollama](https://ollama.com). If you have no model, the second tab still checks a rewrite you already have.
 

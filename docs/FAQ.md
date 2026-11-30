@@ -18,6 +18,12 @@ That is a false alarm. Run the check again with `--waive` and a reason. The reas
 **The checker passed a rewrite that changed something. How?**
 It compares key items, not meaning. It misses two numbers swapped with each other, and a fact moved onto the wrong subject. The [results page](RESULTS.md) lists what it misses and how often. Read the rewrite once yourself.
 
+**Can I choose how it sounds?**
+On the page, yes. Pick a voice, say how much to change, name words to keep, or paste your own writing for it to copy. The check runs the same way whatever you pick.
+
+**Does it give me an AI-detector score?**
+No, and it will not. Detectors are unreliable, and chasing their score makes writing worse.
+
 **Does it work in other languages?**
 Partly. Numbers, links and quotations are checked in any language. The signs of machine drafting are English only.
 

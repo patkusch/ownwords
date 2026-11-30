@@ -64,16 +64,20 @@ class ModelError(Exception):
 
 def ollama(model: str, url: str) -> Callable[[list[dict]], str]:
     """Return a function that sends a conversation to a local Ollama model."""
-    def send(messages: list[dict]) -> str:
-        body = json.dumps({"model": model, "messages": messages, "stream": False,
-                           "options": {"temperature": 0.3}}).encode()
-        request = urllib.request.Request(url.rstrip("/") + "/api/chat", body,
-                                         {"Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(request, timeout=900) as response:
-                return json.loads(response.read())["message"]["content"]
-        except (urllib.error.URLError, OSError, KeyError, ValueError) as error:
-            raise ModelError(str(error)) from error
+    def sender(seed: int | None = None) -> Callable[[list[dict]], str]:
+        def send(messages: list[dict]) -> str:
+            options = {"temperature": 0.3} if seed is None else {"temperature": 0.7, "seed": seed}
+            body = json.dumps({"model": model, "messages": messages, "stream": False, "options": options}).encode()
+            request = urllib.request.Request(url.rstrip("/") + "/api/chat", body,
+                                             {"Content-Type": "application/json"})
+            try:
+                with urllib.request.urlopen(request, timeout=900) as response:
+                    return json.loads(response.read())["message"]["content"]
+            except (urllib.error.URLError, OSError, KeyError, ValueError) as error:
+                raise ModelError(str(error)) from error
+        return send
+    send = sender()
+    send.another = sender       # send.another(3) gives a different version of the same rewrite
     return send
 
 
@@ -110,12 +114,13 @@ def _summary(text: str) -> dict:
     return {"words": scored["words"], "points_per_1000_words": scored["per_1000_words"],
             "signs": [{"label": item["label"], "count": item["count"]} for item in scored["found"]],
             "words_per_sentence": measured["words_per_sentence"],
+            "reading_grade": measured["reading_grade"],
             "heavy_per_1000_words": measured["heavy_per_1000_words"]}
 
 
-def checked(before: str, after: str) -> dict:
+def checked(before: str, after: str, keep: list[str] | None = None) -> dict:
     """Run the lock and shape the result for the page."""
-    result = check(before, after)
+    result = check(before, after, keep=keep)
     return {"verdict": result["verdict"], "findings": _findings(result), "plain_notes": result["plain"],
             "before": _summary(before), "after": _summary(after)}
 
@@ -136,14 +141,51 @@ def _weight(before: str, after: str) -> float:
 
 HOW_MANY = {"few": 120, "some": 60, "many": 25}     # roughly one slip per this many words
 
+# The voice the person picks. "same" adds nothing: the draft keeps the voice it has.
+TONES = {
+    "same": "",
+    "casual": "Voice: casual, the way you would write to a colleague you like. Contractions, short sentences, no stiff phrases.",
+    "professional": "Voice: professional and direct, the way a good manager writes. Polite, plain, no slang and no chattiness.",
+    "academic": "Voice: academic. Keep the terms of the field and every hedge. Full sentences, no contractions, no chattiness.",
+    "simple": "Voice: as simple as possible. Short sentences and everyday words, so that a 12-year-old could follow it. "
+              "Keep the terms of the field when there is no simple word that means exactly the same.",
+}
+STRENGTHS = {
+    "light": "Change as little as you can. Cut stock phrases and swap heavy words. Leave the sentences as they are otherwise.",
+    "standard": "",
+    "strong": "Rework it freely. Cut hard, merge or split sentences, and reorder within a paragraph where it reads better. "
+              "The facts and claims must still all be there.",
+}
+MOST_SAMPLE = 4000
 
-def rewrite(text: str, send: Callable[[list[dict]], str], slips: bool | list[str] = False,
-            how_many: str = "some") -> dict:
-    """Ask the model for a rewrite, check it, and ask for fixes if the lock fails."""
+
+def brief(text: str, tone: str = "same", strength: str = "standard", keep: list[str] | None = None,
+          sample: str = "") -> str:
+    """The first message to the model: the draft, and what the person asked for."""
     first = "Here is the draft to edit:\n\n" + text
+    asks = [line for line in (TONES.get(tone, ""), STRENGTHS.get(strength, "")) if line]
+    if keep:
+        asks.append("Keep these words and phrases exactly as written, every time they appear: "
+                    + "; ".join(f'"{k}"' for k in keep) + ".")
+    if asks:
+        first += "\n\nWhat the author asked for:\n" + "\n".join("- " + line for line in asks)
+    if sample.strip():
+        first += ("\n\nBelow is a sample of the author's own writing. Copy its habits: how long the sentences are, "
+                  "how blunt it is, whether it says \"I\", how it opens. Take nothing else from it. Its facts, names "
+                  "and subject do not belong in the rewrite.\n\n--- sample ---\n" + sample.strip()[:MOST_SAMPLE]
+                  + "\n--- end of sample ---")
     seen = leftovers(text)
     if seen:
         first += "\n\nA scan found these phrases in the draft. Cut or reword each one:\n" + "\n".join("- " + s for s in seen)
+    return first
+
+
+def rewrite(text: str, send: Callable[[list[dict]], str], slips: bool | list[str] = False,
+            how_many: str = "some", tone: str = "same", strength: str = "standard",
+            keep: list[str] | None = None, sample: str = "") -> dict:
+    """Ask the model for a rewrite, check it, and ask for fixes if the lock fails."""
+    keep = [k for k in (keep or []) if k.strip()][:30]
+    first = brief(text, tone, strength, keep, sample)
     messages = [{"role": "system", "content": RULES}, {"role": "user", "content": first}]
     best, best_result, tries, polished = None, None, 0, False
     for _ in range(FIX_ROUNDS + 2):
@@ -151,7 +193,7 @@ def rewrite(text: str, send: Callable[[list[dict]], str], slips: bool | list[str
         reply = tidy(send(messages))
         if not reply:
             raise ModelError("The model gave an empty answer.")
-        result = check(text, reply)
+        result = check(text, reply, keep=keep)
         better = (best is None or len(result["fail"]) < len(best_result["fail"])
                   or (len(result["fail"]) == len(best_result["fail"])
                       and _weight(text, reply) < _weight(text, best)))
@@ -175,7 +217,7 @@ def rewrite(text: str, send: Callable[[list[dict]], str], slips: bool | list[str
                         + "\n".join("- " + s for s in new) + "\n\nCut each one, unless the draft says the same thing in other words.")
             ask += "\n\nDo not touch any number, name, date, quotation or link. Reply with the full text only."
         messages += [{"role": "assistant", "content": reply}, {"role": "user", "content": ask}]
-    out = checked(text, best)
+    out = checked(text, best, keep)
     out.update({"rewrite": best, "tries": tries, "slips": [], "with_slips": None})
     if slips and out["verdict"] != "fail":
         kinds = [k for k in slips if k in quirks.KINDS] if isinstance(slips, list) else None
@@ -267,16 +309,25 @@ def handler(send: Callable[[list[dict]], str], status: Callable[[], dict]):
                     return self._json(400, {"error": "Paste both the original and the rewrite."})
                 if max(len(before), len(after)) > MOST_CHARACTERS:
                     return self._json(413, {"error": f"Keep each text under {MOST_CHARACTERS:,} characters."})
-                return self._json(200, checked(before, after))
+                keep = data.get("keep")
+                return self._json(200, checked(before, after, [k for k in keep if isinstance(k, str)]
+                                               if isinstance(keep, list) else None))
             if self.path == "/api/rewrite":
                 text = field("text")
                 if not text.strip():
                     return self._json(400, {"error": "Paste some text first."})
                 if len(text) > MOST_CHARACTERS:
                     return self._json(413, {"error": f"Keep the text under {MOST_CHARACTERS:,} characters."})
+                keep = data.get("keep")
+                keep = [k for k in keep if isinstance(k, str)] if isinstance(keep, list) else []
+                another = data.get("another")
+                sender = send.another(another) if isinstance(another, int) and another > 0 and hasattr(send, "another") else send
                 try:
-                    return self._json(200, rewrite(text, send, slips=_slips(data.get("slips")),
-                                                        how_many=str(data.get("how_many") or "some")))
+                    return self._json(200, rewrite(text, sender, slips=_slips(data.get("slips")),
+                                                   how_many=str(data.get("how_many") or "some"),
+                                                   tone=str(data.get("tone") or "same"),
+                                                   strength=str(data.get("strength") or "standard"),
+                                                   keep=keep, sample=field("sample")))
                 except ModelError:
                     return self._json(503, {"error": "The model on this computer did not answer. "
                                                      "Check that it is running, then try again."})

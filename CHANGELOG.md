@@ -6,6 +6,13 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ### 2026-11-30
 
+- The page lets you pick a voice: keep your own, casual, professional, academic, or as simple as possible.
+- The page lets you say how much to change: a little, a fair amount, or a lot.
+- You can name words to keep exactly. If one goes missing the rewrite fails and is sent back. `ownwords check --keep "front light"` does the same on the command line.
+- You can paste a sample of your own writing, and the rewrite copies its habits.
+- "Show what changed" marks every word that was cut or added. "Another version" asks for a different rewrite.
+- The before-and-after table and `ownwords score` now show the school grade needed to read the text.
+- These came from looking at what QuillBot, Grammarly and the open humanizer skills offer. A detector score was left out on purpose.
 - Small mistakes now come in four kinds you can pick from: spelling, grammar, punctuation and spacing. Grammar and most of the punctuation and spacing mistakes are new.
 - `ownwords quirks --kinds grammar,spacing` adds only the kinds you name.
 - The browser page has a tick box for each kind, and a choice of a few, some or a lot. All are off unless you tick one.
