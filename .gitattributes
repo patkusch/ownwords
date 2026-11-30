@@ -2,3 +2,5 @@
 # Sample texts must not change by a single character between computers.
 evals/** -text
 examples/*.txt -text
+# Screenshots are pictures, not text.
+*.png binary
