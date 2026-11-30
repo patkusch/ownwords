@@ -324,6 +324,21 @@ class CommandLine(unittest.TestCase):
         self.assertIn("do_not_enforce", json.loads(self.run_cli("tells", "--json").stdout))
 
 
+class Docs(unittest.TestCase):
+    def test_every_link_between_pages_leads_somewhere(self):
+        import re
+        pages = [p for p in ROOT.rglob("*.md") if ".git" not in p.parts and "evals" not in p.parts]
+        self.assertGreater(len(pages), 5)
+        broken = []
+        for page in pages:
+            for target in re.findall(r"\]\(([^)\s]+)\)", page.read_text(encoding="utf-8")):
+                if target.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                if not (page.parent / target.split("#")[0]).exists():
+                    broken.append(f"{page.relative_to(ROOT)} -> {target}")
+        self.assertEqual(broken, [])
+
+
 class Added(unittest.TestCase):
     BEFORE = ("The pilot ran across 12 clinics. In order to facilitate this, the team utilized a scheduling tool. "
               "Wait times may have fallen by 15%.")
