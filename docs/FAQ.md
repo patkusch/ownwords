@@ -18,6 +18,12 @@ That is a false alarm. Run the check again with `--waive` and a reason. The reas
 **The checker passed a rewrite that changed something. How?**
 It compares key items, not meaning. It misses two numbers swapped with each other, and a fact moved onto the wrong subject. The [results page](RESULTS.md) lists what it misses and how often. Read the rewrite once yourself.
 
+**It says "look at" a sentence that seems fine. Why?**
+The sentence, or part of it, uses words the original did not. That is how a new claim usually shows up, but an honest rewording can look the same. Nothing has failed. Read the sentence, and keep it if it says what you meant.
+
+**It passed, but a sentence was added. How?**
+The check only compares words. A new sentence built from words the original already used is not noticed.
+
 **Can I choose how it sounds?**
 On the page, yes. Pick a voice, say how much to change, name words to keep, or paste your own writing for it to copy. The check runs the same way whatever you pick.
 
