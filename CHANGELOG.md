@@ -6,6 +6,10 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ### 2026-11-30
 
+- Added a page listing what is not done yet, and an index for the docs folder.
+- The tucked-in opinion from a live rewrite is now a saved case that must stay noticed.
+- CI now installs the package and checks the page comes with it.
+- The page no longer answers the browser's request for an icon with an error.
 - Added a guide to the browser page, and an example of a rewrite that slips in an opinion.
 - The results page now says a reshaped date can slip through: "3 March 2025 to June 2025" became "March 3 to June 2025" and passed.
 - The word count on the page now matches the checker's.
