@@ -5,6 +5,12 @@ type: software
 authors:
   - family-names: Kusch
     given-names: Patricia
+abstract: "Rewrites machine-sounding text in plain words, then checks that no number, name, quotation or claim changed."
 repository-code: "https://github.com/patkusch/ownwords"
+url: "https://github.com/patkusch/ownwords"
+keywords:
+  - writing
+  - plain English
+  - fact checking
 license: MIT
 version: 0.1.0
