@@ -282,6 +282,12 @@ def handler(send: Callable[[list[dict]], str], status: Callable[[], dict]):
                 return self._reply(200, PAGE.read_bytes(), "text/html; charset=utf-8")
             if self.path == "/api/status":
                 return self._json(200, status())
+            if self.path == "/favicon.ico":
+                # Browsers ask for this on their own. There is no icon, and that is not an error.
+                self.send_response(204)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return None
             self._json(404, {"error": "Nothing here."})
 
         def do_POST(self) -> None:

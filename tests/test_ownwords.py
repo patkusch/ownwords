@@ -425,6 +425,11 @@ class Web(unittest.TestCase):
         self.assertIn("Rewrite my text", page)
         self.assertTrue(json.loads(self.call("/api/status")[1])["running"])
 
+    def test_the_icon_a_browser_asks_for_is_not_an_error(self):
+        self.start([self.GOOD])
+        self.assertEqual(self.call("/favicon.ico")[0], 204)
+        self.assertEqual(self.call("/nothing-here")[0], 404)
+
     def test_good_rewrite_passes_first_time(self):
         self.start([self.GOOD])
         code, body = self.call("/api/rewrite", {"text": self.DRAFT})
