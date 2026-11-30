@@ -22,3 +22,6 @@ jobs:
       - run: python -m unittest discover -s tests
       # The checker must keep catching every planted error it caught before.
       - run: python scripts/bench.py --gate
+      # The package must install cleanly and bring its page and its list of signs with it.
+      - run: pip install .
+      - run: cd "$RUNNER_TEMP" && ownwords --version && python -c "import ownwords, pathlib; d = pathlib.Path(ownwords.__file__).parent; assert (d / 'web.html').exists() and (d / 'tells.json').exists()"
