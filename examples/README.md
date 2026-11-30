@@ -1,9 +1,10 @@
 # Examples
 
-Three short texts to try the checker on.
+Four short texts to try the checker on.
 
 - `before.txt` is a stiff machine draft.
 - `good-rewrite.txt` says the same thing in plainer words. Every fact is still there.
+- `added-claim.txt` keeps every fact but slips in an opinion nobody stated: "Staff found the new system encouraging".
 - `bad-rewrite.txt` reads well but changed the facts: a number, a month, a citation, a quotation, and how sure the claims are.
 
 The good rewrite passes:
@@ -18,4 +19,10 @@ The bad rewrite fails, and the checker lists each thing that changed:
 python3 scripts/ownwords check examples/before.txt examples/bad-rewrite.txt
 ```
 
-Run both from the top folder of the project.
+The rewrite with the added opinion does not fail, because no fact changed. The checker points at the new part and asks a person to look:
+
+```bash
+python3 scripts/ownwords check examples/before.txt examples/added-claim.txt
+```
+
+Run all three from the top folder of the project.

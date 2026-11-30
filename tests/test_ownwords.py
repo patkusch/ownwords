@@ -301,6 +301,9 @@ class CommandLine(unittest.TestCase):
         before = str(ROOT / "examples" / "before.txt")
         self.assertEqual(self.run_cli("check", before, str(ROOT / "examples" / "good-rewrite.txt")).returncode, 0)
         self.assertEqual(self.run_cli("check", before, str(ROOT / "examples" / "bad-rewrite.txt")).returncode, 1)
+        added = self.run_cli("check", before, str(ROOT / "examples" / "added-claim.txt"))
+        self.assertEqual(added.returncode, 3)
+        self.assertIn("Staff found the new system encouraging", added.stdout)
 
     def test_quirks_takes_a_list_of_kinds(self):
         a = str(self.dir / "a.txt")
