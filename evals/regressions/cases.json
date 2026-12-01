@@ -82,5 +82,13 @@
   "after": "It ran in 40 clinics with 12 staff.",
   "expect": "review",
   "kinds": ["numbers-swapped"]
+ },
+ {
+  "name": "two names changed places",
+  "why": "Both names are still on the page, so comparing lists cannot see who did what.",
+  "before": "Lena approved the budget. Tariq raised the delay.",
+  "after": "Tariq approved the budget. Lena raised the delay.",
+  "expect": "review",
+  "kinds": ["names-swapped"]
  }
 ]
