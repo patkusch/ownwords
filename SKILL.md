@@ -141,7 +141,7 @@ The name to put after `--waive` is the word in brackets at the end of each findi
 
 Never waive a lost or added number, date, quote, link or citation. Restore it. A `doubt-removed` finding may be waived only when two words of doubt sat on the same verb and one remains, as in "could potentially" cut to "could". A `name-lost` or `name-added` finding may be waived only when the word is plainly an ordinary word with a capital letter, such as the first word of a label, and never when it is a person, place, product or organisation.
 
-The script cannot see everything. It does not notice a fact moved onto the wrong subject, a swap of two numbers when one of them appears more than once, or a sentence whose meaning changed without any of its key words changing. Read your rewrite against the original once more yourself, sentence by sentence.
+The script cannot see everything. It does not notice a fact moved onto the wrong subject, a swap of two names that sit beside the same words, or a sentence whose meaning changed without any of its key words changing. Read your rewrite against the original once more yourself, sentence by sentence.
 
 ## Step 4b. Small slips, only if asked
 
