@@ -123,6 +123,10 @@ python3 <this skill's folder>/scripts/ownwords check original.txt rewrite.txt --
 
 If the check says a sentence may be new, compare it with the original. Cut it unless the original says the same thing in other words.
 
+If the check says a date lost a part, the day or year that sat beside a month now sits somewhere else. Write the date in full again, as the original had it.
+
+If the check says two numbers may have changed places, find both in the original. Put each one back beside the thing it counted.
+
 A comment tacked on the end of a sentence sometimes carries a real claim, such as a cause. Keep the claim as a plain clause. Do not cut it.
 
 If the original holds a mistake of its own, such as two dates that disagree or a repeated word, do not fix a fact yourself. Keep it, and ask the person. A plainly repeated word may be fixed, and you say so.
@@ -137,7 +141,7 @@ The name to put after `--waive` is the word in brackets at the end of each findi
 
 Never waive a lost or added number, date, quote, link or citation. Restore it. A `doubt-removed` finding may be waived only when two words of doubt sat on the same verb and one remains, as in "could potentially" cut to "could". A `name-lost` or `name-added` finding may be waived only when the word is plainly an ordinary word with a capital letter, such as the first word of a label, and never when it is a person, place, product or organisation.
 
-The script cannot see everything. It does not notice two numbers swapped with each other, a fact moved onto the wrong subject, or a sentence whose meaning changed without any of its key words changing. Read your rewrite against the original once more yourself, sentence by sentence.
+The script cannot see everything. It does not notice a fact moved onto the wrong subject, a swap of two numbers when one of them appears more than once, or a sentence whose meaning changed without any of its key words changing. Read your rewrite against the original once more yourself, sentence by sentence.
 
 ## Step 4b. Small slips, only if asked
 
