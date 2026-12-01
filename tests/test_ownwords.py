@@ -353,6 +353,14 @@ class Moved(unittest.TestCase):
         self.assertNotIn("date-reshaped", got)
 
 
+    def test_may_is_a_month_only_with_a_day_or_year(self):
+        from ownwords import moved
+        self.assertEqual(moved.dates_reshaped("It opens on 5 May 2026 and closes in June 2026.",
+                                              "It opens on May 5 and closes in June 2026."),
+                         ["May had the year 2026 beside it"])
+        self.assertEqual(moved.dates_reshaped("Costs may rise by 5 points in 2026.",
+                                              "In 2026 costs may go up 5 points."), [])
+
     def test_two_numbers_that_changed_places_are_pointed_at(self):
         result = check("It ran in 12 clinics with 40 staff.", "It ran in 40 clinics with 12 staff.")
         self.assertEqual(result["verdict"], "review")

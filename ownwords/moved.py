@@ -19,7 +19,7 @@ import re
 from . import facts
 from .added import SMALL, _stem
 
-_MONTH = "|".join(sorted(facts.MONTHS, key=len, reverse=True))
+_MONTH = "|".join(sorted([*facts.MONTHS, "may"], key=len, reverse=True))
 _DAY = r"(\d{1,2})(?:st|nd|rd|th)?"
 _YEAR = r"((?:19|20)\d{2})"
 _TO = r"\s*(?:to|and|until|through|-|–|—)\s*"
@@ -43,7 +43,7 @@ def _dates(text: str) -> dict:
             continue
         if month.lower() == "may" and not (days or year):
             continue  # "may" the verb
-        name = facts.MONTHS[month.lower()]
+        name = facts.MONTHS.get(month.lower(), "may")
         entry = found.setdefault(name, {"day": set(), "year": set(), "as": month})
         entry["day"].update(str(int(d)) for d in days if 1 <= int(d) <= 31)
         if year:
