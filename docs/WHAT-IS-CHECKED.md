@@ -21,6 +21,13 @@ The lock compares the original with the rewrite. It reports each of these if it 
 - A word of certainty was added, such as "definitely".
 - The number of "not" words changed. A meaning may have flipped.
 
+## Facts in the wrong place
+
+- A month is still named, but the day or year that sat beside it now sits somewhere else.
+- Two numbers have each taken the other's place.
+
+Both are marked "review", because honest rewording can look the same.
+
 ## Words you asked to keep
 
 - A word or phrase you named with `--keep`, or in the "Words to keep" box on the page, appears less often than in the original.
