@@ -370,6 +370,11 @@ class Moved(unittest.TestCase):
         self.assertIn("numbers-swapped", kinds("She married in 1835. By the time she died it was 1852.",
                                                "She married in 1852. By the time she died it was 1835."))
 
+    def test_a_swap_is_seen_when_one_number_appears_twice(self):
+        before = "The 2026 plan covers 9 sites. Work starts in spring. The 2026 budget is fixed."
+        after = "The 9 plan covers 2026 sites. Work starts in spring. The 2026 budget is fixed."
+        self.assertIn("numbers-swapped", kinds(before, after))
+
     def test_numbers_moved_with_their_words_are_left_alone(self):
         self.assertEqual(kinds("It ran in 12 clinics with 40 staff.", "With 40 staff, it ran in 12 clinics."), set())
         self.assertEqual(kinds("It ran in 12 clinics with 40 staff.", "Forty staff ran it in twelve clinics."), set())

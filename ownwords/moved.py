@@ -15,6 +15,7 @@ own, because honest rewording can look the same.
 from __future__ import annotations
 
 import re
+from collections import Counter
 
 from . import facts
 from .added import SMALL, _stem
@@ -66,34 +67,63 @@ def dates_reshaped(before: str, after: str) -> list[str]:
     return lost
 
 
+def _neighbours(text: str, start: int, end: int) -> tuple:
+    """The meaning-carrying word just before a place in the text, and the one just after."""
+    def words(chunk: str) -> list:
+        return [_stem(w) for w in WORD_RE.findall(chunk)
+                if w.lower() not in SMALL and _stem(w) not in SMALL and w.lower() not in facts.MONTHS]
+    left = words(re.split(r"[.!?\n]|\d", text[max(0, start - 80):start])[-1])
+    right = words(re.split(r"[.!?\n]|\d", text[end:end + 80])[0])
+    return (left[-1] if left else "", right[0] if right else "")
+
+
 def _beside(text: str) -> dict:
-    """For each number, the meaning-carrying word just before it and the one just after."""
+    """For each number, the words beside every place it appears."""
     text = facts.URL_RE.sub(lambda m: " " * len(m.group(0)), text)
     found: dict = {}
     for match in NUMBER_RE.finditer(text):
-        def words(chunk: str) -> list:
-            return [_stem(w) for w in WORD_RE.findall(chunk)
-                    if w.lower() not in SMALL and _stem(w) not in SMALL and w.lower() not in facts.MONTHS]
-        left = words(re.split(r"[.!?\n]|\d", text[max(0, match.start() - 80):match.start()])[-1])
-        right = words(re.split(r"[.!?\n]|\d", text[match.end():match.end() + 80])[0])
-        key = match.group(0).replace(",", "")
-        found.setdefault(key, []).append((left[-1] if left else "", right[0] if right else ""))
+        found.setdefault(match.group(0).replace(",", ""), []).append(_neighbours(text, match.start(), match.end()))
     return found
 
 
-def numbers_swapped(before: str, after: str) -> list[str]:
-    """Pairs of numbers that each now sit where the other one sat."""
-    was, now = _beside(before), _beside(after)
-    shared = sorted(n for n in was if n in now and len(was[n]) == 1 and len(now[n]) == 1)
+def _beside_names(text: str, names: set) -> dict:
+    """For each name, the words beside every place it appears."""
+    text = facts.URL_RE.sub(lambda m: " " * len(m.group(0)), text)
+    found: dict = {}
+    for name in names:
+        for match in re.finditer(rf"(?<![\w'’-]){re.escape(name)}(?![\w-])", text):
+            found.setdefault(name, []).append(_neighbours(text, match.start(), match.end()))
+    return found
+
+
+def _swapped(was: dict, now: dict) -> list[str]:
+    """Pairs that each now sit where the other one sat."""
+    shared = sorted(k for k in was if k in now)
+    moved_from = {k: Counter(was[k]) - Counter(now[k]) for k in shared}   # places it left
+    moved_to = {k: Counter(now[k]) - Counter(was[k]) for k in shared}     # places it turned up
     pairs = []
     for i, a in enumerate(shared):
         for b in shared[i + 1:]:
-            if was[a][0] != was[b][0] and now[a][0] == was[b][0] and now[b][0] == was[a][0]:
-                pairs.append(f"{a} and {b}")   # both neighbours match, even where one side has no word
+            # Both neighbours match, even where one side has no word.
+            if moved_to[a] & moved_from[b] and moved_to[b] & moved_from[a]:
+                pairs.append(f"{a} and {b}")
                 continue
-            for side in (1, 0):   # the word after the number first, then the word before
+            if not (len(was[a]) == len(now[a]) == len(was[b]) == len(now[b]) == 1):
+                continue
+            for side in (1, 0):   # the word after first, then the word before
                 a_was, b_was, a_now, b_now = was[a][0][side], was[b][0][side], now[a][0][side], now[b][0][side]
                 if a_was and b_was and a_was != b_was and a_now == b_was and b_now == a_was:
                     pairs.append(f"{a} and {b}")
                     break
     return pairs
+
+
+def numbers_swapped(before: str, after: str) -> list[str]:
+    """Pairs of numbers that each now sit where the other one sat."""
+    return _swapped(_beside(before), _beside(after))
+
+
+def names_swapped(before: str, after: str) -> list[str]:
+    """Pairs of names that each now sit where the other one sat."""
+    names = {n for n in facts.extract(before)["name"] if len(n) > 2}
+    return _swapped(_beside_names(before, names), _beside_names(after, names))
