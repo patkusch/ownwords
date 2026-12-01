@@ -380,6 +380,18 @@ class Moved(unittest.TestCase):
         self.assertEqual(kinds("It ran in 12 clinics with 40 staff.", "Forty staff ran it in twelve clinics."), set())
 
 
+    def test_two_names_that_changed_places_are_pointed_at(self):
+        result = check("Lena approved the budget. Tariq raised the delay.",
+                       "Tariq approved the budget. Lena raised the delay.")
+        self.assertEqual(result["verdict"], "review")
+        self.assertEqual([(f["kind"], f["detail"]) for f in result["review"]], [("names-swapped", "Lena and Tariq")])
+
+    def test_names_moved_with_their_words_are_left_alone(self):
+        before = "Lena approved the budget. Tariq raised the delay."
+        self.assertEqual(kinds(before, "Tariq raised the delay. Lena approved the budget."), set())
+        self.assertEqual(kinds("Lena and Tariq met in Leeds.", "Tariq and Lena met in Leeds."), set())
+
+
 class Docs(unittest.TestCase):
     def test_every_link_between_pages_leads_somewhere(self):
         import re

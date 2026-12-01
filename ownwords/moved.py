@@ -123,7 +123,16 @@ def numbers_swapped(before: str, after: str) -> list[str]:
     return _swapped(_beside(before), _beside(after))
 
 
+def _name_like(text: str) -> set:
+    """Names, plus capitalised words that open a sentence and are never written small."""
+    found = facts.extract(text)
+    openers = {m.group(1) for m in re.finditer(r"(?:^|[.!?]\s+|\n)([A-Z][a-z]{2,})\b", text)}
+    return {n for n in found["name"] if len(n) > 2} | {
+        w for w in openers if w.lower() not in found["_lower"] and w.lower() not in facts.FUNCTION_WORDS
+        and w.lower() not in SMALL and w.lower() not in facts.MONTHS}
+
+
 def names_swapped(before: str, after: str) -> list[str]:
     """Pairs of names that each now sit where the other one sat."""
-    names = {n for n in facts.extract(before)["name"] if len(n) > 2}
+    names = _name_like(before)
     return _swapped(_beside_names(before, names), _beside_names(after, names))
