@@ -88,6 +88,9 @@ def numbers_swapped(before: str, after: str) -> list[str]:
     pairs = []
     for i, a in enumerate(shared):
         for b in shared[i + 1:]:
+            if was[a][0] != was[b][0] and now[a][0] == was[b][0] and now[b][0] == was[a][0]:
+                pairs.append(f"{a} and {b}")   # both neighbours match, even where one side has no word
+                continue
             for side in (1, 0):   # the word after the number first, then the word before
                 a_was, b_was, a_now, b_now = was[a][0][side], was[b][0][side], now[a][0][side], now[b][0][side]
                 if a_was and b_was and a_was != b_was and a_now == b_was and b_now == a_was:

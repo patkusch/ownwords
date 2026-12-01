@@ -366,6 +366,10 @@ class Moved(unittest.TestCase):
         self.assertEqual(result["verdict"], "review")
         self.assertEqual([(f["kind"], f["detail"]) for f in result["review"]], [("numbers-swapped", "12 and 40")])
 
+    def test_a_swap_is_seen_when_a_number_has_a_word_on_one_side_only(self):
+        self.assertIn("numbers-swapped", kinds("She married in 1835. By the time she died it was 1852.",
+                                               "She married in 1852. By the time she died it was 1835."))
+
     def test_numbers_moved_with_their_words_are_left_alone(self):
         self.assertEqual(kinds("It ran in 12 clinics with 40 staff.", "With 40 staff, it ran in 12 clinics."), set())
         self.assertEqual(kinds("It ran in 12 clinics with 40 staff.", "Forty staff ran it in twelve clinics."), set())
