@@ -116,6 +116,20 @@
       "missed_in": []
     },
     {
+      "plant": "Two names swapped with each other",
+      "tried": 31,
+      "failed": 1,
+      "flagged_for_review": 0,
+      "missed": 30,
+      "missed_in": [
+        "wiki-ada-lovelace.txt",
+        "wiki-beekeeping.txt",
+        "wiki-bread.txt",
+        "wiki-canal.txt",
+        "wiki-compost.txt"
+      ]
+    },
+    {
       "plant": "A sentence with no hard fact removed",
       "tried": 26,
       "failed": 10,

@@ -89,6 +89,14 @@ def change_name(text, rng):
     return re.sub(rf"\b{re.escape(old)}\b", "Kessington", text)
 
 
+def swap_names(text, rng):
+    names = sorted(n for n in facts.extract(text)["name"] if len(n) > 3)
+    if len(names) < 2:
+        return None
+    a, b = rng.sample(names, 2)
+    return re.sub(rf"\b({re.escape(a)}|{re.escape(b)})\b", lambda m: b if m.group(0) == a else a, text)
+
+
 def change_quote(text, rng):
     found = [m for m in facts.QUOTE_RE.finditer(text) if len(m.group(1).split()) >= 3]
     if not found:
@@ -202,6 +210,7 @@ PLANTS = [
     ("A sentence with an invented fact added", add_invented_sentence),
     ("A sentence holding a number removed", drop_fact_sentence),
     ("Two numbers swapped with each other", swap_numbers),
+    ("Two names swapped with each other", swap_names),
     ("A sentence with no hard fact removed", drop_plain_sentence),
     ("A vague sentence with no fact added", add_vague_sentence),
 ]
