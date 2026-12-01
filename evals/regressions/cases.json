@@ -66,5 +66,21 @@
   "after": "The pilot ran in 12 clinics. The team found this encouraging, and the full report is at https://example.org/report.",
   "expect": "review",
   "kinds": ["part-new"]
+ },
+ {
+  "name": "date lost its year to the date after it",
+  "why": "A live rewrite on 2026-11-30 turned a full date into a day and month, and the check passed it.",
+  "before": "The trial ran from 3 March 2025 to June 2025 with 40 people.",
+  "after": "The trial ran from March 3 to June 2025 with 40 people.",
+  "expect": "review",
+  "kinds": ["date-reshaped"]
+ },
+ {
+  "name": "two numbers changed places",
+  "why": "Both numbers are still on the page, so comparing lists cannot see it.",
+  "before": "It ran in 12 clinics with 40 staff.",
+  "after": "It ran in 40 clinics with 12 staff.",
+  "expect": "review",
+  "kinds": ["numbers-swapped"]
  }
 ]
