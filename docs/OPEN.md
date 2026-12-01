@@ -6,7 +6,7 @@ What is still open, so nobody has to guess.
 
 - **A new sentence made of old words.** The added-text check compares words. A new claim built only from words the original used is not noticed.
 - **A removed sentence with no number or name in it.** Caught about half the time. A check for this was tried and raised far too many false alarms. See [what was turned down](REJECTED.md).
-- **Some swapped numbers.** 7 of 30 planted swaps are still missed, mostly where a number appears twice.
+- **Some swapped numbers.** 3 of 30 planted swaps are still missed, all where a number appears more than once.
 - **A fact moved to the wrong subject.** The checker does not read for meaning.
 - **A reshaped date written in digits,** such as 03/03/2025. Only dates with the month as a word are looked at part by part.
 

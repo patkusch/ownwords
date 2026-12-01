@@ -25,7 +25,7 @@ Each sample text was damaged in one known way, and the checker was asked whether
 
 | What was planted | Tried | Caught |
 |---|---|---|
-| Two numbers swapped with each other | 30 | 23 (11 failed, 12 as a point to review) |
+| Two numbers swapped with each other | 30 | 27 (11 failed, 16 as a point to review) |
 | A sentence with no number or name removed | 26 | 13 |
 | A vague sentence with no fact added | 32 | 29 (all as a point to review) |
 
@@ -37,7 +37,7 @@ Since 2026-11-30 the same test is also run on each part of a longer sentence, be
 
 The part check adds its own false alarms. Across the same 80 skill rewrites it pointed at 5 parts, and all 5 were rewordings, such as "The system went live anyway" for "Despite this, the system was activated". Across the 16 rewrites made without the skill it pointed at 14 parts in 11 texts. Again I set the strictness after looking at these rewrites, held-out ones included, so this is a best case and not a clean test.
 
-Until 2026-12-01 the swapped-numbers row was 11 of 30. The checker now looks at the word just after each number, and the word just before it. If two numbers have each taken the other's word, it reports the pair for a person to look at. It still misses 7 of 30. Those are swaps where a number appears more than once, or where both numbers sit beside the same words.
+Until 2026-12-01 the swapped-numbers row was 11 of 30. The checker now looks at the word just after each number, and the word just before it. If two numbers have each taken the other's word, it reports the pair for a person to look at. It still misses 3 of 30. In all three, one of the numbers appears more than once in the text, and the checker cannot tell which copy moved.
 
 A date written a different way used to slip through. On 2026-11-30, "3 March 2025 to June 2025" was rewritten as "March 3 to June 2025" and the check passed. The year was still on the page, but it no longer belonged to the first date. Since 2026-12-01 the checker reports a month that lost a day or year which is still somewhere in the text. It only knows dates written with the month as a word. A date such as 03/03/2025 is compared whole, as before.
 

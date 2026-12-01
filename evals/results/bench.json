@@ -111,14 +111,12 @@
       "plant": "Two numbers swapped with each other",
       "tried": 30,
       "failed": 11,
-      "flagged_for_review": 12,
-      "missed": 7,
+      "flagged_for_review": 16,
+      "missed": 3,
       "missed_in": [
-        "wiki-ada-lovelace.txt",
         "wiki-compost.txt",
-        "wiki-great-fire-of-london.txt",
-        "01-email.txt",
-        "02-readme.txt"
+        "08-meeting.txt",
+        "13-case.txt"
       ]
     },
     {
