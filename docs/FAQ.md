@@ -16,7 +16,7 @@ Yes. Give it any original and any rewrite, whoever or whatever wrote them.
 That is a false alarm. Run the check again with `--waive` and a reason. The reason is printed in the report, so nothing is hidden. Please also open an issue so the false alarm can be fixed.
 
 **The checker passed a rewrite that changed something. How?**
-It compares key items, not meaning. It misses a fact moved onto the wrong subject, and about one in ten swaps of two numbers. The [results page](RESULTS.md) lists what it misses and how often. Read the rewrite once yourself.
+It compares key items, not meaning. It misses a fact moved onto the wrong subject, and about one in four swaps of two names. The [results page](RESULTS.md) lists what it misses and how often. Read the rewrite once yourself.
 
 **It says "look at" a sentence that seems fine. Why?**
 The sentence, or part of it, uses words the original did not. That is how a new claim usually shows up, but an honest rewording can look the same. Nothing has failed. Read the sentence, and keep it if it says what you meant.
