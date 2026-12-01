@@ -111,13 +111,9 @@
       "plant": "Two numbers swapped with each other",
       "tried": 30,
       "failed": 11,
-      "flagged_for_review": 16,
-      "missed": 3,
-      "missed_in": [
-        "wiki-compost.txt",
-        "08-meeting.txt",
-        "13-case.txt"
-      ]
+      "flagged_for_review": 19,
+      "missed": 0,
+      "missed_in": []
     },
     {
       "plant": "A sentence with no hard fact removed",
