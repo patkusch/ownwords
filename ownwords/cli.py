@@ -40,6 +40,7 @@ PLAIN = {
     "sentences-added": "There are noticeably more sentences than before",
     "kept-word-lost": "A word you asked to keep is missing",
     "date-reshaped": "A date lost a part that is still on the page, so check which date it belongs to",
+    "numbers-swapped": "Two numbers may have changed places",
     "part-new": "Part of a sentence uses words the original did not, so it may be new",
     "sentence-new": "A sentence uses words the original did not, so it may be new",
 }

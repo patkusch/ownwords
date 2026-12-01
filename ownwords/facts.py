@@ -259,4 +259,6 @@ def compare(before: str, after: str) -> list[dict]:
     from . import moved
     for detail in moved.dates_reshaped(before, after):
         findings.append({"level": "review", "kind": "date-reshaped", "detail": detail})
+    for detail in moved.numbers_swapped(before, after):
+        findings.append({"level": "review", "kind": "numbers-swapped", "detail": detail})
     return findings

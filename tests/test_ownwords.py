@@ -353,6 +353,16 @@ class Moved(unittest.TestCase):
         self.assertNotIn("date-reshaped", got)
 
 
+    def test_two_numbers_that_changed_places_are_pointed_at(self):
+        result = check("It ran in 12 clinics with 40 staff.", "It ran in 40 clinics with 12 staff.")
+        self.assertEqual(result["verdict"], "review")
+        self.assertEqual([(f["kind"], f["detail"]) for f in result["review"]], [("numbers-swapped", "12 and 40")])
+
+    def test_numbers_moved_with_their_words_are_left_alone(self):
+        self.assertEqual(kinds("It ran in 12 clinics with 40 staff.", "With 40 staff, it ran in 12 clinics."), set())
+        self.assertEqual(kinds("It ran in 12 clinics with 40 staff.", "Forty staff ran it in twelve clinics."), set())
+
+
 class Docs(unittest.TestCase):
     def test_every_link_between_pages_leads_somewhere(self):
         import re
