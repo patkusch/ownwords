@@ -119,14 +119,14 @@
       "plant": "Two names swapped with each other",
       "tried": 31,
       "failed": 1,
-      "flagged_for_review": 0,
-      "missed": 30,
+      "flagged_for_review": 23,
+      "missed": 7,
       "missed_in": [
-        "wiki-ada-lovelace.txt",
-        "wiki-beekeeping.txt",
-        "wiki-bread.txt",
-        "wiki-canal.txt",
-        "wiki-compost.txt"
+        "wiki-compost.txt",
+        "03-report.txt",
+        "09-abstract.txt",
+        "11-newsletter.txt",
+        "12-memo.txt"
       ]
     },
     {
