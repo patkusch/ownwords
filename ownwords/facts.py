@@ -256,4 +256,7 @@ def compare(before: str, after: str) -> list[dict]:
             continue
         if name.lower() not in a["_words"]:
             findings.append({"level": "fail", "kind": "name-added", "detail": name})
+    from . import moved
+    for detail in moved.dates_reshaped(before, after):
+        findings.append({"level": "review", "kind": "date-reshaped", "detail": detail})
     return findings

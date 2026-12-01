@@ -328,6 +328,31 @@ class CommandLine(unittest.TestCase):
         self.assertIn("do_not_enforce", json.loads(self.run_cli("tells", "--json").stdout))
 
 
+class Moved(unittest.TestCase):
+    """Facts that are still on the page but no longer in the right place."""
+
+    def test_a_date_that_lost_its_year_is_pointed_at(self):
+        result = check("The trial ran from 3 March 2025 to June 2025 with 40 people.",
+                       "The trial ran from March 3 to June 2025 with 40 people.")
+        self.assertEqual(result["verdict"], "review")
+        self.assertEqual([f["kind"] for f in result["review"]], ["date-reshaped"])
+        self.assertIn("2025", result["review"][0]["detail"])
+
+    def test_a_date_written_another_way_is_left_alone(self):
+        for after in ("From March 3, 2025 until June 2025, the trial ran with 40 people.",
+                      "The trial ran from the 3rd of March 2025 to June 2025 with 40 people."):
+            self.assertEqual(kinds("The trial ran from 3 March 2025 to June 2025 with 40 people.", after), set())
+
+    def test_a_range_of_days_is_left_alone(self):
+        self.assertEqual(kinds("The festival runs from June 12th to 14th, 2026.",
+                               "The festival runs 12 to 14 June 2026."), set())
+
+    def test_a_year_that_is_gone_is_reported_once_as_missing(self):
+        got = kinds("The update is dated October 26, 2023.", "The update is dated October 26.")
+        self.assertIn("number-lost", got)
+        self.assertNotIn("date-reshaped", got)
+
+
 class Docs(unittest.TestCase):
     def test_every_link_between_pages_leads_somewhere(self):
         import re
