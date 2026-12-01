@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Callable
 
-from . import added, plain, quirks, tells
+from . import added, moved, plain, quirks, tells
 from .cli import PLAIN, check
 
 PAGE = Path(__file__).with_name("web.html")
@@ -133,10 +133,19 @@ def leftovers(text: str) -> list[str]:
     return list(dict.fromkeys(found))[:25]
 
 
+def misplaced(before: str, after: str) -> list[str]:
+    """Facts that are still in the rewrite but may sit in the wrong place."""
+    return ([f"{d}. Write that date in full, as the draft has it." for d in moved.dates_reshaped(before, after)]
+            + [f"The numbers {d} may have changed places. Put each back beside what it counted in the draft."
+               for d in moved.numbers_swapped(before, after)]
+            + [f"The names {d} may have changed places. Put each back where the draft has it."
+               for d in moved.names_swapped(before, after)])
+
+
 def _weight(before: str, after: str) -> float:
-    """Lower is better: fewer stock phrases, heavy words and new sentences."""
+    """Lower is better: fewer stock phrases, heavy words, new sentences and misplaced facts."""
     return (tells.score(after)["per_1000_words"] + plain.measure(after)["heavy_per_1000_words"]
-            + 50 * len(added.new_text(before, after)))
+            + 50 * len(added.new_text(before, after)) + 100 * len(misplaced(before, after)))
 
 
 HOW_MANY = {"few": 120, "some": 60, "many": 25}     # roughly one slip per this many words
@@ -205,8 +214,8 @@ def rewrite(text: str, send: Callable[[list[dict]], str], slips: bool | list[str
             problems = "\n".join(f"- {PLAIN.get(f['kind'], f['kind'])}: {f['detail']}" for f in result["fail"])
             ask = FIX.format(problems=problems)
         else:
-            still, new = leftovers(reply), added.new_text(text, reply)
-            if polished or not (still or new):
+            still, new, astray = leftovers(reply), added.new_text(text, reply), misplaced(text, reply)
+            if polished or not (still or new or astray):
                 break
             polished = True     # one more pass, kept only if the lock still passes
             ask = "Your rewrite kept every fact."
@@ -215,7 +224,10 @@ def rewrite(text: str, send: Callable[[list[dict]], str], slips: bool | list[str
             if new:
                 ask += ("\n\nThese sentences, or parts of sentences, say something the draft did not say:\n\n"
                         + "\n".join("- " + s for s in new) + "\n\nCut each one, unless the draft says the same thing in other words.")
-            ask += "\n\nDo not touch any number, name, date, quotation or link. Reply with the full text only."
+            if astray:
+                ask += ("\n\nSome facts may be in the wrong place:\n\n" + "\n".join("- " + s for s in astray))
+            ask += ("\n\nDo not touch any other number, name, date, quotation or link." if astray else
+                    "\n\nDo not touch any number, name, date, quotation or link.") + " Reply with the full text only."
         messages += [{"role": "assistant", "content": reply}, {"role": "user", "content": ask}]
     out = checked(text, best, keep)
     out.update({"rewrite": best, "tries": tries, "slips": [], "with_slips": None})

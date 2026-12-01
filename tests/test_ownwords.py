@@ -567,6 +567,20 @@ class Web(unittest.TestCase):
         self.assertEqual((data["verdict"], data["tries"], data["rewrite"]), ("pass", 2, self.GOOD))
         self.assertIn("This matters a great deal", self.asked[1][-1]["content"])
 
+    def test_model_is_asked_to_put_swapped_numbers_back(self):
+        draft = "The pilot ran in 12 clinics with 40 staff."
+        self.start(["The pilot ran in 40 clinics with 12 staff.", draft])
+        data = json.loads(self.call("/api/rewrite", {"text": draft})[1])
+        self.assertEqual((data["verdict"], data["tries"], data["rewrite"]), ("pass", 2, draft))
+        self.assertIn("12 and 40 may have changed places", self.asked[1][-1]["content"])
+
+    def test_model_is_asked_to_write_a_reshaped_date_in_full(self):
+        draft = "The trial ran from 3 March 2025 to June 2025."
+        self.start(["The trial ran from March 3 to June 2025.", draft])
+        data = json.loads(self.call("/api/rewrite", {"text": draft})[1])
+        self.assertEqual((data["verdict"], data["rewrite"]), ("pass", draft))
+        self.assertIn("Write that date in full", self.asked[1][-1]["content"])
+
     def test_only_the_kinds_ticked_are_added(self):
         long_good = " ".join(["The plan was simple, and the team did well because it was clear."] * 14)
         self.start([long_good])
