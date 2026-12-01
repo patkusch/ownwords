@@ -500,6 +500,14 @@ class Web(unittest.TestCase):
         with urllib.request.urlopen(self.base + "/", timeout=10) as reply:
             self.assertEqual(reply.headers["Referrer-Policy"], "no-referrer")
 
+    def test_the_page_is_told_about_a_reshaped_date_in_plain_words(self):
+        self.start([self.GOOD])
+        code, body = self.call("/api/check", {"before": "It ran from 3 March 2025 to June 2025.",
+                                              "after": "It ran from March 3 to June 2025."})
+        data = json.loads(body)
+        self.assertEqual((code, data["verdict"]), (200, "review"))
+        self.assertIn("check which date it belongs to", json.dumps(data["findings"]))
+
     def test_the_icon_a_browser_asks_for_is_not_an_error(self):
         self.start([self.GOOD])
         self.assertEqual(self.call("/favicon.ico")[0], 204)
