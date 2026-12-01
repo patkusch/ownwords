@@ -125,7 +125,7 @@ If the check says a sentence may be new, compare it with the original. Cut it un
 
 If the check says a date lost a part, the day or year that sat beside a month now sits somewhere else. Write the date in full again, as the original had it.
 
-If the check says two numbers may have changed places, find both in the original. Put each one back beside the thing it counted.
+If the check says two numbers or two names may have changed places, find both in the original. Put each one back where the original has it.
 
 A comment tacked on the end of a sentence sometimes carries a real claim, such as a cause. Keep the claim as a plain clause. Do not cut it.
 
