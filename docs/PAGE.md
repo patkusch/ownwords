@@ -33,7 +33,7 @@ A smaller model answers faster but leaves more stock phrases in. In one short te
 ## What the colours mean
 
 - **Green:** every fact and claim checked is still there.
-- **Amber:** no fact changed, but there is something to look at, such as a sentence that may be new.
+- **Amber:** no fact changed, but there is something to look at, such as a sentence that may be new or two names that may have changed places.
 - **Red:** something changed. The page lists what.
 
 ## If something looks wrong

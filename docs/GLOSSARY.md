@@ -16,7 +16,7 @@
 | Review | The middle result. No fact changed, but there is something a person should look at. |
 | New sentence, new part | A sentence, or a part of one between commas, made mostly of words the original did not use. Reported for review. |
 | Reshaped date | A date that lost its day or year, while that day or year is still elsewhere in the text. Reported for review. |
-| Swapped numbers | Two numbers that have each taken the other's place. Reported for review. |
+| Swapped numbers, swapped names | Two numbers, or two names, that have each taken the other's place. Reported for review. |
 | Kept word | A word or phrase you told the tool to leave exactly as it is. If it goes missing, the rewrite fails. |
 | Voice | How the rewrite should sound: your own, casual, professional, academic or simple. |
 | School grade | The US school year a reader needs to follow the text easily. Lower is easier. |
