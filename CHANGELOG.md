@@ -7,8 +7,11 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 ### 2026-12-01
 
 - The check now notices a date that lost its year or day to another date. "3 March 2025 to June 2025" rewritten as "March 3 to June 2025" is pointed at.
-- The check now notices two numbers that changed places. It sees 27 of 30 planted swaps, up from 11.
-- Both are marked "review", not "fail". Neither raised a false alarm on the 96 saved rewrites, which had been seen while building them.
+- The check now notices two numbers that changed places. It sees 30 of 30 planted swaps, up from 11.
+- The check now notices two names that changed places. It sees 24 of 31 planted swaps, up from 1.
+- Number swaps where one number appears more than once are now seen too. All 30 planted swaps are noticed.
+- On the page, a reshaped date or a swap is sent back to the model to put right before you see the rewrite.
+- All of these are marked "review", not "fail". Neither raised a false alarm on the 96 saved rewrites, which had been seen while building them.
 - The skill now tells the assistant what to do when the check reports either one. This wording has not been through a trial run with the held-out drafts yet.
 - A check for sentences removed from the original was tried and turned down. It pointed at 112 sentences in 80 good rewrites.
 
