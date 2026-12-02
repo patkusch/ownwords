@@ -8,7 +8,8 @@ What is still open, so nobody has to guess.
 - **A removed sentence with no number or name in it.** Caught about half the time. A check for this was tried and raised far too many false alarms. See [what was turned down](REJECTED.md).
 - **Some swapped names.** 7 of 31 planted swaps are still missed, where both names sit beside the same words.
 - **Swapped numbers in a heavily reworded sentence.** All 30 planted swaps are seen, but those were planted in text that was otherwise unchanged.
-- **A fact moved to the wrong subject.** The checker does not read for meaning.
+- **A claim turned round in other words.** "Rose" to "fell" is seen 12 times in 16. "Better" to "worse", or "before" to "after", is not looked at.
+- **A fact moved to the wrong subject in any other way.** The checker does not read for meaning.
 - **A reshaped date written in digits,** such as 03/03/2025. Only dates with the month as a word are looked at part by part.
 
 The [results page](RESULTS.md#what-it-does-not-catch) has the counts.

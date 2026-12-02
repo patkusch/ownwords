@@ -26,8 +26,10 @@ The lock compares the original with the rewrite. It reports each of these if it 
 - A month is still named, but the day or year that sat beside it now sits somewhere else.
 - Two numbers have each taken the other's place.
 - Two names have each taken the other's place.
+- A quotation now sits beside a different person.
+- A word for up or down turned into its opposite, such as "rose" to "fell".
 
-All three are marked "review", because honest rewording can look the same.
+All of these are marked "review", because honest rewording can look the same.
 
 ## Words you asked to keep
 

@@ -21,6 +21,9 @@ It compares key items, not meaning. It misses a fact moved onto the wrong subjec
 **It says "look at" a sentence that seems fine. Why?**
 The sentence, or part of it, uses words the original did not. That is how a new claim usually shows up, but an honest rewording can look the same. Nothing has failed. Read the sentence, and keep it if it says what you meant.
 
+**It says a fact may be in the wrong place. What does that mean?**
+Every number, name and quotation is still there, but one may now say something different. Two numbers may have swapped, a quotation may sit beside another person, or "rose" may have become "fell". Compare that line with your original.
+
 **It passed, but a sentence was added. How?**
 The check only compares words. A new sentence built from words the original already used is not noticed.
 

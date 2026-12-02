@@ -34,6 +34,7 @@ A smaller model answers faster but leaves more stock phrases in. In one short te
 
 - **Green:** every fact and claim checked is still there.
 - **Amber:** no fact changed, but there is something to look at, such as a sentence that may be new or two names that may have changed places.
+- **Amber, "Look closely":** every fact is still there, but one may be in the wrong place. Two numbers may have swapped, or a quotation may have moved to another person.
 - **Red:** something changed. The page lists what.
 
 ## If something looks wrong
