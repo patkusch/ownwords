@@ -4,6 +4,14 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ## Not yet released
 
+### 2026-12-02
+
+- The check now notices a quotation given to another person who is already named. It sees 14 of 14 planted cases, up from 7.
+- The check now notices a claim turned round, such as "rose" rewritten as "fell". It sees 12 of 16 planted cases, up from none.
+- When a fact may be in the wrong place, the headline now says so. Before, it said "No fact changed", which was true and misleading.
+- The page was opened in a real browser and checked: the new points show, the word count matches the checker's, and there are no errors.
+- The skill tells the assistant what to do about both new points. This wording has not had a trial run on the held-out drafts.
+
 ### 2026-12-01
 
 - The check now notices a date that lost its year or day to another date. "3 March 2025 to June 2025" rewritten as "March 3 to June 2025" is pointed at.
