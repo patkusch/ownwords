@@ -108,6 +108,26 @@ def change_quote(text, rng):
     return text[:m.start(1)] + " ".join(words) + text[m.end(1):]
 
 
+def move_quote(text, rng):
+    """Give a quotation to another person who is already named in the text."""
+    from ownwords import moved
+    names = moved._name_like(text)
+    said = moved._speakers(text, names)
+    options = []
+    for quote in facts.QUOTE_RE.finditer(text):
+        speaker = said.get(facts._clean_quote(quote.group(1)))
+        others = sorted(n for n in names if speaker and n != speaker and len(n) > 3 and n not in speaker and speaker not in n)
+        if not others:
+            continue
+        spots = [m for m in re.finditer(rf"\b{re.escape(speaker)}\b", text)]
+        spot = min(spots, key=lambda m: min(abs(m.start() - quote.end()), abs(quote.start() - m.end())))
+        options.append((spot, others))
+    if not options:
+        return None
+    spot, others = rng.choice(options)
+    return text[:spot.start()] + rng.choice(others) + text[spot.end():]
+
+
 def change_link(text, rng):
     m = facts.URL_RE.search(text)
     if not m:
@@ -227,6 +247,7 @@ PLANTS = [
     ("A sentence holding a number removed", drop_fact_sentence),
     ("Two numbers swapped with each other", swap_numbers),
     ("Two names swapped with each other", swap_names),
+    ("A quotation given to another person", move_quote),
     ("A sentence with no hard fact removed", drop_plain_sentence),
     ("A vague sentence with no fact added", add_vague_sentence),
 ]

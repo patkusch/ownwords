@@ -143,6 +143,20 @@
       ]
     },
     {
+      "plant": "A quotation given to another person",
+      "tried": 14,
+      "failed": 7,
+      "flagged_for_review": 0,
+      "missed": 7,
+      "missed_in": [
+        "wiki-ada-lovelace.txt",
+        "wiki-photosynthesis.txt",
+        "wiki-tram.txt",
+        "04-blog.txt",
+        "10-press.txt"
+      ]
+    },
+    {
       "plant": "A sentence with no hard fact removed",
       "tried": 26,
       "failed": 10,

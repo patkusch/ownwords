@@ -136,3 +136,35 @@ def names_swapped(before: str, after: str) -> list[str]:
     """Pairs of names that each now sit where the other one sat."""
     names = _name_like(before)
     return _swapped(_beside_names(before, names), _beside_names(after, names))
+
+
+def _speakers(text: str, names: set) -> dict:
+    """For each quotation, the name written nearest to it in the same sentence."""
+    found: dict = {}
+    if not names:
+        return found
+    name_re = re.compile(r"(?<![\w'’-])(" + "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True)) + r")(?![\w-])")
+    for quote in facts.QUOTE_RE.finditer(text):
+        words = facts._clean_quote(quote.group(1))
+        if len(words.split()) < 2:
+            continue
+        left = text[max(0, quote.start() - 120):quote.start()]
+        left = re.split(r"[.!?]\s|\n", left)[-1]
+        right = re.split(r"[.!?]\s|\n", text[quote.end():quote.end() + 120])[0]
+        before, after = name_re.findall(left), name_re.findall(right)
+        nearest = None
+        if before:
+            nearest = (len(left) - left.rfind(before[-1]), before[-1])
+        if after and (nearest is None or right.find(after[0]) < nearest[0]):
+            nearest = (right.find(after[0]), after[0])
+        if nearest:
+            found[words] = nearest[1]
+    return found
+
+
+def speakers_changed(before: str, after: str) -> list[str]:
+    """Quotations that now sit beside a different person from the original."""
+    names = _name_like(before)
+    was, now = _speakers(before, names), _speakers(after, names)
+    return [f"{was[q]} before, {now[q]} after" for q in was if q in now and now[q] != was[q]]
+
