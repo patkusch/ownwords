@@ -156,6 +156,21 @@ def flip_negation(text, rng):
     return text[:m.end()] + "not " + text[m.end():]
 
 
+FLIPS = [("rose", "fell"), ("rise", "fall"), ("rises", "falls"), ("risen", "fallen"), ("rising", "falling"),
+         ("increase", "decrease"), ("increased", "decreased"), ("increases", "decreases"),
+         ("increasing", "decreasing"), ("grew", "shrank"), ("growth", "decline"), ("higher", "lower"),
+         ("faster", "slower"), ("gained", "dropped")]
+
+
+def flip_direction(text, rng):
+    both = {a: b for a, b in FLIPS} | {b: a for a, b in FLIPS}
+    found = list(re.finditer(r"\b(" + "|".join(both) + r")\b", text))
+    if not found:
+        return None
+    m = rng.choice(found)
+    return text[:m.start()] + both[m.group(1)] + text[m.end():]
+
+
 def add_certainty(text, rng):
     found = list(re.finditer(r"\b(?:is|was|are|were|will)\s", text))
     if not found:
@@ -206,6 +221,7 @@ PLANTS = [
     ("A word of doubt removed", drop_doubt),
     ("\"About\" or \"at least\" removed from a figure", drop_roughly),
     ("A \"not\" added or removed", flip_negation),
+    ("A word for up or down turned round", flip_direction),
     ("\"Definitely\" or \"always\" added", add_certainty),
     ("A sentence with an invented fact added", add_invented_sentence),
     ("A sentence holding a number removed", drop_fact_sentence),
