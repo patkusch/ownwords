@@ -127,6 +127,10 @@ If the check says a date lost a part, the day or year that sat beside a month no
 
 If the check says two numbers or two names may have changed places, find both in the original. Put each one back where the original has it.
 
+If the check says a quotation sits beside a different person, give it back to the person the original names.
+
+If the check says a word for up or down turned into its opposite, look at the original. Say which way it went, as the original does.
+
 A comment tacked on the end of a sentence sometimes carries a real claim, such as a cause. Keep the claim as a plain clause. Do not cut it.
 
 If the original holds a mistake of its own, such as two dates that disagree or a repeated word, do not fix a fact yourself. Keep it, and ask the person. A plainly repeated word may be fixed, and you say so.
