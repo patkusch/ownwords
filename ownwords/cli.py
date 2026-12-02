@@ -44,6 +44,7 @@ PLAIN = {
     "names-swapped": "Two names may have changed places",
     "direction-changed": "A word turned into its opposite, so check which way it went",
     "speaker-changed": "A quotation now sits beside a different person",
+    "unit-changed": "A number is still there but now measures something else",
     "part-new": "Part of a sentence uses words the original did not, so it may be new",
     "sentence-new": "A sentence uses words the original did not, so it may be new",
 }
@@ -81,7 +82,7 @@ def check(before: str, after: str, waive: dict | None = None, keep: list[str] | 
 
 
 # Findings where every fact is still on the page, but one may now say something different.
-OUT_OF_PLACE = {"date-reshaped", "numbers-swapped", "names-swapped", "speaker-changed", "direction-changed"}
+OUT_OF_PLACE = {"unit-changed", "date-reshaped", "numbers-swapped", "names-swapped", "speaker-changed", "direction-changed"}
 
 
 def out_of_place(result: dict) -> bool:

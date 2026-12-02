@@ -171,3 +171,37 @@ def speakers_changed(before: str, after: str) -> list[str]:
         return a == b or bool(re.search(rf"\b(?:{re.escape(a)}\s+{re.escape(b)}|{re.escape(b)}\s+{re.escape(a)})\b", before))
     return [f"{was[q]} before, {now[q]} after" for q in was if q in now and not same_person(was[q], now[q])]
 
+
+# Words that say what a number measures. Each line is one kind of measure.
+_UNIT_LINES = """
+second seconds sec secs | minute minutes min mins | hour hours hr hrs | day days | week weeks | month months | year years yr yrs | decade decades
+mm millimetre millimetres millimeter millimeters | cm centimetre centimetres centimeter centimeters | metre metres meter meters | km kilometre kilometres kilometer kilometers | mile miles | foot feet ft | inch inches | yard yards
+mg milligram milligrams | gram grams | kg kilogram kilograms kilo kilos | tonne tonnes ton tons | lb lbs | ounce ounces oz
+ml millilitre millilitres milliliter milliliters | litre litres liter liters | gallon gallons | pint pints
+"""
+UNITS = {word: names.split()[0] for line in _UNIT_LINES.strip().splitlines()
+         for names in line.split("|") for word in names.split()}
+UNIT_RE = re.compile(r"(?<![\w.,])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?[\s-]?(" + "|".join(sorted(UNITS, key=len, reverse=True)) + r")\b", re.I)
+
+
+def _units(text: str) -> dict:
+    """For each number with a unit after it, the units it is written with."""
+    found: dict = {}
+    for match in UNIT_RE.finditer(facts.URL_RE.sub(" ", text)):
+        number = match.group(1).replace(",", "") + (match.group(2) or "")
+        found.setdefault(number, {}).setdefault(UNITS[match.group(3).lower()], match.group(3))
+    return found
+
+
+def units_changed(before: str, after: str) -> list[str]:
+    """Numbers that are still there but now measure something else: "12 weeks" to "12 months"."""
+    was, now = _units(before), _units(after)
+    out = []
+    for number in sorted(was):
+        if number not in now:
+            continue
+        gone, new = sorted(set(was[number]) - set(now[number])), sorted(set(now[number]) - set(was[number]))
+        if gone and new:
+            out.append(f"{number} {was[number][gone[0]]} before, {number} {now[number][new[0]]} after")
+    return out
+

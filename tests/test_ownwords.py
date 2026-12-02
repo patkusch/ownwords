@@ -427,6 +427,19 @@ class Moved(unittest.TestCase):
         self.assertEqual(kinds("Lena and Tariq met in Leeds.", "Tariq and Lena met in Leeds."), set())
 
 
+    def test_a_changed_unit_is_pointed_at(self):
+        result = check("The pilot ran for 12 weeks in 3 clinics.", "The pilot ran for 12 months in 3 clinics.")
+        self.assertEqual(result["verdict"], "review")
+        self.assertEqual([(f["kind"], f["detail"]) for f in result["review"]],
+                         [("unit-changed", "12 weeks before, 12 months after")])
+
+    def test_the_same_unit_written_another_way_is_left_alone(self):
+        self.assertEqual(kinds("The 12-week pilot covered 40 km of road.",
+                               "The pilot ran for 12 weeks and covered 40 kilometres of road."), set())
+
+    def test_a_converted_amount_still_fails_as_a_changed_number(self):
+        self.assertIn("number-lost", kinds("The call lasted 90 minutes.", "The call lasted 1.5 hours."))
+
     def test_a_quotation_given_to_another_person_is_pointed_at(self):
         before = 'Lena Fischer chaired the meeting. Tariq Aziz said the launch "will slip by a week".'
         after = 'Tariq Aziz was at the meeting. Lena Fischer, who chaired it, said the launch "will slip by a week".'
