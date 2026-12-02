@@ -105,6 +105,8 @@
         <div class="row">
           <span class="small" id="draft-count">0 words</span>
           <span class="grow"></span>
+          <button class="plainbtn" id="open-file" type="button">Open a text file</button>
+          <input type="file" id="file" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden>
           <button class="go" id="go-rewrite">Rewrite</button>
         </div>
         <fieldset class="mistakes">
@@ -223,6 +225,26 @@
   $("tab-check").onclick = function () { tab("check"); };
 
   $("draft").addEventListener("input", function () { $("draft-count").textContent = plural(words(this.value), "word"); });
+
+  // The file is read by the browser. It is not sent anywhere until you press Rewrite.
+  $("open-file").onclick = function () { $("file").click(); };
+  $("file").addEventListener("change", function () {
+    var file = this.files[0];
+    if (!file) { return; }
+    if (file.size > 200000) {
+      banner("fail", "That file is too big.", "The page takes about 20,000 characters. Paste the part you want rewritten.");
+      this.value = "";
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      $("draft").value = String(reader.result);
+      $("draft").dispatchEvent(new Event("input"));
+    };
+    reader.onerror = function () { banner("fail", "The file could not be read.", "Paste the text instead."); };
+    reader.readAsText(file);
+    this.value = "";
+  });
 
   function banner(kind, title, detail) {
     var box = $("banner");
