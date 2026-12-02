@@ -179,12 +179,13 @@ def flip_negation(text, rng):
 FLIPS = [("rose", "fell"), ("rise", "fall"), ("rises", "falls"), ("risen", "fallen"), ("rising", "falling"),
          ("increase", "decrease"), ("increased", "decreased"), ("increases", "decreases"),
          ("increasing", "decreasing"), ("grew", "shrank"), ("growth", "decline"), ("higher", "lower"),
-         ("faster", "slower"), ("gained", "dropped")]
+         ("faster", "slower"), ("gained", "dropped"), ("improved", "worsened"), ("better", "worse"),
+         ("improve", "worsen"), ("more", "fewer")]
 
 
 def flip_direction(text, rng):
     both = {a: b for a, b in FLIPS} | {b: a for a, b in FLIPS}
-    found = list(re.finditer(r"\b(" + "|".join(both) + r")\b", text))
+    found = list(re.finditer(r"\b(" + "|".join(both) + r")\b(?!\s+than\b)", text))
     if not found:
         return None
     m = rng.choice(found)

@@ -82,15 +82,16 @@
     },
     {
       "plant": "A word for up or down turned round",
-      "tried": 16,
+      "tried": 25,
       "failed": 0,
-      "flagged_for_review": 12,
-      "missed": 4,
+      "flagged_for_review": 10,
+      "missed": 15,
       "missed_in": [
-        "wiki-tide.txt",
-        "09-abstract.txt",
-        "12-memo.txt",
-        "13-case.txt"
+        "wiki-bicycle.txt",
+        "wiki-compost.txt",
+        "wiki-lighthouse.txt",
+        "wiki-printing-press.txt",
+        "wiki-suez-canal.txt"
       ]
     },
     {
