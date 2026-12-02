@@ -118,6 +118,20 @@
       ]
     },
     {
+      "plant": "A unit changed, such as weeks to months",
+      "tried": 10,
+      "failed": 1,
+      "flagged_for_review": 0,
+      "missed": 9,
+      "missed_in": [
+        "wiki-beekeeping.txt",
+        "wiki-bread.txt",
+        "wiki-compost.txt",
+        "03-report.txt",
+        "05-product.txt"
+      ]
+    },
+    {
       "plant": "Two numbers swapped with each other",
       "tried": 30,
       "failed": 11,

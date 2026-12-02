@@ -89,6 +89,20 @@ def change_name(text, rng):
     return re.sub(rf"\b{re.escape(old)}\b", "Kessington", text)
 
 
+UNIT_SWAPS = [("weeks", "months"), ("week", "month"), ("days", "weeks"), ("day", "week"), ("months", "years"),
+              ("month", "year"), ("hours", "days"), ("hour", "day"), ("minutes", "hours"), ("minute", "hour"),
+              ("km", "miles"), ("miles", "km"), ("kg", "tonnes"), ("years", "months"), ("year", "month")]
+
+
+def change_unit(text, rng):
+    swaps = dict(UNIT_SWAPS)
+    found = list(re.finditer(r"(?<![\w.,])(\d[\d,.]*[\s-]?)(" + "|".join(swaps) + r")\b", text))
+    if not found:
+        return None
+    m = rng.choice(found)
+    return text[:m.start(2)] + swaps[m.group(2)] + text[m.end(2):]
+
+
 def swap_names(text, rng):
     names = sorted(n for n in facts.extract(text)["name"] if len(n) > 3)
     if len(names) < 2:
@@ -246,6 +260,7 @@ PLANTS = [
     ("\"Definitely\" or \"always\" added", add_certainty),
     ("A sentence with an invented fact added", add_invented_sentence),
     ("A sentence holding a number removed", drop_fact_sentence),
+    ("A unit changed, such as weeks to months", change_unit),
     ("Two numbers swapped with each other", swap_numbers),
     ("Two names swapped with each other", swap_names),
     ("A quotation given to another person", move_quote),
