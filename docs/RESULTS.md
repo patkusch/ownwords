@@ -27,6 +27,8 @@ Each sample text was damaged in one known way, and the checker was asked whether
 |---|---|---|
 | Two numbers swapped with each other | 30 | 30 (11 failed, 19 as a point to review) |
 | Two names swapped with each other | 31 | 24 (1 failed, 23 as a point to review) |
+| A quotation given to another person already named | 14 | 14 (7 failed, 7 as a point to review) |
+| A word for up or down turned round, such as "rose" to "fell" | 16 | 12 (all as a point to review) |
 | A sentence with no number or name removed | 26 | 13 |
 | A vague sentence with no fact added | 32 | 29 (all as a point to review) |
 
@@ -43,6 +45,13 @@ Until 2026-12-01 the swapped-numbers row was 11 of 30. The checker now looks at 
 The same test is run on names. "Lena approved the budget. Tariq raised the delay." with the two names swapped was passed until 2026-12-01. The checker saw 1 of 31 planted name swaps. It now sees 24. It misses a swap when both names sit beside the same words, as in a list of people.
 
 A date written a different way used to slip through. On 2026-11-30, "3 March 2025 to June 2025" was rewritten as "March 3 to June 2025" and the check passed. The year was still on the page, but it no longer belonged to the first date. Since 2026-12-01 the checker reports a month that lost a day or year which is still somewhere in the text. It only knows dates written with the month as a word. A date such as 03/03/2025 is compared whole, as before.
+
+Two more checks were added on 2026-12-02.
+
+- **A quotation moved to another person.** The checker finds the name written nearest each quotation. If the same quotation now sits nearest a different person, it reports it. Before, it saw 7 of 14, and only because the first speaker's name had gone missing altogether. It now sees all 14. Only 27 quotations in the saved rewrites have a named speaker, so the count of no false alarms rests on a small sample.
+- **A claim turned round.** "Wait times rose by 15%" rewritten as "wait times fell by 15%" used to pass, because no number, name or word of doubt changed. The checker now looks at words for up and down, and at what they are said about. It saw none of 16 planted cases before and sees 12 now. It only knows words about amount and speed. "Better" and "worse" are left out, because more delays is worse and the two would cross.
+
+While building the direction check it raised 3 false alarms on the 16 rewrites made without the skill, such as "the reasons behind" read as a direction. I narrowed the word list and tied each word to the thing it is said about, and ran it again.
 
 None of these checks raised a false alarm on the 80 saved rewrites made with the skill, or on the 16 made without it. The date check did raise 2 on those 16 while I was building it, both on a range of days such as "June 12th to 14th". I fixed that and ran it again. So these rewrites have been seen, and the count of none is a best case.
 
