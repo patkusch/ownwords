@@ -24,6 +24,17 @@ CERTAIN = ["proves", "prove", "proved", "proven", "demonstrates", "demonstrate",
            "guarantees", "guarantee", "guaranteed", "always", "all", "every",
            "definitely", "certainly", "clearly", "undoubtedly", "obviously",
            "must", "entirely", "completely", "fully", "the only", "never fails"]
+# Words that say which way something went. A rewrite that turns one kind into
+# the other has turned the claim round.
+UP = ["rise", "rises", "rose", "risen", "rising", "increase", "increases", "increased", "increasing",
+      "grow", "grows", "grew", "grown", "growing", "growth", "climb", "climbs", "climbed", "climbing",
+      "gain", "gains", "gained", "jump", "jumped", "surge", "surged", "higher", "faster"]
+DOWN = ["fall", "falls", "fell", "fallen", "falling", "decrease", "decreases", "decreased", "decreasing",
+        "decline", "declines", "declined", "declining", "drop", "drops", "dropped", "dropping",
+        "shrink", "shrinks", "shrank", "shrunk", "reduce", "reduces", "reduced", "reduction",
+        "lower", "slower"]
+# Left out on purpose: "better" and "worse" (more delays is worse, so the two axes cross),
+# and "behind", "above", "later" (they mostly mean something else, as in "the reasons behind").
 NEGATION_RE = re.compile(
     r"\b(?:not|no|never|none|neither|nor|without|cannot|lacks?|lacked|fails? to|failed to)\b"
     r"|n['’]t\b", re.I)
@@ -82,6 +93,39 @@ def sentences(text: str) -> int:
     return sum(1 for s in SENTENCE_RE.findall(text) if words(s) >= 3)
 
 
+_WAY = {w: "up" for w in UP} | {w: "down" for w in DOWN}
+_WAY_RE = re.compile(r"\b(" + "|".join(sorted(_WAY, key=len, reverse=True)) + r")\b", re.I)
+
+
+def _ways(text: str) -> list[tuple]:
+    """Each word for up or down, with the meaning-carrying words around it."""
+    from .added import _content
+    found = []
+    for match in _WAY_RE.finditer(text):
+        left = re.split(r"[.!?\n]", text[max(0, match.start() - 60):match.start()])[-1]
+        right = re.split(r"[.!?\n]", text[match.end():match.end() + 60])[0]
+        near = set(_content(left)[-3:] + _content(right)[:3]) - {w for w in _content(" ".join(_WAY))}
+        found.append((match.group(1).lower(), _WAY[match.group(1).lower()], near))
+    return found
+
+
+def turned_round(before: str, after: str) -> list[str]:
+    """Places where the rewrite says "fell" about the thing the original said "rose" about."""
+    was, now = _ways(before), _ways(after)
+    count = {(side, way): sum(1 for _, w, _ in found if w == way)
+             for side, found in (("was", was), ("now", now)) for way in ("up", "down")}
+    out = []
+    for word, way, near in now:
+        other = "down" if way == "up" else "up"
+        if not (count["now", way] > count["was", way] and count["now", other] < count["was", other]):
+            continue
+        opposite = [w for w, o, n in was if o == other and n & near]
+        same = [w for w, o, n in was if o == way and n & near]
+        if opposite and not same:
+            out.append(f'"{opposite[0]}" before, "{word}" after')
+    return list(dict.fromkeys(out))
+
+
 def compare(before: str, after: str) -> list[dict]:
     findings = []
     doubt_a, doubt_b = _count(before, DOUBT), _count(after, DOUBT)
@@ -103,6 +147,8 @@ def compare(before: str, after: str) -> list[dict]:
         findings.append({"level": "fail" if doubt_dropped else "review",
                          "kind": "certainty-added",
                          "detail": ", ".join(_gained(sure_a, sure_b))})
+    for detail in turned_round(before, after):
+        findings.append({"level": "review", "kind": "direction-changed", "detail": detail})
     neg_a, neg_b = _negations(before), _negations(after)
     if neg_a != neg_b:
         findings.append({"level": "fail", "kind": "negation-changed",

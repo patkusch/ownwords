@@ -98,6 +98,23 @@ class Claims(unittest.TestCase):
         self.assertIn("text-halved", kinds(long, "The committee agreed the plan."))
 
 
+class Direction(unittest.TestCase):
+    def test_rose_turned_into_fell_is_pointed_at(self):
+        result = check("Wait times rose by 15% after the change.", "After the change, wait times fell by 15%.")
+        self.assertEqual(result["verdict"], "review")
+        self.assertEqual([f["kind"] for f in result["review"]], ["direction-changed"])
+        self.assertIn('"rose" before, "fell" after', result["review"][0]["detail"])
+
+    def test_the_same_direction_in_other_words_is_left_alone(self):
+        self.assertEqual(kinds("The change reduced wait times by 15%.", "Wait times fell by 15% after the change."), set())
+        self.assertEqual(kinds("Costs rose and wait times fell.", "Wait times fell, and costs rose."), set())
+
+    def test_an_unrelated_rise_and_fall_is_left_alone(self):
+        before = "With increased demand at Christmas, she doubts the plan. Sales dipped by about 4% at first."
+        after = "She doubts the plan will survive the Christmas demand. Sales fell by about 4% at first."
+        self.assertNotIn("direction-changed", kinds(before, after))
+
+
 class Tells(unittest.TestCase):
     def test_clean_text_scores_zero(self):
         self.assertEqual(tells.score("The boiler broke on Monday. We fixed it on Friday.")["points"], 0)
