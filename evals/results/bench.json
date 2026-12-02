@@ -84,14 +84,13 @@
       "plant": "A word for up or down turned round",
       "tried": 16,
       "failed": 0,
-      "flagged_for_review": 0,
-      "missed": 16,
+      "flagged_for_review": 12,
+      "missed": 4,
       "missed_in": [
-        "wiki-bread.txt",
-        "wiki-canal.txt",
-        "wiki-compost.txt",
-        "wiki-great-fire-of-london.txt",
-        "wiki-marie-curie.txt"
+        "wiki-tide.txt",
+        "09-abstract.txt",
+        "12-memo.txt",
+        "13-case.txt"
       ]
     },
     {
