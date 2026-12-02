@@ -20,6 +20,10 @@ ollama pull gemma3:12b
 
 With no model, the page still works. The second tab checks a rewrite you already have.
 
+## Open a file
+
+Press "Open a text file" to load a plain text or Markdown file into the box. Your browser reads the file. Nothing is sent until you press Rewrite.
+
 ## Change the settings
 
 | To do this | Add this |

@@ -65,6 +65,7 @@ On the page you can also:
 
 - **Pick a voice:** keep your own, casual, professional, academic, or as simple as possible.
 - **Say how much to change:** a little, a fair amount, or a lot.
+- **Open a text file** in place of pasting.
 - **Name words to keep.** The rewrite fails if one goes missing.
 - **Paste your own writing,** so the rewrite copies your habits.
 - **See what changed,** word by word, and ask for another version.

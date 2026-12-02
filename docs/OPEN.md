@@ -8,7 +8,8 @@ What is still open, so nobody has to guess.
 - **A removed sentence with no number or name in it.** Caught about half the time. A check for this was tried and raised far too many false alarms. See [what was turned down](REJECTED.md).
 - **Some swapped names.** 7 of 31 planted swaps are still missed, where both names sit beside the same words.
 - **Swapped numbers in a heavily reworded sentence.** All 30 planted swaps are seen, but those were planted in text that was otherwise unchanged.
-- **A claim turned round in other words.** "Rose" to "fell" is seen 12 times in 16. "Better" to "worse", or "before" to "after", is not looked at.
+- **A claim turned round in other words.** "Rose" to "fell", "better" to "worse" and "more" to "fewer" are seen 24 times in 25. "Before" to "after", or "won" to "lost", is not looked at.
+- **An honest unit conversion fails.** "90 minutes" rewritten as "1.5 hours" is reported as a changed number. The checker does not do sums.
 - **A fact moved to the wrong subject in any other way.** The checker does not read for meaning.
 - **A reshaped date written in digits,** such as 03/03/2025. Only dates with the month as a word are looked at part by part.
 
@@ -24,7 +25,7 @@ The [results page](RESULTS.md#what-it-does-not-catch) has the counts.
 ## Not built
 
 - Other languages. The signs of machine drafting are English only.
-- Uploading a file to the page.
+- Opening a Word or PDF file on the page. It opens plain text files only.
 - A hosted version. The page runs on your own computer only.
 
 ## Will not be built

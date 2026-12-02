@@ -27,7 +27,8 @@ The lock compares the original with the rewrite. It reports each of these if it 
 - Two numbers have each taken the other's place.
 - Two names have each taken the other's place.
 - A quotation now sits beside a different person.
-- A word for up or down turned into its opposite, such as "rose" to "fell".
+- A word turned into its opposite: "rose" to "fell", "better" to "worse", "more" to "fewer".
+- A number is still there but its unit changed, such as "12 weeks" to "12 months".
 
 All of these are marked "review", because honest rewording can look the same.
 
