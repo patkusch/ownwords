@@ -28,7 +28,8 @@ Each sample text was damaged in one known way, and the checker was asked whether
 | Two numbers swapped with each other | 30 | 30 (11 failed, 19 as a point to review) |
 | Two names swapped with each other | 31 | 24 (1 failed, 23 as a point to review) |
 | A quotation given to another person already named | 14 | 14 (7 failed, 7 as a point to review) |
-| A word for up or down turned round, such as "rose" to "fell" | 16 | 12 (all as a point to review) |
+| A word turned into its opposite, such as "rose" to "fell" or "better" to "worse" | 25 | 24 (all as a point to review) |
+| A unit changed, such as "12 weeks" to "12 months" | 10 | 9 (1 failed, 8 as a point to review) |
 | A sentence with no number or name removed | 26 | 13 |
 | A vague sentence with no fact added | 32 | 29 (all as a point to review) |
 
@@ -49,7 +50,8 @@ A date written a different way used to slip through. On 2026-11-30, "3 March 202
 Two more checks were added on 2026-12-02.
 
 - **A quotation moved to another person.** The checker finds the name written nearest each quotation. If the same quotation now sits nearest a different person, it reports it. Before, it saw 7 of 14, and only because the first speaker's name had gone missing altogether. It now sees all 14. Only 27 quotations in the saved rewrites have a named speaker, so the count of no false alarms rests on a small sample.
-- **A claim turned round.** "Wait times rose by 15%" rewritten as "wait times fell by 15%" used to pass, because no number, name or word of doubt changed. The checker now looks at words for up and down, and at what they are said about. It saw none of 16 planted cases before and sees 12 now. It only knows words about amount and speed. "Better" and "worse" are left out, because more delays is worse and the two would cross.
+- **A claim turned round.** "Wait times rose by 15%" rewritten as "wait times fell by 15%" used to pass, because no number, name or word of doubt changed. The checker now looks at words for up and down, and at what they are said about. It saw none of 16 planted cases before and 12 after. On 2026-12-02 "better" and "worse", and "more" and "fewer", were added as pairs of their own. They are kept apart from up and down, because more delays is worse and the pairs would cross. With those in the planted set it sees 24 of 25.
+- **A changed unit.** "12 weeks" rewritten as "12 months" used to pass, because the number is the same. The checker now looks at the unit written after a number: time, length, weight and volume. It saw 1 of 10 planted cases before and sees 9 now. An honest conversion, such as "90 minutes" to "1.5 hours", still fails as a changed number. That was already so.
 
 While building the direction check it raised 3 false alarms on the 16 rewrites made without the skill, such as "the reasons behind" read as a direction. I narrowed the word list and tied each word to the thing it is said about, and ran it again.
 
