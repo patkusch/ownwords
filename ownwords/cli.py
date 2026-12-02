@@ -43,6 +43,7 @@ PLAIN = {
     "numbers-swapped": "Two numbers may have changed places",
     "names-swapped": "Two names may have changed places",
     "direction-changed": "A word for up or down turned into its opposite, so check which way it went",
+    "speaker-changed": "A quotation now sits beside a different person",
     "part-new": "Part of a sentence uses words the original did not, so it may be new",
     "sentence-new": "A sentence uses words the original did not, so it may be new",
 }

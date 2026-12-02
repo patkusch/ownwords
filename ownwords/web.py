@@ -139,7 +139,9 @@ def misplaced(before: str, after: str) -> list[str]:
             + [f"The numbers {d} may have changed places. Put each back beside what it counted in the draft."
                for d in moved.numbers_swapped(before, after)]
             + [f"The names {d} may have changed places. Put each back where the draft has it."
-               for d in moved.names_swapped(before, after)])
+               for d in moved.names_swapped(before, after)]
+            + [f"A quotation moved to another person ({d}). Give it back to the person the draft names."
+               for d in moved.speakers_changed(before, after)])
 
 
 def _weight(before: str, after: str) -> float:

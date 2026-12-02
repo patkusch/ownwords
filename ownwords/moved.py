@@ -166,5 +166,8 @@ def speakers_changed(before: str, after: str) -> list[str]:
     """Quotations that now sit beside a different person from the original."""
     names = _name_like(before)
     was, now = _speakers(before, names), _speakers(after, names)
-    return [f"{was[q]} before, {now[q]} after" for q in was if q in now and now[q] != was[q]]
+    def same_person(a: str, b: str) -> bool:
+        # "Tariq" and "Aziz" are one person if the original writes them side by side.
+        return a == b or bool(re.search(rf"\b(?:{re.escape(a)}\s+{re.escape(b)}|{re.escape(b)}\s+{re.escape(a)})\b", before))
+    return [f"{was[q]} before, {now[q]} after" for q in was if q in now and not same_person(was[q], now[q])]
 

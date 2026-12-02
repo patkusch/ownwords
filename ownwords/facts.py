@@ -263,4 +263,6 @@ def compare(before: str, after: str) -> list[dict]:
         findings.append({"level": "review", "kind": "numbers-swapped", "detail": detail})
     for detail in moved.names_swapped(before, after):
         findings.append({"level": "review", "kind": "names-swapped", "detail": detail})
+    for detail in moved.speakers_changed(before, after):
+        findings.append({"level": "review", "kind": "speaker-changed", "detail": detail})
     return findings

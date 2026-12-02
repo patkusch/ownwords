@@ -409,6 +409,20 @@ class Moved(unittest.TestCase):
         self.assertEqual(kinds("Lena and Tariq met in Leeds.", "Tariq and Lena met in Leeds."), set())
 
 
+    def test_a_quotation_given_to_another_person_is_pointed_at(self):
+        before = 'Lena Fischer chaired the meeting. Tariq Aziz said the launch "will slip by a week".'
+        after = 'Tariq Aziz was at the meeting. Lena Fischer, who chaired it, said the launch "will slip by a week".'
+        result = check(before, after)
+        self.assertEqual(result["verdict"], "review")
+        self.assertIn(("speaker-changed", "Aziz before, Fischer after"),
+                      [(f["kind"], f["detail"]) for f in result["review"]])
+
+    def test_a_quotation_kept_with_its_speaker_is_left_alone(self):
+        before = 'Lena Fischer chaired the meeting. Tariq Aziz said the launch "will slip by a week".'
+        after = 'The launch "will slip by a week", Tariq Aziz said. Lena Fischer chaired the meeting.'
+        self.assertEqual(kinds(before, after), set())
+
+
 class Docs(unittest.TestCase):
     def test_every_link_between_pages_leads_somewhere(self):
         import re
