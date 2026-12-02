@@ -6,6 +6,9 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ### 2026-12-02
 
+- The check now notices a changed unit, such as "12 weeks" rewritten as "12 months". It sees 9 of 10 planted cases, up from 1.
+- The turned-round check now also knows "better" and "worse", and "more" and "fewer". It sees 24 of 25 planted cases.
+- The page can open a plain text file, so you do not have to paste.
 - The check now notices a quotation given to another person who is already named. It sees 14 of 14 planted cases, up from 7.
 - The check now notices a claim turned round, such as "rose" rewritten as "fell". It sees 12 of 16 planted cases, up from none.
 - When a fact may be in the wrong place, the headline now says so. Before, it said "No fact changed", which was true and misleading.
