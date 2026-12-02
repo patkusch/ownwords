@@ -318,6 +318,15 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(done.returncode, 0)
         self.assertIn(f'version = "{done.stdout.strip()}"', (ROOT / "pyproject.toml").read_text())
 
+    def test_a_fact_in_the_wrong_place_gets_its_own_headline(self):
+        (self.dir / "b.txt").write_text("It ran in 12 clinics with 40 staff.\n")
+        (self.dir / "a.txt").write_text("It ran in 40 clinics with 12 staff.\n")
+        done = self.run_cli("check", str(self.dir / "b.txt"), str(self.dir / "a.txt"))
+        self.assertEqual(done.returncode, 3)
+        self.assertIn("one may be in the wrong place", done.stdout)
+        added = self.run_cli("check", str(ROOT / "examples" / "before.txt"), str(ROOT / "examples" / "added-claim.txt"))
+        self.assertIn("no facts changed", added.stdout)
+
     def test_examples_do_what_their_readme_says(self):
         before = str(ROOT / "examples" / "before.txt")
         self.assertEqual(self.run_cli("check", before, str(ROOT / "examples" / "good-rewrite.txt")).returncode, 0)
