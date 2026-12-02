@@ -114,5 +114,21 @@
   "after": "Bus delays were about 30% worse on rainy days.",
   "expect": "pass",
   "kinds": []
+ },
+ {
+  "name": "weeks turned into months",
+  "why": "The number is unchanged, so comparing lists cannot see that it now measures something else.",
+  "before": "The pilot ran for 12 weeks in 3 clinics.",
+  "after": "The pilot ran for 12 months in 3 clinics.",
+  "expect": "review",
+  "kinds": ["unit-changed"]
+ },
+ {
+  "name": "improved turned into worsened",
+  "why": "No number, name or word of doubt changes.",
+  "before": "Results improved after the change.",
+  "after": "Results worsened after the change.",
+  "expect": "review",
+  "kinds": ["direction-changed"]
  }
 ]
