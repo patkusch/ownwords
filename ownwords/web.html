@@ -261,6 +261,10 @@
         ? "The model changed something it must not change, and did not put it back when asked. The problems are listed below."
         : "The rewrite changed something it must not change. The problems are listed below."]
     };
+    if (data.verdict === "review" && data.out_of_place) {
+      titles.review = ["Look closely before you use this.",
+        "Every fact is still there, but one may be in the wrong place. The points below say which."];
+    }
     banner(data.verdict, titles[data.verdict][0], titles[data.verdict][1]);
 
     var list = $("findings");

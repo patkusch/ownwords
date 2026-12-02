@@ -555,6 +555,14 @@ class Web(unittest.TestCase):
         data = json.loads(body)
         self.assertEqual((code, data["verdict"]), (200, "review"))
         self.assertIn("check which date it belongs to", json.dumps(data["findings"]))
+        self.assertTrue(data["out_of_place"])
+        self.assertIn("one may be in the wrong place", self.call("/")[1])
+
+    def test_a_shorter_rewrite_is_not_called_out_of_place(self):
+        self.start([self.GOOD])
+        long = "The pilot may cut costs by about 12% in 2024. " + "It was a careful and thorough piece of work by all. " * 6
+        data = json.loads(self.call("/api/check", {"before": long, "after": self.GOOD})[1])
+        self.assertEqual((data["verdict"], data["out_of_place"]), ("review", False))
 
     def test_the_icon_a_browser_asks_for_is_not_an_error(self):
         self.start([self.GOOD])

@@ -80,10 +80,20 @@ def check(before: str, after: str, waive: dict | None = None, keep: list[str] | 
             "plain": plain.compare(before, after)}
 
 
+# Findings where every fact is still on the page, but one may now say something different.
+OUT_OF_PLACE = {"date-reshaped", "numbers-swapped", "names-swapped", "speaker-changed", "direction-changed"}
+
+
+def out_of_place(result: dict) -> bool:
+    return any(f["kind"] in OUT_OF_PLACE for f in result["review"])
+
+
 def _print_check(result: dict) -> None:
     headline = {"pass": "PASS: every fact and claim checked is still there.",
                 "review": "REVIEW: no facts changed, but look at the points below.",
                 "fail": "FAIL: the rewrite changed something it must not change."}
+    if result["verdict"] == "review" and out_of_place(result):
+        headline["review"] = "REVIEW: every fact is still there, but one may be in the wrong place. Look at the points below."
     print(headline[result["verdict"]])
     for level in ("fail", "review"):
         for finding in result[level]:

@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Callable
 
 from . import added, moved, plain, quirks, tells
-from .cli import PLAIN, check
+from .cli import PLAIN, check, out_of_place
 
 PAGE = Path(__file__).with_name("web.html")
 MOST_CHARACTERS = 20000
@@ -122,6 +122,7 @@ def checked(before: str, after: str, keep: list[str] | None = None) -> dict:
     """Run the lock and shape the result for the page."""
     result = check(before, after, keep=keep)
     return {"verdict": result["verdict"], "findings": _findings(result), "plain_notes": result["plain"],
+            "out_of_place": out_of_place(result),
             "before": _summary(before), "after": _summary(after)}
 
 
