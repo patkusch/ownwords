@@ -129,7 +129,9 @@ If the check says two numbers or two names may have changed places, find both in
 
 If the check says a quotation sits beside a different person, give it back to the person the original names.
 
-If the check says a word for up or down turned into its opposite, look at the original. Say which way it went, as the original does.
+If the check says a word turned into its opposite, look at the original. Say which way it went, as the original does.
+
+If the check says a number now measures something else, use the unit the original has. Do not convert an amount into another unit.
 
 A comment tacked on the end of a sentence sometimes carries a real claim, such as a cause. Keep the claim as a plain clause. Do not cut it.
 
