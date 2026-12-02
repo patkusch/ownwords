@@ -93,36 +93,45 @@ def sentences(text: str) -> int:
     return sum(1 for s in SENTENCE_RE.findall(text) if words(s) >= 3)
 
 
-_WAY = {w: "up" for w in UP} | {w: "down" for w in DOWN}
-_WAY_RE = re.compile(r"\b(" + "|".join(sorted(_WAY, key=len, reverse=True)) + r")\b", re.I)
+# "Better" and "worse" are their own pair, and so are "more" and "fewer". They are kept
+# apart from up and down, because more delays is worse and the pairs would cross.
+BETTER = ["improve", "improves", "improved", "improving", "improvement", "improvements", "better"]
+WORSE = ["worsen", "worsens", "worsened", "worsening", "worse", "deteriorate", "deteriorated"]
+MORE = ["more"]
+FEWER = ["fewer", "less"]
+PAIRS = [(UP, DOWN), (BETTER, WORSE), (MORE, FEWER)]
 
 
-def _ways(text: str) -> list[tuple]:
-    """Each word for up or down, with the meaning-carrying words around it."""
+def _ways(text: str, one: list, other: list) -> list[tuple]:
+    """Each word from one pair of opposites, with the meaning-carrying words around it."""
     from .added import _content
+    side = {w: "one" for w in one} | {w: "other" for w in other}
+    pattern = re.compile(r"\b(" + "|".join(sorted(side, key=len, reverse=True)) + r")\b(?!\s+than\b)", re.I)
+    own = set(_content(" ".join(side)))
     found = []
-    for match in _WAY_RE.finditer(text):
+    for match in pattern.finditer(text):
         left = re.split(r"[.!?\n]", text[max(0, match.start() - 60):match.start()])[-1]
         right = re.split(r"[.!?\n]", text[match.end():match.end() + 60])[0]
-        near = set(_content(left)[-3:] + _content(right)[:3]) - {w for w in _content(" ".join(_WAY))}
-        found.append((match.group(1).lower(), _WAY[match.group(1).lower()], near))
+        near = set(_content(left)[-3:] + _content(right)[:3]) - own
+        found.append((match.group(1).lower(), side[match.group(1).lower()], near))
     return found
 
 
 def turned_round(before: str, after: str) -> list[str]:
     """Places where the rewrite says "fell" about the thing the original said "rose" about."""
-    was, now = _ways(before), _ways(after)
-    count = {(side, way): sum(1 for _, w, _ in found if w == way)
-             for side, found in (("was", was), ("now", now)) for way in ("up", "down")}
     out = []
-    for word, way, near in now:
-        other = "down" if way == "up" else "up"
-        if not (count["now", way] > count["was", way] and count["now", other] < count["was", other]):
-            continue
-        opposite = [w for w, o, n in was if o == other and n & near]
-        same = [w for w, o, n in was if o == way and n & near]
-        if opposite and not same:
-            out.append(f'"{opposite[0]}" before, "{word}" after')
+    for one, other in PAIRS:
+        was, now = _ways(before, one, other), _ways(after, one, other)
+        count = {(when, way): sum(1 for _, w, _ in found if w == way)
+                 for when, found in (("was", was), ("now", now)) for way in ("one", "other")}
+        for word, way, near in now:
+            against = "other" if way == "one" else "one"
+            if not (count["now", way] > count["was", way] and count["now", against] < count["was", against]):
+                continue
+            opposite = [w for w, o, n in was if o == against and n & near]
+            same = [w for w, o, n in was if o == way and n & near]
+            if opposite and not same:
+                out.append(f'"{opposite[0]}" before, "{word}" after')
     return list(dict.fromkeys(out))
 
 

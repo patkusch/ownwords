@@ -109,6 +109,15 @@ class Direction(unittest.TestCase):
         self.assertEqual(kinds("The change reduced wait times by 15%.", "Wait times fell by 15% after the change."), set())
         self.assertEqual(kinds("Costs rose and wait times fell.", "Wait times fell, and costs rose."), set())
 
+    def test_better_turned_into_worse_is_pointed_at(self):
+        self.assertIn("direction-changed", kinds("Results improved after the change.",
+                                                 "Results worsened after the change."))
+        self.assertIn("direction-changed", kinds("The new rota needs more staff.", "The new rota needs fewer staff."))
+
+    def test_more_delays_called_worse_is_left_alone(self):
+        self.assertNotIn("direction-changed", kinds("Rainy days brought increased bus delays in 2024.",
+                                                    "Bus delays were worse on rainy days in 2024."))
+
     def test_an_unrelated_rise_and_fall_is_left_alone(self):
         before = "With increased demand at Christmas, she doubts the plan. Sales dipped by about 4% at first."
         after = "She doubts the plan will survive the Christmas demand. Sales fell by about 4% at first."
