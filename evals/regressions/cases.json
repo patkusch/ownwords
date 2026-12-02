@@ -90,5 +90,29 @@
   "after": "Tariq approved the budget. Lena raised the delay.",
   "expect": "review",
   "kinds": ["names-swapped"]
+ },
+ {
+  "name": "rose turned into fell",
+  "why": "No number, name or word of doubt changes, so comparing lists cannot see the claim turned round.",
+  "before": "Wait times rose by 15% after the change.",
+  "after": "After the change, wait times fell by 15%.",
+  "expect": "review",
+  "kinds": ["direction-changed"]
+ },
+ {
+  "name": "quotation given to another person",
+  "why": "Both people are still named, so nothing is missing from the lists.",
+  "before": "Lena Fischer chaired the meeting. Tariq Aziz said the launch \"will slip by a week\".",
+  "after": "Tariq Aziz was at the meeting. Lena Fischer, who chaired it, said the launch \"will slip by a week\".",
+  "expect": "review",
+  "kinds": ["speaker-changed"]
+ },
+ {
+  "name": "more delays described as worse is not a turned-round claim",
+  "why": "A false alarm found while building the direction check: \"increased delays\" and \"worse\" point the same way.",
+  "before": "There is a link of about 30% between rainy days and increased bus delays.",
+  "after": "Bus delays were about 30% worse on rainy days.",
+  "expect": "pass",
+  "kinds": []
  }
 ]
