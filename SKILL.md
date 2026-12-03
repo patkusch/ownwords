@@ -49,7 +49,7 @@ The scored signs are symptoms. The causes are usually these, strongest first:
 7. **The ending is a formula.** "Despite these challenges", "the future looks bright", "In conclusion".
 8. **"Is" and "has" are dodged.** "Serves as", "boasts", "features".
 9. **Chat leftovers.** "I hope this helps", "Certainly!", "[Your Name]".
-10. **Formatting where prose was wanted.** Every bullet opening with a bold label, headings on a short email, emoji.
+10. **Formatting where prose was wanted.** Every bullet opening with a bold label, headings on a short email, emoji. Labels that are normal for the kind of document are not a sign: a memo's TO and FROM lines, a press release's headline, a form's field names. Keep those.
 11. **A cluster of overused words.** See `ownwords tells` for the dated list.
 
 Do not treat any of these as a sign on its own: a dash, good grammar, linking words such as "however", formal or simple vocabulary, a single overused word, even sentence lengths. Real people write that way, and "fixing" them damages good writing. The full list with sources is in `ownwords tells`.
