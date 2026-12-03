@@ -107,6 +107,8 @@ The trial was run again on the 8 held-out drafts, after a week of new checks and
 
 The check also missed two real additions in the rewrites made without the skill: new advice ("If your test finds either, you will need a different treatment") and a new claim ("we are already looking at other ways to keep the garden going"). Both use words the original already had nearby.
 
+Since then, an exact unit conversion such as "90 minutes" to "1.5 hours" is a point to look at, not a failure. None of the saved rewrites converted a unit, so this changes no count above.
+
 One false alarm from the turned-round check was fixed: "did not reduce no-shows" was read as a direction. A word for up or down with "not" just before it is now skipped.
 
 This is still one run per arm, on 8 drafts, with one model family.
