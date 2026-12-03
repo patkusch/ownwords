@@ -456,7 +456,7 @@ class Moved(unittest.TestCase):
     def test_a_mile_is_never_treated_as_a_round_number_of_km(self):
         self.assertIn("number-lost", kinds("The route is 5 miles long.", "The route is 8 km long."))
 
-    def test_a_conversion_counts_as_out_of_place_on_the_page(self):
+    def test_the_page_explains_a_conversion_in_plain_words(self):
         from ownwords import web
         data = web.checked("The call lasted 90 minutes.", "The call lasted 1.5 hours.")
         self.assertEqual(data["verdict"], "review")
