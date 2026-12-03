@@ -32,6 +32,8 @@ A change ships only if all of these hold.
 
 Steps 1 to 3 and 5 are automatic. Step 4 needs a trial run with two agents, as described in `evals/trial/README.md`. It is done by hand before a release.
 
+Step 4 was last run on 2026-12-03. The skill changed no fact on any of the 8 held-out drafts. Read the rewrites as well as the counts: that run found a check pushing the skill towards stiff wording, which no count showed.
+
 ## Rejected changes
 
 A change that fails the rule goes in [REJECTED.md](REJECTED.md) with the numbers, so nobody tries it twice.
