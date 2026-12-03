@@ -105,6 +105,8 @@ A habit is never a reason to add a fact, an opinion the author did not give, or 
 2. **Never change how sure a claim is.** "May reduce" stays "may reduce". "About 1,200" stays "about 1,200". "Suggests" never becomes "shows" or "proves". Words of doubt are part of the claim, not padding. The same goes for "some", "most", "often" and "at least".
 3. **Never change a quotation, a citation, a link, a name, a date or a number.** Quoted words stay word for word, even if they sound stiff.
 
+Keep the original's own formatting, such as headings and bold, unless it is one of the signs above or the person asks for plain text. Do not add formatting the original did not have.
+
 ## Step 4. Run the lock
 
 Save your rewrite to a second file and run:
