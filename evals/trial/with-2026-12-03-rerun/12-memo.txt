@@ -1,0 +1,18 @@
+**MEMORANDUM**
+
+**TO:** Head of IT Operations
+**FROM:** [Your Name/Department]
+**DATE:** 26 October 2026
+**SUBJECT:** Recommendation: Trial of Remote First-Line IT Support
+
+This memo recommends a 12-week trial of remote first-line IT support. The aim is to deal with increasing help-desk ticket volumes and improve response times.
+
+Our help-desk team of three handles 1,840 tickets per quarter. Password resets make up approximately 70% of requests. The result is significant wait times, which hurt user productivity.
+
+We propose a 12-week trial of a remote support model, starting January 11, 2027. A trial at the Leeds office in 2025 was a success: it reduced average wait time from 22 minutes to 9. Building on what we learned there, we believe this approach can significantly improve efficiency.
+
+The estimated cost of the trial, including software and training, is under £5,000.
+
+We strongly recommend starting this trial to see whether remote first-line support works here and what difference it makes. We will measure success by a reduced average ticket resolution time and by overall user satisfaction.
+
+As next steps, we will write a detailed plan for carrying out the trial and get stakeholder approval to start it.

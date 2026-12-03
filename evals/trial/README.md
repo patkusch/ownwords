@@ -13,3 +13,5 @@ To repeat it, give two fresh agents the same two instructions and run the report
 
 `with-2026-12-03/` and `without-2026-12-03/` repeat the trial on the held-out drafts, 09 to 16, after a week of new checks and skill changes. The same two instructions were used. Each agent worked in its own folder with only the drafts, and the skill arm had the skill and the checker as they stood that day. The skill arm's hand-over notes are kept beside each rewrite.
 
+`with-2026-12-03-rerun/` is the skill arm again, the same day, after one change to the skill: keep an honest rewording that the "may be new" check flags, instead of rewording it back towards the original. Its notes list every checker run in order.
+

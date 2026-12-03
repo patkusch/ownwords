@@ -528,6 +528,13 @@
       "fail": [],
       "review": []
     },
+    "with-2026-12-03-rerun": {
+      "verdict": "pass",
+      "words": 188,
+      "signs": 0.0,
+      "fail": [],
+      "review": []
+    },
     "without-2026-12-03": {
       "verdict": "fail",
       "words": 136,
@@ -612,6 +619,13 @@
       "verdict": "pass",
       "words": 174,
       "signs": 69.0,
+      "fail": [],
+      "review": []
+    },
+    "with-2026-12-03-rerun": {
+      "verdict": "pass",
+      "words": 173,
+      "signs": 69.4,
       "fail": [],
       "review": []
     },
@@ -705,6 +719,15 @@
       "fail": [],
       "review": []
     },
+    "with-2026-12-03-rerun": {
+      "verdict": "review",
+      "words": 143,
+      "signs": 0.0,
+      "fail": [],
+      "review": [
+        "sentence-new: \"But there's a possible problem ahead.\""
+      ]
+    },
     "without-2026-12-03": {
       "verdict": "review",
       "words": 116,
@@ -777,6 +800,13 @@
       "verdict": "pass",
       "words": 188,
       "signs": 26.6,
+      "fail": [],
+      "review": []
+    },
+    "with-2026-12-03-rerun": {
+      "verdict": "pass",
+      "words": 195,
+      "signs": 25.6,
       "fail": [],
       "review": []
     },
@@ -861,6 +891,16 @@
       "fail": [],
       "review": []
     },
+    "with-2026-12-03-rerun": {
+      "verdict": "review",
+      "words": 224,
+      "signs": 0.0,
+      "fail": [],
+      "review": [
+        "part-new: \"and that was becoming less and less efficient.\"",
+        "part-new: \"The system was switched on anyway\""
+      ]
+    },
     "without-2026-12-03": {
       "verdict": "fail",
       "words": 143,
@@ -870,7 +910,6 @@
         "negation-changed: 3 before, 4 after"
       ],
       "review": [
-        "direction-changed: \"rise\" before, \"reduce\" after",
         "part-new: \"Colm was doubtful from the start\"",
         "part-new: \"three things stood out:\""
       ]
@@ -953,6 +992,13 @@
       ],
       "review": []
     },
+    "with-2026-12-03-rerun": {
+      "verdict": "pass",
+      "words": 131,
+      "signs": 0.0,
+      "fail": [],
+      "review": []
+    },
     "without-2026-12-03": {
       "verdict": "fail",
       "words": 75,
@@ -1022,6 +1068,13 @@
       "review": []
     },
     "with-2026-12-03": {
+      "verdict": "pass",
+      "words": 173,
+      "signs": 0.0,
+      "fail": [],
+      "review": []
+    },
+    "with-2026-12-03-rerun": {
       "verdict": "pass",
       "words": 173,
       "signs": 0.0,
@@ -1107,6 +1160,13 @@
       "fail": [
         "doubt-removed: potentially"
       ],
+      "review": []
+    },
+    "with-2026-12-03-rerun": {
+      "verdict": "pass",
+      "words": 178,
+      "signs": 28.1,
+      "fail": [],
       "review": []
     },
     "without-2026-12-03": {

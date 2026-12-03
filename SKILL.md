@@ -121,7 +121,10 @@ If the person named words or phrases that must stay as they are, such as a produ
 python3 <this skill's folder>/scripts/ownwords check original.txt rewrite.txt --keep "front light" --keep "blast radius"
 ```
 
-If the check says a sentence may be new, compare it with the original. Cut it unless the original says the same thing in other words.
+If the check says a sentence, or part of one, may be new, compare it with the original.
+
+- If it adds something the original does not say, cut it.
+- If it says the same thing in other words, keep your wording. Do not reword it back towards the original just to clear the point. This check only compares words, so it often flags an honest rewording. Tell the person in one line that you kept it and why.
 
 If the check says a date lost a part, the day or year that sat beside a month now sits somewhere else. Write the date in full again, as the original had it.
 
