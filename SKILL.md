@@ -138,7 +138,7 @@ If the check says a quotation sits beside a different person, give it back to th
 
 If the check says a word turned into its opposite, look at the original. Say which way it went, as the original does.
 
-If the check says a number now measures something else, use the unit the original has. Do not convert an amount into another unit.
+If the check says a number now measures something else, use the unit the original has. Do not convert an amount into another unit. If the check says an amount was converted, put it back in the original's unit anyway: a reader may be checking it against another document.
 
 A comment tacked on the end of a sentence sometimes carries a real claim, such as a cause. Keep the claim as a plain clause. Do not cut it.
 
