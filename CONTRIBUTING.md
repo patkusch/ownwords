@@ -19,7 +19,7 @@ Both must pass. `make check` runs the two together. Nothing needs installing bey
 - **A fix for a false alarm or a missed change.** Add the case to `evals/regressions/cases.json` first, so it stays fixed.
 - **A new sign of machine drafting.** It needs a public source, the date it was added, and a date to check it again. See `ownwords/tells.json`.
 - **A new kind of small mistake.** It must never touch a number, a name, a quotation, a link or a word of doubt. Add a test that shows it.
-- **A change to the skill.** It has to pass the ship rule in [docs/SHIP-RULE.md](docs/SHIP-RULE.md).
+- **A change to the skill.** It has to pass the ship rule in [docs/SHIP-RULE.md](docs/SHIP-RULE.md). Run `python3 scripts/trial_report.py` after a repeat run, and read the rewrites themselves too.
 
 ## What does not get in
 
