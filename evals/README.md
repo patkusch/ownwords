@@ -7,7 +7,7 @@
 | `briefs.json` | The requests the machine drafts were written from. |
 | `regressions/cases.json` | Every mistake the checker has made so far. Each one must stay fixed. A case expects "pass", "fail" or "review". |
 | `baseline.json` | How many planted errors the checker caught last time. CI fails if it catches fewer. |
-| `trial/` | The same drafts rewritten in different ways, one folder per way. |
+| `trial/` | The same drafts rewritten in different ways, one folder per way. Folders with a date are repeat runs. |
 | `reader/` | The blind sheet for a person to judge, and its answer key. |
 | `results/` | The saved numbers behind the [results page](../docs/RESULTS.md). |
 
