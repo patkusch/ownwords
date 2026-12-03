@@ -9,7 +9,8 @@ What is still open, so nobody has to guess.
 - **Some swapped names.** 7 of 31 planted swaps are still missed, where both names sit beside the same words.
 - **Swapped numbers in a heavily reworded sentence.** All 30 planted swaps are seen, but those were planted in text that was otherwise unchanged.
 - **A claim turned round in other words.** "Rose" to "fell", "better" to "worse" and "more" to "fewer" are seen 24 times in 25. "Before" to "after", or "won" to "lost", is not looked at.
-- **An honest unit conversion fails.** "90 minutes" rewritten as "1.5 hours" is reported as a changed number. The checker does not do sums.
+- **A dropped direction word.** "The rise in bookings" becoming "the change in bookings" is missed. A check for it was tried and raised too many false alarms.
+- **Some honest conversions still fail.** "90 minutes" to "1.5 hours" is now a point to look at. "3 months" to "90 days", or km to miles, still fails, because those do not convert exactly.
 - **A fact moved to the wrong subject in any other way.** The checker does not read for meaning.
 - **A reshaped date written in digits,** such as 03/03/2025. Only dates with the month as a word are looked at part by part.
 
