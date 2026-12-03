@@ -6,6 +6,8 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ### 2026-12-03
 
+- The skill now says what to do with a bracketed writing note, that labels normal for the document are not a sign, and that the original's formatting stays. These came from the trial assistant's notes, and have not had a trial run.
+- The README, FAQ and ship rule carry the repeat trial.
 - Ran the trial again on the 8 held-out drafts, with fresh assistants. The skill still changed no fact in any of them. The rewrites made without the skill changed a fact in 7 of 8.
 - Found that the "may be new" check mostly flags honest rewording on fresh text, and that this pushed the skill back towards stiff wording. The skill now says to keep an honest rewording and tell the person. A rerun confirmed it does.
 - Found that the skill now cuts much less than in November: 95% of words kept against 80%. Not yet judged by a reader.
