@@ -23,6 +23,8 @@ Save the original to a file without changing it, with one exception. Lines that 
 
 A blank left for the person to fill, such as "[Your Name]", stays in the text if the document needs it. Ask the person for what goes there. Never fill it yourself.
 
+A note in brackets that tells the person what to write, such as "[mention a highlight of the new exhibits]", is a blank too. Keep it word for word, including any examples inside it, and ask what goes there. Do not write the missing part yourself.
+
 Then run:
 
 ```bash
