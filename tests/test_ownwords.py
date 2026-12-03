@@ -489,6 +489,23 @@ class PageGuide(unittest.TestCase):
         self.assertIn(f"{web.MOST_CHARACTERS:,} characters", guide)
 
 
+class TrialReport(unittest.TestCase):
+    def test_the_report_finds_the_repeat_runs(self):
+        done = subprocess.run([sys.executable, str(ROOT / "scripts" / "trial_report.py")],
+                              capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("with-2026-12-03 the skill: 8 rewrites", done.stdout)
+        self.assertIn("with-2026-12-03-rerun the skill: 8 rewrites", done.stdout)
+
+    def test_the_skill_rerun_changed_no_fact(self):
+        for original in sorted((ROOT / "evals" / "trial" / "with").glob("*.original.txt")):
+            if original.name[:2] < "09":
+                continue
+            rewrite = ROOT / "evals" / "trial" / "with-2026-12-03-rerun" / original.name.replace(".original", "")
+            with self.subTest(rewrite.name):
+                self.assertEqual(check(original.read_text(), rewrite.read_text())["fail"], [])
+
+
 class Versions(unittest.TestCase):
     def test_the_version_is_the_same_everywhere(self):
         import re
