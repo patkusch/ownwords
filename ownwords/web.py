@@ -147,9 +147,13 @@ def misplaced(before: str, after: str) -> list[str]:
 
 
 def _weight(before: str, after: str) -> float:
-    """Lower is better: fewer stock phrases, heavy words, new sentences and misplaced facts."""
+    """Lower is better: fewer stock phrases, heavy words and misplaced facts.
+
+    Points that may be new are left out on purpose. That check often flags an honest
+    rewording, and counting it here would favour the version closest to the draft.
+    """
     return (tells.score(after)["per_1000_words"] + plain.measure(after)["heavy_per_1000_words"]
-            + 50 * len(added.new_text(before, after)) + 100 * len(misplaced(before, after)))
+            + 100 * len(misplaced(before, after)))
 
 
 HOW_MANY = {"few": 120, "some": 60, "many": 25}     # roughly one slip per this many words
@@ -207,7 +211,10 @@ def rewrite(text: str, send: Callable[[list[dict]], str], slips: bool | list[str
         if not reply:
             raise ModelError("The model gave an empty answer.")
         result = check(text, reply, keep=keep)
+        # The answer to the polish pass is the model's own judgement on what to cut and
+        # what to keep, so it is used whenever it fails no more than the best so far.
         better = (best is None or len(result["fail"]) < len(best_result["fail"])
+                  or (polished and len(result["fail"]) <= len(best_result["fail"]))
                   or (len(result["fail"]) == len(best_result["fail"])
                       and _weight(text, reply) < _weight(text, best)))
         if better:
@@ -226,8 +233,11 @@ def rewrite(text: str, send: Callable[[list[dict]], str], slips: bool | list[str
             if still:
                 ask += " These phrases are still in it:\n\n" + "\n".join("- " + s for s in still) + POLISH
             if new:
-                ask += ("\n\nThese sentences, or parts of sentences, say something the draft did not say:\n\n"
-                        + "\n".join("- " + s for s in new) + "\n\nCut each one, unless the draft says the same thing in other words.")
+                ask += ("\n\nThese sentences, or parts of sentences, use words the draft did not use:\n\n"
+                        + "\n".join("- " + s for s in new)
+                        + "\n\nCompare each one with the draft. If it says something the draft does not say, cut it. "
+                        "If it says the same thing in other words, leave it exactly as it is. "
+                        "Do not change it back towards the draft's wording.")
             if astray:
                 ask += ("\n\nSome facts may be in the wrong place:\n\n" + "\n".join("- " + s for s in astray))
             ask += ("\n\nDo not touch any other number, name, date, quotation or link." if astray else

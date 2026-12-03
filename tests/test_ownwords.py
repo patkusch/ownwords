@@ -645,6 +645,16 @@ class Web(unittest.TestCase):
         self.assertEqual((data["verdict"], data["tries"], data["rewrite"]), ("pass", 2, self.GOOD))
         self.assertIn("This matters a great deal", self.asked[1][-1]["content"])
 
+    def test_model_is_told_to_keep_an_honest_rewording(self):
+        draft = "We face a potential challenge. The council may reduce our grant in 2027."
+        honest = "But there's a possible problem ahead. The council may reduce our grant in 2027."
+        self.start([honest, honest])
+        data = json.loads(self.call("/api/rewrite", {"text": draft})[1])
+        self.assertEqual((data["verdict"], data["rewrite"]), ("review", honest))
+        asked = self.asked[1][-1]["content"]
+        self.assertIn("leave it exactly as it is", asked)
+        self.assertIn("Do not change it back towards the draft", asked)
+
     def test_model_is_asked_to_put_swapped_numbers_back(self):
         draft = "The pilot ran in 12 clinics with 40 staff."
         self.start(["The pilot ran in 40 clinics with 12 staff.", draft])
