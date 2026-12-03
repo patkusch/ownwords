@@ -81,13 +81,15 @@
       "missed_in": []
     },
     {
-      "plant": "A word for up or down turned round",
+      "plant": "A word turned into its opposite, such as rose to fell",
       "tried": 25,
-      "failed": 0,
-      "flagged_for_review": 24,
-      "missed": 1,
+      "failed": 1,
+      "flagged_for_review": 21,
+      "missed": 3,
       "missed_in": [
-        "wiki-tide.txt"
+        "wiki-printing-press.txt",
+        "wiki-tide.txt",
+        "09-abstract.txt"
       ]
     },
     {

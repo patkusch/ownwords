@@ -256,7 +256,7 @@ PLANTS = [
     ("A word of doubt removed", drop_doubt),
     ("\"About\" or \"at least\" removed from a figure", drop_roughly),
     ("A \"not\" added or removed", flip_negation),
-    ("A word for up or down turned round", flip_direction),
+    ("A word turned into its opposite, such as rose to fell", flip_direction),
     ("\"Definitely\" or \"always\" added", add_certainty),
     ("A sentence with an invented fact added", add_invented_sentence),
     ("A sentence holding a number removed", drop_fact_sentence),
