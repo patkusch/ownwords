@@ -27,6 +27,7 @@
 | Planted error | Damage done to a sample text on purpose, to see whether the checker notices. |
 | Bench | The run that plants every kind of error and counts how many are caught. |
 | Trial | The same drafts rewritten in different ways, so the ways can be compared. |
+| Repeat run | The trial run again later with fresh assistants, to see whether a change helped or hurt. Kept in a folder named by date. |
 | Held-out drafts | Drafts that are scored but never read while writing a rule. |
 | Blind reader test | A reader sees two versions with no labels and picks one. |
 | Ship rule | The conditions a change must meet before it goes in. See [SHIP-RULE.md](SHIP-RULE.md). |
