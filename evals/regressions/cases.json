@@ -130,5 +130,21 @@
   "after": "Results worsened after the change.",
   "expect": "review",
   "kinds": ["direction-changed"]
+ },
+ {
+  "name": "an exact conversion is not a changed number",
+  "why": "90 minutes and 1.5 hours are the same amount. It used to fail as a lost and an added number.",
+  "before": "The call lasted 90 minutes.",
+  "after": "The call lasted 1.5 hours.",
+  "expect": "review",
+  "kinds": ["unit-converted"]
+ },
+ {
+  "name": "a wrong conversion still fails",
+  "why": "Letting exact conversions through must not let a changed amount through.",
+  "before": "The call lasted 90 minutes.",
+  "after": "The call lasted 2 hours.",
+  "expect": "fail",
+  "kinds": ["number-lost", "number-added"]
  }
 ]
