@@ -87,6 +87,30 @@ Read these numbers with care.
 
 Everything from the trial is in [evals/trial](../evals/trial), including the assistant's notes on where the skill got in its way.
 
+### Repeat on the held-out drafts, 2026-12-03
+
+The trial was run again on the 8 held-out drafts, after a week of new checks and skill changes. Fresh assistants, the same two instructions, nothing else to read. Every rewrite was checked with the checker as it stood that day, and I read each skill rewrite against its original.
+
+| On the 8 held-out drafts | Without the skill | Skill, first run (Nov) | Skill, repeat | Skill, after the fix below |
+|---|---|---|---|---|
+| Rewrites with no fact or claim changed | 0 of 8 | 7 of 8 | 8 of 8 (2 with a waiver the skill allows) | 8 of 8 (no waivers) |
+| Words kept | 65% | 80% | 92% | 95% |
+| Heavy words per 1,000 | 0.0 | 3.8 | 0.8 | 0.8 |
+
+**The skill still keeps facts.** No fact changed in any skill rewrite, on either repeat. Reading them by hand, two small shifts got past the check: "the rise in bookings" became "the biggest change was in bookings", and "the first weekend of the reopening" became "the first weekend after". Neither changes a fact.
+
+**The "may be new" check mostly fires on honest rewording.** On the 8 rewrites made without the skill it raised 11 points. I counted 2 or 3 as real, such as "for most homes" added to how long a filter lasts. The rest were plain rewordings, such as "we have spent £2.3 million so far". This is many more false alarms than the 9 in 80 I measured on older rewrites. Those were rewrites I had already seen, and this run is the fairer number.
+
+**Worse, it pushed the skill backwards.** In the first repeat, the skill assistant met 4 of these false alarms. Each time it reworded back towards the original's stiffer wording until the point cleared, for example "The system went live anyway" back to "the system was activated". So I changed one line of the skill: keep an honest rewording, and tell the person why. In the rerun the assistant met 3 such points and kept its wording each time. I read those, and all three say what the original says.
+
+**The cost is that the skill now cuts less.** The rewrites keep 92 to 95% of the words, against 80% in November. They are as plain by the measures, but they sit close to the original. Some of this may come from the "keep" rules added this week, not only from the false alarms. Whether this reads better or worse has not been tested.
+
+The check also missed two real additions in the rewrites made without the skill: new advice ("If your test finds either, you will need a different treatment") and a new claim ("we are already looking at other ways to keep the garden going"). Both use words the original already had nearby.
+
+One false alarm from the turned-round check was fixed: "did not reduce no-shows" was read as a direction. A word for up or down with "not" just before it is now skipped.
+
+This is still one run per arm, on 8 drafts, with one model family.
+
 ## Does it read better?
 
 A blind reader saw two versions of each document with no labels and picked one. Each pair was shown twice, once in each order. If the pick changed with the order, the pair counts as a tie. The reader was a local model (Gemma 3, 12B), a different model family from the one that wrote the rewrites.
