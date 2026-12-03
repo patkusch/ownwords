@@ -444,8 +444,20 @@ class Moved(unittest.TestCase):
         self.assertEqual(kinds("The 12-week pilot covered 40 km of road.",
                                "The pilot ran for 12 weeks and covered 40 kilometres of road."), set())
 
-    def test_a_converted_amount_still_fails_as_a_changed_number(self):
-        self.assertIn("number-lost", kinds("The call lasted 90 minutes.", "The call lasted 1.5 hours."))
+    def test_an_exact_conversion_is_a_point_to_review_not_a_failure(self):
+        for before, after in (("The call lasted 90 minutes.", "The call lasted 1.5 hours."),
+                              ("The route is 2,500 metres long.", "The route is 2.5 km long."),
+                              ("It weighs 1.2 kg.", "It weighs 1,200 grams.")):
+            with self.subTest(after):
+                result = check(before, after)
+                self.assertEqual((result["verdict"], [f["kind"] for f in result["review"]]),
+                                 ("review", ["unit-converted"]))
+
+    def test_a_wrong_conversion_still_fails(self):
+        self.assertIn("number-lost", kinds("The call lasted 90 minutes.", "The call lasted 2 hours."))
+
+    def test_months_are_not_converted_into_days(self):
+        self.assertIn("number-lost", kinds("It took 3 months.", "It took 90 days."))
 
     def test_a_quotation_given_to_another_person_is_pointed_at(self):
         before = 'Lena Fischer chaired the meeting. Tariq Aziz said the launch "will slip by a week".'

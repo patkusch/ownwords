@@ -243,6 +243,15 @@ def compare(before: str, after: str) -> list[dict]:
             if kind == "number" and item == "1" and a["_has_one"]:
                 continue
             findings.append({"level": "fail", "kind": f"{kind}-added", "detail": item})
+    # The same amount in another unit is not a changed number, but a person should look.
+    from . import moved
+    for lost, added, detail in moved.conversions(before, after):
+        gone = {"level": "fail", "kind": "number-lost", "detail": lost}
+        new = {"level": "fail", "kind": "number-added", "detail": added}
+        if gone in findings and new in findings:
+            findings.remove(gone)
+            findings.remove(new)
+            findings.append({"level": "review", "kind": "unit-converted", "detail": detail})
     # A capitalised word that either text also writes in lower case is an
     # ordinary word, not a name.
     ordinary = a["_lower"] | b["_lower"]

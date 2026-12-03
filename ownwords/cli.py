@@ -45,6 +45,7 @@ PLAIN = {
     "direction-changed": "A word turned into its opposite, so check which way it went",
     "speaker-changed": "A quotation now sits beside a different person",
     "unit-changed": "A number is still there but now measures something else",
+    "unit-converted": "An amount is written in another unit; check the sum",
     "part-new": "Part of a sentence uses words the original did not, so it may be new",
     "sentence-new": "A sentence uses words the original did not, so it may be new",
 }

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from decimal import Decimal
 
 from . import facts
 from .added import SMALL, _stem
@@ -203,5 +204,41 @@ def units_changed(before: str, after: str) -> list[str]:
         gone, new = sorted(set(was[number]) - set(now[number])), sorted(set(now[number]) - set(was[number]))
         if gone and new:
             out.append(f"{number} {was[number][gone[0]]} before, {number} {now[number][new[0]]} after")
+    return out
+
+
+# How big each unit is, for the units that convert exactly. Months, years and miles are
+# left out: a month is not a fixed number of days, and a mile is not a round number of km.
+SIZE = {"second": ("time", 1), "minute": ("time", 60), "hour": ("time", 3600), "day": ("time", 86400),
+        "week": ("time", 604800),
+        "mm": ("length", Decimal("0.001")), "cm": ("length", Decimal("0.01")), "metre": ("length", 1),
+        "km": ("length", 1000),
+        "mg": ("weight", Decimal("0.001")), "gram": ("weight", 1), "kg": ("weight", 1000),
+        "tonne": ("weight", 1000000),
+        "ml": ("volume", Decimal("0.001")), "litre": ("volume", 1)}
+
+
+def _amounts(text: str) -> list[tuple]:
+    """Each number with a unit after it: (number as the fact lock writes it, kind, size in base units, as written)."""
+    found = []
+    for match in UNIT_RE.finditer(facts.URL_RE.sub(" ", text)):
+        unit = UNITS[match.group(3).lower()]
+        if unit not in SIZE:
+            continue
+        value = Decimal(match.group(1).replace(",", "") + (match.group(2) or ""))
+        kind, size = SIZE[unit]
+        found.append((facts._canon(value), kind, value * Decimal(size), match.group(0)))
+    return found
+
+
+def conversions(before: str, after: str) -> list[tuple]:
+    """Amounts written in another unit with the same value: "90 minutes" to "1.5 hours"."""
+    was, now = _amounts(before), _amounts(after)
+    out = []
+    for number, kind, base, written in was:
+        for other, kind_now, base_now, written_now in now:
+            if kind == kind_now and base == base_now and number != other:
+                out.append((number, other, f"{written} before, {written_now} after"))
+                break
     return out
 
