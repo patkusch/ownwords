@@ -19,7 +19,7 @@ That is a false alarm. Run the check again with `--waive` and a reason. The reas
 It compares key items, not meaning. It misses a fact moved onto the wrong subject, and about one in four swaps of two names. The [results page](RESULTS.md) lists what it misses and how often. Read the rewrite once yourself.
 
 **It says "look at" a sentence that seems fine. Why?**
-The sentence, or part of it, uses words the original did not. That is how a new claim usually shows up, but an honest rewording can look the same. Nothing has failed. Read the sentence, and keep it if it says what you meant.
+The sentence, or part of it, uses words the original did not. That is how a new claim usually shows up, but an honest rewording can look the same. Nothing has failed. Read the sentence, and keep it if it says what you meant. Do not reword it back towards the original just to clear the point. In a repeat trial, about 8 in 11 of these points were honest rewordings.
 
 **It says a fact may be in the wrong place. What does that mean?**
 Every number, name and quotation is still there, but one may now say something different. Two numbers may have swapped, a quotation may sit beside another person, or "rose" may have become "fell". Compare that line with your original.
