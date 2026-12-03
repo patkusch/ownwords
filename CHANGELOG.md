@@ -6,6 +6,8 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ### 2026-12-03
 
+- An amount written in another unit with the same value, such as "90 minutes" as "1.5 hours", is now a point to look at, not a failure. A wrong sum still fails.
+- A check for a dropped direction word was tried and turned down: 8 points on the skill rewrites, 1 real.
 - The skill now says what to do with a bracketed writing note, that labels normal for the document are not a sign, and that the original's formatting stays. These came from the trial assistant's notes, and have not had a trial run.
 - The README, FAQ and ship rule carry the repeat trial.
 - Ran the trial again on the 8 held-out drafts, with fresh assistants. The skill still changed no fact in any of them. The rewrites made without the skill changed a fact in 7 of 8.
