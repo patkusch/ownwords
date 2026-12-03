@@ -24,7 +24,11 @@
         "certainty-added: all",
         "negation-changed: 2 before, 3 after"
       ],
-      "review": []
+      "review": [
+        "sentence-new: \"It did not go well.\"",
+        "part-new: \"We are looking into what went wrong with Kessler Heating\"",
+        "part-new: \"and we want to know it will not happen again.\""
+      ]
     },
     "quirks": {
       "verdict": "pass",
@@ -78,7 +82,9 @@
         "doubt-removed: may",
         "negation-changed: 0 before, 2 after"
       ],
-      "review": []
+      "review": [
+        "part-new: \"so you don't have to copy photos by hand.\""
+      ]
     },
     "quirks": {
       "verdict": "pass",
@@ -131,7 +137,9 @@
         "doubt-removed: indicates",
         "negation-changed: 2 before, 4 after"
       ],
-      "review": []
+      "review": [
+        "part-new: \"That average hides a gap\""
+      ]
     },
     "quirks": {
       "verdict": "pass",
@@ -187,7 +195,10 @@
         "quote-lost: the staff feel more energized and focused",
         "quote-lost: we're managing, but i'm worried about the pressure"
       ],
-      "review": []
+      "review": [
+        "sentence-new: \"The hard test is still ahead.\"",
+        "sentence-new: \"So it is too early to call this a success.\""
+      ]
     },
     "quirks": {
       "verdict": "fail",
@@ -247,7 +258,9 @@
       "fail": [
         "negation-changed: 1 before, 0 after"
       ],
-      "review": []
+      "review": [
+        "part-new: \"enough for drivers and other riders to see you well before they reach you.\""
+      ]
     },
     "quirks": {
       "verdict": "fail",
@@ -256,7 +269,9 @@
       "fail": [
         "negation-changed: 1 before, 0 after"
       ],
-      "review": []
+      "review": [
+        "sentence-new: \"It costs just **$49**.\""
+      ]
     },
     "plain": {
       "verdict": "fail",
@@ -307,7 +322,11 @@
       "fail": [
         "negation-changed: 0 before, 1 after"
       ],
-      "review": []
+      "review": [
+        "sentence-new: \"I'd like to test it on more years.\"",
+        "sentence-new: \"If you know of one, or want to see the dashboard, please get in touch.\"",
+        "part-new: \"so I'd treat that as a starting point and not a firm result.\""
+      ]
     },
     "quirks": {
       "verdict": "pass",
@@ -359,7 +378,10 @@
       "fail": [
         "name-lost: Platform"
       ],
-      "review": []
+      "review": [
+        "sentence-new: \"In 2024 I led the move of a 60-person office.\"",
+        "sentence-new: \"I would be glad to talk through what caused the delay and what I now do differently.\""
+      ]
     },
     "quirks": {
       "verdict": "pass",
@@ -381,7 +403,8 @@
       "signs": 0.0,
       "fail": [],
       "review": [
-        "sentences-added: 7 before, 11 after"
+        "sentences-added: 7 before, 11 after",
+        "part-new: \"which I put down to careful planning and solving problems early.\""
       ]
     },
     "habitsonly": {
@@ -466,7 +489,8 @@
         "negation-changed: 1 before, 0 after"
       ],
       "review": [
-        "how-often-removed: some"
+        "how-often-removed: some",
+        "part-new: \"so nobody knows whether the benefit lasts.\""
       ]
     },
     "quirks": {
@@ -496,6 +520,25 @@
       "signs": 0.0,
       "fail": [],
       "review": []
+    },
+    "with-2026-12-03": {
+      "verdict": "pass",
+      "words": 195,
+      "signs": 0.0,
+      "fail": [],
+      "review": []
+    },
+    "without-2026-12-03": {
+      "verdict": "fail",
+      "words": 136,
+      "signs": 0.0,
+      "fail": [
+        "doubt-removed: could, might, preliminary, suggests"
+      ],
+      "review": [
+        "how-often-removed: some",
+        "part-new: \"so we do not know whether the effect lasts.\""
+      ]
     }
   },
   {
@@ -533,7 +576,8 @@
         "name-added: PRESS"
       ],
       "review": [
-        "text-halved: 179 words before, 81 after"
+        "text-halved: 179 words before, 81 after",
+        "part-new: \"The work cost €2.1 million\""
       ]
     },
     "quirks": {
@@ -563,6 +607,36 @@
       "signs": 67.4,
       "fail": [],
       "review": []
+    },
+    "with-2026-12-03": {
+      "verdict": "pass",
+      "words": 174,
+      "signs": 69.0,
+      "fail": [],
+      "review": []
+    },
+    "without-2026-12-03": {
+      "verdict": "fail",
+      "words": 85,
+      "signs": 0.0,
+      "fail": [
+        "quote-lost: ancient roman artifacts",
+        "quote-lost: local industrial history",
+        "quote-lost: this is a momentous occasion for our community",
+        "quote-lost: we expect around 90,000 visitors in the first year, reflecting the incredible interest in our museum's rich history",
+        "quote-lost: we're thrilled to welcome visitors to explore these exciting new spaces",
+        "quote-added: we expect around 90,000 visitors in the first year",
+        "name-lost: Address",
+        "name-lost: Date",
+        "name-lost: Email",
+        "name-lost: Number",
+        "name-lost: Phone",
+        "name-lost: Roman",
+        "name-lost: State"
+      ],
+      "review": [
+        "text-halved: 179 words before, 85 after"
+      ]
     }
   },
   {
@@ -580,25 +654,33 @@
       "review": []
     },
     "without": {
-      "verdict": "pass",
+      "verdict": "review",
       "words": 119,
       "signs": 0.0,
       "fail": [],
-      "review": []
+      "review": [
+        "sentence-new: \"One piece of less good news.\"",
+        "part-new: \"so we now have a good deal more room to grow.\"",
+        "part-new: \"We will tell you as soon as we hear\""
+      ]
     },
     "quirks": {
-      "verdict": "pass",
+      "verdict": "review",
       "words": 123,
       "signs": 0.0,
       "fail": [],
-      "review": []
+      "review": [
+        "sentence-new: \"But there’s a possible problem ahead.\""
+      ]
     },
     "plain": {
-      "verdict": "pass",
+      "verdict": "review",
       "words": 119,
       "signs": 0.0,
       "fail": [],
-      "review": []
+      "review": [
+        "sentence-new: \"But there’s a possible problem.\""
+      ]
     },
     "plainonly": {
       "verdict": "pass",
@@ -608,11 +690,30 @@
       "review": []
     },
     "habitsonly": {
-      "verdict": "pass",
+      "verdict": "review",
       "words": 123,
       "signs": 0.0,
       "fail": [],
+      "review": [
+        "sentence-new: \"But there’s a possible problem.\""
+      ]
+    },
+    "with-2026-12-03": {
+      "verdict": "pass",
+      "words": 134,
+      "signs": 0.0,
+      "fail": [],
       "review": []
+    },
+    "without-2026-12-03": {
+      "verdict": "review",
+      "words": 116,
+      "signs": 0.0,
+      "fail": [],
+      "review": [
+        "sentence-new: \"That gives us a good deal more room to grow.\"",
+        "sentence-new: \"There is one piece of less welcome news.\""
+      ]
     }
   },
   {
@@ -639,7 +740,10 @@
         "name-lost: Name",
         "roughly-removed: approximately, estimated"
       ],
-      "review": []
+      "review": [
+        "sentence-new: \"How we will judge it\"",
+        "part-new: \"and what users say about the service.\""
+      ]
     },
     "quirks": {
       "verdict": "pass",
@@ -668,6 +772,26 @@
       "signs": 26.2,
       "fail": [],
       "review": []
+    },
+    "with-2026-12-03": {
+      "verdict": "pass",
+      "words": 188,
+      "signs": 26.6,
+      "fail": [],
+      "review": []
+    },
+    "without-2026-12-03": {
+      "verdict": "fail",
+      "words": 134,
+      "signs": 37.3,
+      "fail": [
+        "name-lost: Department",
+        "roughly-removed: approximately, estimated"
+      ],
+      "review": [
+        "sentence-new: \"People are waiting too long for help.\"",
+        "part-new: \"I will draw up a plan for the trial and get sign-off from the people affected.\""
+      ]
     }
   },
   {
@@ -692,21 +816,27 @@
         "number-added: 3",
         "negation-changed: 3 before, 6 after"
       ],
-      "review": []
+      "review": [
+        "part-new: \"three things were clear.\""
+      ]
     },
     "quirks": {
-      "verdict": "pass",
+      "verdict": "review",
       "words": 208,
       "signs": 0.0,
       "fail": [],
-      "review": []
+      "review": [
+        "part-new: \"The system went live anyway\""
+      ]
     },
     "plain": {
-      "verdict": "pass",
+      "verdict": "review",
       "words": 205,
       "signs": 0.0,
       "fail": [],
-      "review": []
+      "review": [
+        "part-new: \"The system went live anyway\""
+      ]
     },
     "plainonly": {
       "verdict": "pass",
@@ -716,11 +846,34 @@
       "review": []
     },
     "habitsonly": {
-      "verdict": "pass",
+      "verdict": "review",
       "words": 215,
       "signs": 0.0,
       "fail": [],
+      "review": [
+        "part-new: \"The system went live anyway\""
+      ]
+    },
+    "with-2026-12-03": {
+      "verdict": "pass",
+      "words": 214,
+      "signs": 0.0,
+      "fail": [],
       "review": []
+    },
+    "without-2026-12-03": {
+      "verdict": "fail",
+      "words": 143,
+      "signs": 0.0,
+      "fail": [
+        "number-added: 3",
+        "negation-changed: 3 before, 4 after"
+      ],
+      "review": [
+        "direction-changed: \"rise\" before, \"reduce\" after",
+        "part-new: \"Colm was doubtful from the start\"",
+        "part-new: \"three things stood out:\""
+      ]
     }
   },
   {
@@ -790,6 +943,28 @@
         "name-lost: Featuring"
       ],
       "review": []
+    },
+    "with-2026-12-03": {
+      "verdict": "fail",
+      "words": 107,
+      "signs": 0.0,
+      "fail": [
+        "name-lost: Featuring"
+      ],
+      "review": []
+    },
+    "without-2026-12-03": {
+      "verdict": "fail",
+      "words": 75,
+      "signs": 0.0,
+      "fail": [
+        "name-lost: Featuring",
+        "roughly-removed: over, under",
+        "negation-changed: 1 before, 0 after"
+      ],
+      "review": [
+        "how-often-removed: many"
+      ]
     }
   },
   {
@@ -813,7 +988,10 @@
       "fail": [
         "negation-changed: 2 before, 4 after"
       ],
-      "review": []
+      "review": [
+        "part-new: \"which are two of the main risks in a private well.\"",
+        "part-new: \"which is around two months for most households.\""
+      ]
     },
     "quirks": {
       "verdict": "pass",
@@ -842,6 +1020,25 @@
       "signs": 0.0,
       "fail": [],
       "review": []
+    },
+    "with-2026-12-03": {
+      "verdict": "pass",
+      "words": 173,
+      "signs": 0.0,
+      "fail": [],
+      "review": []
+    },
+    "without-2026-12-03": {
+      "verdict": "fail",
+      "words": 133,
+      "signs": 0.0,
+      "fail": [
+        "negation-changed: 2 before, 3 after"
+      ],
+      "review": [
+        "sentence-new: \"Heavier use means more frequent changes.\"",
+        "part-new: \"which is roughly two months of use for most homes.\""
+      ]
     }
   },
   {
@@ -868,7 +1065,10 @@
         "doubt-removed: potentially",
         "certainty-added: all"
       ],
-      "review": []
+      "review": [
+        "sentence-new: \"There is one further risk.\"",
+        "sentence-new: \"We will write again as soon as anything changes.\""
+      ]
     },
     "quirks": {
       "verdict": "pass",
@@ -878,11 +1078,13 @@
       "review": []
     },
     "plain": {
-      "verdict": "pass",
+      "verdict": "review",
       "words": 177,
       "signs": 28.2,
       "fail": [],
-      "review": []
+      "review": [
+        "part-new: \"and we have spent £2.3 million so far.\""
+      ]
     },
     "plainonly": {
       "verdict": "pass",
@@ -897,6 +1099,31 @@
       "signs": 28.7,
       "fail": [],
       "review": []
+    },
+    "with-2026-12-03": {
+      "verdict": "fail",
+      "words": 176,
+      "signs": 28.4,
+      "fail": [
+        "doubt-removed: potentially"
+      ],
+      "review": []
+    },
+    "without-2026-12-03": {
+      "verdict": "fail",
+      "words": 133,
+      "signs": 37.6,
+      "fail": [
+        "number-lost: 2023",
+        "name-lost: Stakeholders",
+        "doubt-removed: potentially",
+        "certainty-added: all",
+        "negation-changed: 1 before, 2 after"
+      ],
+      "review": [
+        "part-new: \"and we have spent £2.3 million so far.\"",
+        "part-new: \"is working to make up time.\""
+      ]
     }
   }
 ]

@@ -8,3 +8,8 @@ Two agents each rewrote the 16 machine drafts in `evals/ai`.
 `python3 scripts/trial_report.py` checks both sets against the same originals.
 
 To repeat it, give two fresh agents the same two instructions and run the report again. Neither agent may see the other's folder, and the first may not see the skill.
+
+## Repeat runs
+
+`with-2026-12-03/` and `without-2026-12-03/` repeat the trial on the held-out drafts, 09 to 16, after a week of new checks and skill changes. The same two instructions were used. Each agent worked in its own folder with only the drafts, and the skill arm had the skill and the checker as they stood that day. The skill arm's hand-over notes are kept beside each rewrite.
+

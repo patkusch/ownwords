@@ -1,0 +1,7 @@
+Researchers Chen and Abara studied whether a breathing app could help people with mild insomnia fall asleep faster. They recruited 412 adults who had difficulty falling asleep, specifically those with mild insomnia. They were split into two groups. Half used a breathing app designed to promote relaxation and induce sleep. The other half kept to their usual sleep routines.
+
+For eight weeks, the app group followed the app's guided breathing exercises before bed. At the end of the eight weeks, the researchers found that the app group fell asleep an average of nine minutes faster than the control group. This suggests a small but measurable benefit from the app for sleep onset.
+
+The study has some key limitations. It didn't track participants for longer than eight weeks, so it's unknown whether the benefit would last. And 37 participants dropped out, which could have introduced some bias into the results.
+
+The findings are a preliminary sign that breathing exercises delivered through a mobile app might be a simple, accessible tool for mild insomnia. Further research with longer follow-up is needed to confirm these results and to learn whether the approach stays effective over the long term.

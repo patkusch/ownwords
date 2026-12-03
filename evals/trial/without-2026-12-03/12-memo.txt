@@ -1,0 +1,18 @@
+MEMO
+
+To: Head of IT Operations
+From: [name]
+Date: 26 October 2026
+Subject: Proposal for a 12-week trial of remote first-line IT support
+
+I recommend a 12-week trial of remote first-line IT support, starting on 11 January 2027.
+
+Why: Our help desk has three staff and handles 1,840 tickets a quarter. About 70% of those are password resets. People are waiting too long for help.
+
+Evidence: The Leeds office ran a similar trial in 2025. Average wait time there fell from 22 minutes to 9.
+
+Cost: Under £5,000, including software and training.
+
+How we will judge it: We will compare average resolution time and user satisfaction before and during the trial.
+
+Next step: If you agree, I will draw up a plan for the trial and get sign-off from the people affected.
