@@ -17,7 +17,7 @@ The [results page](RESULTS.md#what-it-does-not-catch) has the counts.
 
 ## Found in the repeat trial, 2026-12-03
 
-- **The "may be new" check raises many false alarms on fresh rewrites:** about 8 of 11 points. The skill now says to keep an honest rewording, but the page still sends these back to the model to cut.
+- **The "may be new" check raises many false alarms on fresh rewrites:** about 8 of 11 points. The skill and the page now both say to keep an honest rewording. The page's version has been tested with a stand-in model only. Two real runs with the 12B model did not reach that step.
 - **The skill now cuts much less:** 95% of words kept, against 80% before. Whether that reads worse is not tested.
 - **The skill does not say what to do with a fill-in note** such as "[mention a highlight of the new exhibits]". It covers blanks such as "[Your Name]" only.
 - **Two skill rules pull against each other:** bold-label lists count as a sign of machine drafting, but a memo's TO and FROM lines are normal for a memo.

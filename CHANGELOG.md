@@ -9,6 +9,7 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 - Ran the trial again on the 8 held-out drafts, with fresh assistants. The skill still changed no fact in any of them. The rewrites made without the skill changed a fact in 7 of 8.
 - Found that the "may be new" check mostly flags honest rewording on fresh text, and that this pushed the skill back towards stiff wording. The skill now says to keep an honest rewording and tell the person. A rerun confirmed it does.
 - Found that the skill now cuts much less than in November: 95% of words kept against 80%. Not yet judged by a reader.
+- The browser page now asks the model the same way: cut a sentence that adds something, keep one that says the same thing in other words. It no longer prefers the version closest to the draft.
 - "Did not reduce" is no longer read as a claim that something went down.
 - The trial report now picks up repeat runs on its own.
 
