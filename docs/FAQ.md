@@ -24,6 +24,9 @@ The sentence, or part of it, uses words the original did not. That is how a new 
 **It says a fact may be in the wrong place. What does that mean?**
 Every number, name and quotation is still there, but one may now say something different. Two numbers may have swapped, a quotation may sit beside another person, or "rose" may have become "fell". Compare that line with your original.
 
+**I wrote 90 minutes as 1.5 hours. Why does it ask me to look?**
+The number changed, so it cannot be sure the amount did not. It checks the sum for time, metric length, weight and volume, and only asks you to look. If the sum is wrong, it fails.
+
 **It passed, but a sentence was added. How?**
 The check only compares words. A new sentence built from words the original already used is not noticed.
 
