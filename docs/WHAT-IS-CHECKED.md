@@ -29,6 +29,7 @@ The lock compares the original with the rewrite. It reports each of these if it 
 - A quotation now sits beside a different person.
 - A word turned into its opposite: "rose" to "fell", "better" to "worse", "more" to "fewer".
 - A number is still there but its unit changed, such as "12 weeks" to "12 months".
+- An amount is written in another unit with the same value, such as "90 minutes" to "1.5 hours". This one is a point to look at, not a failure. Months, years and miles are not converted, because they do not divide exactly.
 
 All of these are marked "review", because honest rewording can look the same.
 
