@@ -102,6 +102,9 @@ FEWER = ["fewer", "less"]
 PAIRS = [(UP, DOWN), (BETTER, WORSE), (MORE, FEWER)]
 
 
+NOT_JUST_BEFORE = re.compile(r"\b(?:not|never|no|n['’]t)\s+(?:\w+\s+)?$", re.I)
+
+
 def _ways(text: str, one: list, other: list) -> list[tuple]:
     """Each word from one pair of opposites, with the meaning-carrying words around it."""
     from .added import _content
@@ -111,6 +114,8 @@ def _ways(text: str, one: list, other: list) -> list[tuple]:
     found = []
     for match in pattern.finditer(text):
         left = re.split(r"[.!?\n]", text[max(0, match.start() - 60):match.start()])[-1]
+        if NOT_JUST_BEFORE.search(left):
+            continue   # "did not reduce" says nothing went down, so it is not a direction
         right = re.split(r"[.!?\n]", text[match.end():match.end() + 60])[0]
         near = set(_content(left)[-3:] + _content(right)[:3]) - own
         found.append((match.group(1).lower(), side[match.group(1).lower()], near))

@@ -114,6 +114,13 @@ class Direction(unittest.TestCase):
                                                  "Results worsened after the change."))
         self.assertIn("direction-changed", kinds("The new rota needs more staff.", "The new rota needs fewer staff."))
 
+    def test_a_direction_word_after_not_is_left_alone(self):
+        before = ("Missed calls were reduced from 40 to 12, but no-shows stayed level. "
+                  "The biggest change was the rise in bookings outside office hours.")
+        after = ("Missed calls fell from 40 to 12. Out-of-hours bookings went up, "
+                 "but the system did not reduce no-shows.")
+        self.assertNotIn("direction-changed", kinds(before, after))
+
     def test_more_delays_called_worse_is_left_alone(self):
         self.assertNotIn("direction-changed", kinds("Rainy days brought increased bus delays in 2024.",
                                                     "Bus delays were worse on rainy days in 2024."))
