@@ -94,7 +94,7 @@ It lists each thing that changed. More commands are in [scripts/README.md](scrip
 ## How well it works
 
 - **Changed facts are caught.** Of 217 planted changes to numbers, names, dates, quotations, links and claims, the check caught all 217.
-- **The skill keeps facts.** Without the skill, 2 of 16 rewrites kept every fact. With it, 12 of 16 did. The skill was allowed to run the check, so that side is no surprise.
+- **The skill keeps facts.** Without the skill, 2 of 16 rewrites kept every fact. With it, 12 of 16 did. A repeat on the 8 held-out drafts in December gave 0 of 8 without the skill and 8 of 8 with it. The skill was allowed to run the check, so that side is no surprise.
 - **It has blind spots.** It misses two names swapped with each other about one time in four, and a fact moved onto the wrong subject. Read the rewrite once yourself.
 - **Nobody has shown it reads better to people.** Only a small local model has judged so far, and that test favours shorter text.
 
