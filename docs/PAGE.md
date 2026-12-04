@@ -29,6 +29,8 @@ Press "Open a text file" to load a plain text or Markdown file into the box. You
 - **Cmd+Enter** (Ctrl+Enter on Windows) starts the rewrite, or the check, from the box you are typing in.
 - **Marked text.** A sentence the check asks you to look at is marked in the rewrite itself, so you can find it quickly.
 - **Save as a file** saves the rewrite as a plain text file. Your browser makes the file; nothing is sent anywhere.
+- **Save the report** appears after a check. It saves the same one-page report as `ownwords check --html`, made on your own computer.
+- **Words to keep** on the check tab works like `--keep`: the check fails if one of those words is gone.
 - **Your choices are remembered** in this browser: the voice, how much to change, and the small-mistake settings. Your text is never kept.
 
 ## Change the settings

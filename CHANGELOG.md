@@ -13,6 +13,11 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 - On the page, Cmd+Enter (Ctrl+Enter) starts a rewrite or a check.
 - On the page, "Save as a file" saves the rewrite as plain text.
 - The page remembers your settings between visits. It never keeps your text.
+- With two folders, `--html` takes a folder and saves one page per file, plus an index page.
+- `ownwords check --keep-file words.txt` reads the words to keep from a file, one per line.
+- `ownwords check --quiet` prints only PASS, REVIEW or FAIL.
+- `ownwords score` takes a folder and scores every text file in it.
+- On the page, the check tab has its own words-to-keep box, and "Save the report" saves the one-page report.
 
 ### 2026-12-03
 

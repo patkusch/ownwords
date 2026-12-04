@@ -34,7 +34,13 @@ The check only compares words. A new sentence built from words the original alre
 Yes. `ownwords check original.txt rewrite.txt --html report.html` saves one page with the verdict, every point, and what changed word by word. It opens in any browser, needs no internet, and prints cleanly.
 
 **Can I check many rewrites at once?**
-Yes. Give two folders in place of two files. Each rewrite is checked against the original with the same file name, and you get one line per file.
+Yes. Give two folders in place of two files. Each rewrite is checked against the original with the same file name, and you get one line per file. Add `--html reports` to save one page per file, with an index page that lists them all. `ownwords score` takes a folder too.
+
+**I keep the same words safe every time. Do I have to type them each time?**
+No. Put them in a file, one per line, and add `--keep-file words.txt`. Lines that start with # are skipped.
+
+**Can I use it in a script?**
+Yes. `--quiet` prints only PASS, REVIEW or FAIL, and the exit code says the same: 0 passed, 3 look at it, 1 failed, 2 the command was wrong.
 
 **Can I choose how it sounds?**
 On the page, yes. Pick a voice, say how much to change, name words to keep, or paste your own writing for it to copy. The check runs the same way whatever you pick.

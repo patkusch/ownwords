@@ -93,7 +93,9 @@ It lists each thing that changed.
 
 - Add `--diff` to see every word that was cut or added.
 - Add `--html report.html` to save the result as a page you can send or print.
-- Give two folders in place of two files to check every rewrite at once. Files are paired by name.
+- Give two folders in place of two files to check every rewrite at once. Files are paired by name. With folders, `--html` takes a folder and writes one page per file plus an index page.
+- Add `--keep-file words.txt` to keep the words listed in a file, one per line.
+- Add `--quiet` to print only PASS, REVIEW or FAIL.
 
 More commands are in [scripts/README.md](scripts/README.md).
 
