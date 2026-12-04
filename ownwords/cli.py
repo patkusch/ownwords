@@ -172,8 +172,8 @@ def _check_folders(args, waive: dict) -> int:
         width = max(len(name) for name in names)
         for name, result in results.items():
             points = Counter(f["kind"] for f in result["fail"] + result["review"])
-            print(f"{name:<{width}}  {result['verdict'].upper():<6}  "
-                  + ", ".join(kind if n == 1 else f"{kind} x{n}" for kind, n in points.items()))
+            print((f"{name:<{width}}  {result['verdict'].upper():<6}  "
+                   + ", ".join(kind if n == 1 else f"{kind} x{n}" for kind, n in points.items())).rstrip())
         counts = {v: sum(1 for r in results.values() if r["verdict"] == v) for v in ("pass", "review", "fail")}
         print(f"\n{len(results)} checked: {counts['pass']} passed, {counts['review']} to look at, {counts['fail']} failed.")
         if alone:

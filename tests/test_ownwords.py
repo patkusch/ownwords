@@ -302,6 +302,14 @@ class CommandLine(unittest.TestCase):
         (self.dir / "good.txt").write_text("It is a tool and a platform used by 40 teams.")
         (self.dir / "bad.txt").write_text("It is a platform used by 50 teams.")
 
+    def test_folder_example_gives_one_of_each(self):
+        ex = ROOT / "examples" / "folder"
+        out = self.run_cli("check", str(ex / "originals"), str(ex / "rewrites"))
+        self.assertEqual(out.returncode, 1)
+        verdicts = {line.split()[0]: line.split()[1] for line in out.stdout.splitlines()[:3]}
+        self.assertEqual(verdicts, {"budget.txt": "FAIL", "clinic.txt": "PASS", "survey.txt": "REVIEW"})
+        self.assertFalse(any(line != line.rstrip() for line in out.stdout.splitlines()))
+
     def test_exit_codes(self):
         a, good, bad = (str(self.dir / n) for n in ("a.txt", "good.txt", "bad.txt"))
         self.assertEqual(self.run_cli("check", a, good).returncode, 0)

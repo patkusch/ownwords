@@ -1,6 +1,6 @@
 # Examples
 
-Four short texts to try the checker on.
+Four short texts to try the checker on, and a folder of three more.
 
 - `before.txt` is a stiff machine draft.
 - `good-rewrite.txt` says the same thing in plainer words. Every fact is still there.
@@ -34,5 +34,13 @@ python3 scripts/ownwords check examples/before.txt examples/added-claim.txt --di
 ```bash
 python3 scripts/ownwords check examples/before.txt examples/added-claim.txt --html report.html
 ```
+
+The `folder` example holds three originals and three rewrites with the same file names. One passes, one fails because a figure changed, and one has an added sentence to look at:
+
+```bash
+python3 scripts/ownwords check examples/folder/originals examples/folder/rewrites
+```
+
+Add `--html reports` to save one page per file, with an index page that lists them.
 
 Run these from the top folder of the project.
