@@ -25,4 +25,14 @@ The rewrite with the added opinion does not fail, because no fact changed. The c
 python3 scripts/ownwords check examples/before.txt examples/added-claim.txt
 ```
 
-Run all three from the top folder of the project.
+To see every word that changed, or to save the result as a page:
+
+```bash
+python3 scripts/ownwords check examples/before.txt examples/added-claim.txt --diff
+```
+
+```bash
+python3 scripts/ownwords check examples/before.txt examples/added-claim.txt --html report.html
+```
+
+Run these from the top folder of the project.
