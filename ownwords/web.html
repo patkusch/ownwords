@@ -483,6 +483,29 @@
     }).then(function () { button.disabled = false; });
   };
 
+  // Your choices are remembered in this browser between visits. Your text never is.
+  var SETTINGS = "ownwords-settings";
+  function saveSettings() {
+    try {
+      localStorage.setItem(SETTINGS, JSON.stringify({
+        tone: $("tone").value, strength: $("strength").value, how_many: $("how-many").value,
+        slips: Array.prototype.map.call(document.querySelectorAll(".slip:checked"), function (b) { return b.value; })
+      }));
+    } catch (e) { /* private browsing: nothing is remembered */ }
+  }
+  try {
+    var saved = JSON.parse(localStorage.getItem(SETTINGS) || "{}");
+    ["tone", "strength"].forEach(function (id) {
+      if (saved[id] && $(id).querySelector('option[value="' + saved[id] + '"]')) { $(id).value = saved[id]; }
+    });
+    if (saved.how_many && $("how-many").querySelector('option[value="' + saved.how_many + '"]')) { $("how-many").value = saved.how_many; }
+    Array.prototype.forEach.call(document.querySelectorAll(".slip"), function (box) {
+      box.checked = (saved.slips || []).indexOf(box.value) >= 0;
+    });
+  } catch (e) { /* a broken saved value is ignored */ }
+  ["tone", "strength", "how-many"].forEach(function (id) { $(id).addEventListener("change", saveSettings); });
+  Array.prototype.forEach.call(document.querySelectorAll(".slip"), function (box) { box.addEventListener("change", saveSettings); });
+
   fetch("/api/status").then(function (r) { return r.json(); }).then(function (state) {
     var note = $("model-note");
     if (!state.running) {

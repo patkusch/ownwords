@@ -669,6 +669,7 @@ class Web(unittest.TestCase):
         self.assertIn("The check asks you to look at this", page)
         self.assertIn("Cmd+Enter", page)
         self.assertIn("Save as a file", page)
+        self.assertIn("Your text never is", page)
         self.assertTrue(json.loads(self.call("/api/status")[1])["running"])
 
     def test_a_link_you_follow_is_not_told_where_you_came_from(self):
