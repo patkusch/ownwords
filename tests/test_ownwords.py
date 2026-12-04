@@ -386,6 +386,21 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(report._changes("The pilot ran in 12 clinics.", "The pilot ran across 12 clinics."),
                          "The pilot ran <del>in</del> <ins>across</ins> 12 clinics.")
 
+    def test_a_folder_check_saves_one_report_per_file_and_an_index(self):
+        originals, rewrites, reports = self.dir / "o", self.dir / "r", self.dir / "reports"
+        originals.mkdir(); rewrites.mkdir()
+        (originals / "a.txt").write_text("It ran in 12 clinics.\n")
+        (rewrites / "a.txt").write_text("It ran in 14 clinics.\n")
+        (originals / "b.md").write_text("It may help.\n")
+        (rewrites / "b.md").write_text("It may help.\n")
+        done = self.run_cli("check", str(originals), str(rewrites), "--html", str(reports))
+        self.assertEqual(done.returncode, 1)
+        self.assertEqual(sorted(p.name for p in reports.iterdir()), ["a.html", "b.html", "index.html"])
+        front = (reports / "index.html").read_text()
+        self.assertIn('href="a.html"', front)
+        self.assertIn("1 passed, 0 to look at, 1 failed.", front)
+        self.assertIn("<del>12</del>", (reports / "a.html").read_text())
+
     def test_a_folder_and_a_file_together_is_refused(self):
         (self.dir / "only").mkdir()
         (self.dir / "x.txt").write_text("Hello there.\n")

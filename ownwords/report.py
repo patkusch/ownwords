@@ -110,3 +110,30 @@ def page(before: str, after: str, result: dict, labels: dict, out_of_place: bool
 meaning, so read the rewrite once yourself. It does not hide that a text was machine-drafted and is not meant to.</p>
 </main></body></html>
 """
+
+
+def index(results: dict, links: dict, names: tuple[str, str]) -> str:
+    """One page listing every file of a folder check, each linked to its own report."""
+    rows = []
+    for name, result in results.items():
+        verdict = result["verdict"]
+        word = {"pass": "Passed", "review": "Look at", "fail": "Failed"}[verdict]
+        count = len(result["fail"]) + len(result["review"])
+        rows.append(f'<tr><td><a href="{html.escape(links[name])}">{html.escape(name)}</a></td>'
+                    f'<td><span class="tag {verdict}">{word}</span></td><td>{count}</td></tr>')
+    counts = {v: sum(1 for r in results.values() if r["verdict"] == v) for v in ("pass", "review", "fail")}
+    when = datetime.date.today().isoformat()
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>ownwords check: {len(results)} files</title><style>{STYLE}</style></head>
+<body><main>
+<h1>ownwords check</h1>
+<div class="small">{html.escape(names[0])} against {html.escape(names[1])}, checked on {when}</div>
+<div class="banner {"fail" if counts["fail"] else "review" if counts["review"] else "pass"}"><b>{len(results)} checked.</b>
+{counts["pass"]} passed, {counts["review"]} to look at, {counts["fail"]} failed.</div>
+<table><tr><th>File</th><th>Result</th><th>Points</th></tr>{"".join(rows)}</table>
+<p class="small">Open a file to see each point and what changed, word by word.</p>
+</main></body></html>
+"""
+

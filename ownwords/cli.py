@@ -178,7 +178,20 @@ def _check_folders(args, waive: dict) -> int:
         print(f"\n{len(results)} checked: {counts['pass']} passed, {counts['review']} to look at, {counts['fail']} failed.")
         if alone:
             print(f"Not checked, because {before} has no file of the same name: " + ", ".join(alone))
-        print("Run the check on one pair of files to see each point in full.")
+        if args.html:
+            from . import report
+            folder = Path(args.html)
+            folder.mkdir(parents=True, exist_ok=True)
+            links = {name: Path(name).stem + ".html" for name in results}
+            for name, result in results.items():
+                (folder / links[name]).write_text(
+                    report.page((before / name).read_text(encoding="utf-8"), (after / name).read_text(encoding="utf-8"),
+                                result, PLAIN, out_of_place(result), (str(before / name), str(after / name))),
+                    encoding="utf-8")
+            (folder / "index.html").write_text(report.index(results, links, (str(before), str(after))), encoding="utf-8")
+            print(f"Reports saved in {folder}. Open index.html first.")
+        else:
+            print("Run the check on one pair of files to see each point in full, or add --html FOLDER.")
     verdicts = {r["verdict"] for r in results.values()}
     if "fail" in verdicts or (args.strict and "review" in verdicts):
         return EXIT_FAIL
@@ -233,7 +246,7 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("--strict", action="store_true", help="treat review points as failures")
     p_check.add_argument("--json", action="store_true")
     p_check.add_argument("--diff", action="store_true", help="also show every word that was cut or added")
-    p_check.add_argument("--html", metavar="FILE", help="also save the check as a page you can open, send or print")
+    p_check.add_argument("--html", metavar="FILE", help="also save the check as a page you can open, send or print (for two folders, give a folder)")
 
     p_score = sub.add_parser("score", help="count signs of machine drafting")
     p_score.add_argument("files", nargs="+")
