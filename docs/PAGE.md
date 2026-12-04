@@ -24,6 +24,13 @@ With no model, the page still works. The second tab checks a rewrite you already
 
 Press "Open a text file" to load a plain text or Markdown file into the box. Your browser reads the file. Nothing is sent until you press Rewrite.
 
+## Handy extras
+
+- **Cmd+Enter** (Ctrl+Enter on Windows) starts the rewrite, or the check, from the box you are typing in.
+- **Marked text.** A sentence the check asks you to look at is marked in the rewrite itself, so you can find it quickly.
+- **Save as a file** saves the rewrite as a plain text file. Your browser makes the file; nothing is sent anywhere.
+- **Your choices are remembered** in this browser: the voice, how much to change, and the small-mistake settings. Your text is never kept.
+
 ## Change the settings
 
 | To do this | Add this |
