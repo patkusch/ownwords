@@ -345,6 +345,17 @@ def handler(send: Callable[[list[dict]], str], status: Callable[[], dict]):
                 keep = data.get("keep")
                 return self._json(200, checked(before, after, [k for k in keep if isinstance(k, str)]
                                                if isinstance(keep, list) else None))
+            if self.path == "/api/report":
+                before, after = field("before"), field("after")
+                if not before.strip() or not after.strip():
+                    return self._json(400, {"error": "Paste both the original and the rewrite."})
+                if max(len(before), len(after)) > MOST_CHARACTERS:
+                    return self._json(413, {"error": f"Keep each text under {MOST_CHARACTERS:,} characters."})
+                keep = data.get("keep")
+                result = check(before, after, keep=[k for k in keep if isinstance(k, str)] if isinstance(keep, list) else None)
+                from . import report
+                page = report.page(before, after, result, PLAIN, out_of_place(result))
+                return self._reply(200, page.encode("utf-8"), "text/html; charset=utf-8")
             if self.path == "/api/rewrite":
                 text = field("text")
                 if not text.strip():

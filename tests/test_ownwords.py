@@ -852,6 +852,22 @@ class Web(unittest.TestCase):
         self.assertEqual((code, json.loads(body)["verdict"]), (200, "fail"))
         self.assertEqual(self.asked, [])
 
+    def test_report_page_can_be_saved(self):
+        self.start([self.GOOD])
+        code, body = self.call("/api/report", {"before": self.DRAFT, "after": self.BAD, "keep": ["pilot"]})
+        self.assertEqual(code, 200)
+        self.assertIn("<h1>ownwords check</h1>", body)
+        self.assertIn("Failed", body)
+        self.assertIn("default-src 'none'", body)
+        self.assertEqual(self.call("/api/report", {"before": "", "after": "x"})[0], 400)
+        self.assertEqual(self.asked, [])
+
+    def test_check_tab_has_its_own_keep_box_and_report_button(self):
+        from ownwords import web
+        page = (Path(web.__file__).parent / "web.html").read_text()
+        for needed in ('id="keep-check"', 'id="save-report"', '"/api/report"'):
+            self.assertIn(needed, page)
+
     def test_refuses_what_it_should(self):
         from ownwords import web
         self.start([web.ModelError("down")])
