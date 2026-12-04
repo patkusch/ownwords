@@ -54,9 +54,10 @@
               display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
   .mistakes legend { font-size: 13px; color: var(--soft); padding: 0 6px; }
   .mistakes p { margin: 2px 0 6px; flex-basis: 100%; }
-  .mistakes .wide { flex-basis: 100%; font-size: 14px; color: var(--soft); margin-top: 4px; }
-  .mistakes input[type="text"] { flex-basis: 100%; font: inherit; font-size: 14px; background: var(--bg); color: var(--ink);
+  .mistakes .wide, .keepbox .wide { flex-basis: 100%; font-size: 14px; color: var(--soft); margin-top: 4px; }
+  .mistakes input[type="text"], .keepbox input[type="text"] { flex-basis: 100%; font: inherit; font-size: 14px; background: var(--bg); color: var(--ink);
                                  border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; margin-bottom: 4px; }
+  .keepbox { display: flex; flex-wrap: wrap; margin-top: 16px; }
   .mistakes details { flex-basis: 100%; margin-bottom: 6px; }
   .mistakes summary { cursor: pointer; font-size: 14px; color: var(--soft); }
   textarea.short { min-height: 110px; font-size: 14px; margin-top: 4px; }
@@ -181,7 +182,7 @@
         <div class="row"><span class="grow"></span><button class="plainbtn" id="save-report" hidden>Save the report</button><button class="go" id="go-check" aria-keyshortcuts="Meta+Enter Control+Enter">Check it</button></div>
       </div>
     </div>
-    <div class="card">
+    <div class="card keepbox">
       <label class="wide" for="keep-check">Words to keep exactly, with commas between</label>
       <input type="text" id="keep-check" placeholder="For example: Fennel 3, blast radius" spellcheck="false">
     </div>
