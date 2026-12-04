@@ -244,6 +244,8 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("--keep", action="append", default=[], metavar="WORDS",
                          help="a word or phrase the rewrite must keep exactly; may be given more than once")
     p_check.add_argument("--strict", action="store_true", help="treat review points as failures")
+    p_check.add_argument("--keep-file", metavar="FILE",
+                         help="a file of words or phrases to keep exactly, one per line")
     p_check.add_argument("--json", action="store_true")
     p_check.add_argument("--diff", action="store_true", help="also show every word that was cut or added")
     p_check.add_argument("--html", metavar="FILE", help="also save the check as a page you can open, send or print (for two folders, give a folder)")
@@ -335,6 +337,15 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"--waive needs a reason: {item}", file=sys.stderr)
                 return EXIT_USAGE
             waive[kind.strip()] = reason.strip()
+        if args.keep_file:
+            try:
+                lines = Path(args.keep_file).read_text(encoding="utf-8").splitlines()
+            except OSError as error:
+                print(error, file=sys.stderr)
+                return EXIT_USAGE
+            # One word or phrase per line. Blank lines and lines starting with # are skipped.
+            args.keep = list(args.keep) + [line.strip() for line in lines
+                                           if line.strip() and not line.strip().startswith("#")]
         if Path(args.before).is_dir() or Path(args.after).is_dir():
             return _check_folders(args, waive)
         try:

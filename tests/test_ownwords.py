@@ -401,6 +401,17 @@ class CommandLine(unittest.TestCase):
         self.assertIn("1 passed, 0 to look at, 1 failed.", front)
         self.assertIn("<del>12</del>", (reports / "a.html").read_text())
 
+    def test_words_to_keep_can_come_from_a_file(self):
+        (self.dir / "b.txt").write_text("The Fennel 3 front light is bright.\n")
+        (self.dir / "a.txt").write_text("The Fennel 3 lamp is bright.\n")
+        (self.dir / "keep.txt").write_text("# product words\nfront light\n\n")
+        done = self.run_cli("check", str(self.dir / "b.txt"), str(self.dir / "a.txt"),
+                            "--keep-file", str(self.dir / "keep.txt"))
+        self.assertEqual(done.returncode, 1)
+        self.assertIn("front light", done.stdout)
+        self.assertEqual(self.run_cli("check", str(self.dir / "b.txt"), str(self.dir / "a.txt"),
+                                      "--keep-file", str(self.dir / "missing.txt")).returncode, 2)
+
     def test_a_folder_and_a_file_together_is_refused(self):
         (self.dir / "only").mkdir()
         (self.dir / "x.txt").write_text("Hello there.\n")
