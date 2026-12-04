@@ -249,7 +249,7 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("--strict", action="store_true", help="treat review points as failures")
     p_check.add_argument("--keep-file", metavar="FILE",
                          help="a file of words or phrases to keep exactly, one per line")
-    p_check.add_argument("--json", action="store_true")
+    p_check.add_argument("--json", action="store_true", help="print the result as JSON, for other programs")
     p_check.add_argument("--quiet", action="store_true", help="print only PASS, REVIEW or FAIL (for two folders, the worst result)")
     p_check.add_argument("--diff", action="store_true", help="also show every word that was cut or added")
     p_check.add_argument("--html", metavar="FILE", help="also save the check as a page you can open, send or print (for two folders, give a folder)")
@@ -258,10 +258,10 @@ def main(argv: list[str] | None = None) -> int:
     p_score.add_argument("files", nargs="+", help="files, or folders of .txt and .md files")
     p_score.add_argument("--fail-over", type=float, metavar="POINTS",
                          help="exit 1 if any file scores above this many points per 1,000 words")
-    p_score.add_argument("--json", action="store_true")
+    p_score.add_argument("--json", action="store_true", help="print the result as JSON, for other programs")
 
     p_tells = sub.add_parser("tells", help="list the signs and their check dates")
-    p_tells.add_argument("--json", action="store_true")
+    p_tells.add_argument("--json", action="store_true", help="print the result as JSON, for other programs")
 
     p_kept = sub.add_parser("kept", help="record what the person changed in a rewrite")
     p_kept.add_argument("rewrite")

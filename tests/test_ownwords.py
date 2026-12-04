@@ -302,6 +302,13 @@ class CommandLine(unittest.TestCase):
         (self.dir / "good.txt").write_text("It is a tool and a platform used by 40 teams.")
         (self.dir / "bad.txt").write_text("It is a platform used by 50 teams.")
 
+    def test_every_check_option_is_explained_somewhere(self):
+        import re
+        docs = "".join(f.read_text() for f in [ROOT / "README.md", ROOT / "scripts" / "README.md", *(ROOT / "docs").glob("*.md")])
+        options = set(re.findall(r"--[a-z][a-z-]+", self.run_cli("check", "--help").stdout)) - {"--help"}
+        self.assertTrue(options)
+        self.assertEqual(sorted(o for o in options if o not in docs), [])
+
     def test_folder_example_gives_one_of_each(self):
         ex = ROOT / "examples" / "folder"
         out = self.run_cli("check", str(ex / "originals"), str(ex / "rewrites"))
