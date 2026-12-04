@@ -497,7 +497,8 @@
       }).then(function (blob) {
         var link = document.createElement("a");
         link.href = URL.createObjectURL(blob);
-        link.download = "ownwords-report-" + new Date().toISOString().slice(0, 10) + ".html";
+        var d = new Date(), day = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(function (n) { return String(n).padStart(2, "0"); }).join("-");
+        link.download = "ownwords-report-" + day + ".html";
         document.body.appendChild(link); link.click(); link.remove();
         setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
       }).catch(function (error) { banner("error", error.message); })
