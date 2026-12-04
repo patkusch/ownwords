@@ -105,10 +105,11 @@
         <textarea id="draft" placeholder="Paste your text here." spellcheck="false"></textarea>
         <div class="row">
           <span class="small" id="draft-count">0 words</span>
+          <span class="small">· Cmd+Enter to start</span>
           <span class="grow"></span>
           <button class="plainbtn" id="open-file" type="button">Open a text file</button>
           <input type="file" id="file" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden>
-          <button class="go" id="go-rewrite" title="Or press Cmd+Enter (Ctrl+Enter on Windows)">Rewrite</button>
+          <button class="go" id="go-rewrite" aria-keyshortcuts="Meta+Enter Control+Enter">Rewrite</button>
         </div>
         <fieldset class="mistakes">
           <legend>How it should sound</legend>
@@ -177,7 +178,7 @@
       <div class="card">
         <h2><label for="after">The rewrite</label></h2>
         <textarea id="after" placeholder="Paste the rewrite here." spellcheck="false"></textarea>
-        <div class="row"><span class="grow"></span><button class="go" id="go-check" title="Or press Cmd+Enter (Ctrl+Enter on Windows)">Check it</button></div>
+        <div class="row"><span class="grow"></span><button class="go" id="go-check" aria-keyshortcuts="Meta+Enter Control+Enter">Check it</button></div>
       </div>
     </div>
   </section>
