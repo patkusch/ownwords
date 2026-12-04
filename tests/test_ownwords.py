@@ -309,6 +309,8 @@ class CommandLine(unittest.TestCase):
         verdicts = {line.split()[0]: line.split()[1] for line in out.stdout.splitlines()[:3]}
         self.assertEqual(verdicts, {"budget.txt": "FAIL", "clinic.txt": "PASS", "survey.txt": "REVIEW"})
         self.assertFalse(any(line != line.rstrip() for line in out.stdout.splitlines()))
+        quiet = self.run_cli("check", "--quiet", str(ex / "originals"), str(ex / "rewrites"))
+        self.assertEqual((quiet.stdout, quiet.returncode), ("FAIL\n", 1))
 
     def test_exit_codes(self):
         a, good, bad = (str(self.dir / n) for n in ("a.txt", "good.txt", "bad.txt"))

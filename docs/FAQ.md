@@ -40,7 +40,7 @@ Yes. Give two folders in place of two files. Each rewrite is checked against the
 No. Put them in a file, one per line, and add `--keep-file words.txt`. Lines that start with # are skipped.
 
 **Can I use it in a script?**
-Yes. `--quiet` prints only PASS, REVIEW or FAIL, and the exit code says the same: 0 passed, 3 look at it, 1 failed, 2 the command was wrong.
+Yes. `--quiet` prints only PASS, REVIEW or FAIL, and the exit code says the same: 0 passed, 3 look at it, 1 failed, 2 the command was wrong. For two folders it gives the worst result of any file.
 
 **Can I choose how it sounds?**
 On the page, yes. Pick a voice, say how much to change, name words to keep, or paste your own writing for it to copy. The check runs the same way whatever you pick.

@@ -166,8 +166,12 @@ def _check_folders(args, waive: dict) -> int:
     results = {name: check((before / name).read_text(encoding="utf-8"), (after / name).read_text(encoding="utf-8"),
                            waive, keep=args.keep) for name in names}
     alone = sorted(p.name for p in after.iterdir() if p.suffix.lower() in TEXT_FILES and p.name not in results)
+    verdicts = {r["verdict"] for r in results.values()}
     if args.json:
         print(json.dumps(results, indent=2, ensure_ascii=False))
+    elif args.quiet:
+        # One word for the whole folder: the worst result of any file.
+        print("FAIL" if "fail" in verdicts else "REVIEW" if "review" in verdicts else "PASS")
     else:
         width = max(len(name) for name in names)
         for name, result in results.items():
@@ -192,7 +196,6 @@ def _check_folders(args, waive: dict) -> int:
             print(f"Reports saved in {folder}. Open index.html first.")
         else:
             print("Run the check on one pair of files to see each point in full, or add --html FOLDER.")
-    verdicts = {r["verdict"] for r in results.values()}
     if "fail" in verdicts or (args.strict and "review" in verdicts):
         return EXIT_FAIL
     return EXIT_REVIEW if "review" in verdicts else EXIT_OK
@@ -247,7 +250,7 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("--keep-file", metavar="FILE",
                          help="a file of words or phrases to keep exactly, one per line")
     p_check.add_argument("--json", action="store_true")
-    p_check.add_argument("--quiet", action="store_true", help="print only PASS, REVIEW or FAIL")
+    p_check.add_argument("--quiet", action="store_true", help="print only PASS, REVIEW or FAIL (for two folders, the worst result)")
     p_check.add_argument("--diff", action="store_true", help="also show every word that was cut or added")
     p_check.add_argument("--html", metavar="FILE", help="also save the check as a page you can open, send or print (for two folders, give a folder)")
 
