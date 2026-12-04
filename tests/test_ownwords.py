@@ -418,6 +418,15 @@ class CommandLine(unittest.TestCase):
         done = self.run_cli("check", str(self.dir / "b.txt"), str(self.dir / "a.txt"), "--quiet")
         self.assertEqual((done.returncode, done.stdout), (1, "FAIL\n"))
 
+    def test_score_takes_a_folder(self):
+        (self.dir / "drafts").mkdir()
+        (self.dir / "drafts" / "one.txt").write_text("It is important to note that we delve into this.\n")
+        (self.dir / "drafts" / "two.md").write_text("We met on Tuesday.\n")
+        (self.dir / "drafts" / "skip.json").write_text("{}\n")
+        done = self.run_cli("score", str(self.dir / "drafts"), "--json")
+        self.assertEqual(done.returncode, 0)
+        self.assertEqual(sorted(Path(k).name for k in json.loads(done.stdout)), ["one.txt", "two.md"])
+
     def test_a_folder_and_a_file_together_is_refused(self):
         (self.dir / "only").mkdir()
         (self.dir / "x.txt").write_text("Hello there.\n")

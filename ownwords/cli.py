@@ -252,7 +252,7 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("--html", metavar="FILE", help="also save the check as a page you can open, send or print (for two folders, give a folder)")
 
     p_score = sub.add_parser("score", help="count signs of machine drafting")
-    p_score.add_argument("files", nargs="+")
+    p_score.add_argument("files", nargs="+", help="files, or folders of .txt and .md files")
     p_score.add_argument("--fail-over", type=float, metavar="POINTS",
                          help="exit 1 if any file scores above this many points per 1,000 words")
     p_score.add_argument("--json", action="store_true")
@@ -375,7 +375,17 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "score":
         results, over = {}, False
+        files = []
         for name in args.files:
+            if Path(name).is_dir():
+                found = sorted(str(p) for p in Path(name).iterdir() if p.suffix.lower() in TEXT_FILES)
+                if not found:
+                    print(f"No .txt or .md file in {name}.", file=sys.stderr)
+                    return EXIT_USAGE
+                files += found
+            else:
+                files.append(name)
+        for name in files:
             try:
                 text = _read(name)
                 results[name] = tells.score(text)
