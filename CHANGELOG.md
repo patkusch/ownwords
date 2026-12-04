@@ -4,6 +4,16 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ## Not yet released
 
+### 2026-12-04
+
+- `ownwords check` takes two folders as well as two files. Each rewrite is checked against the original with the same name, with one line per file.
+- `ownwords check --diff` shows every word that was cut or added.
+- `ownwords check --html report.html` saves the check as one page you can open, send or print. It runs no script and loads nothing from the internet.
+- On the page, the text the check points at is marked in the rewrite.
+- On the page, Cmd+Enter (Ctrl+Enter) starts a rewrite or a check.
+- On the page, "Save as a file" saves the rewrite as plain text.
+- The page remembers your settings between visits. It never keeps your text.
+
 ### 2026-12-03
 
 - An amount written in another unit with the same value, such as "90 minutes" as "1.5 hours", is now a point to look at, not a failure. A wrong sum still fails.
