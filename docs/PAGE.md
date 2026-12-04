@@ -56,4 +56,4 @@ A smaller model answers faster but leaves more stock phrases in. In one short te
 
 ## Where your text goes
 
-Nowhere. The page only answers your own computer, and it does not write your text to a file or a log.
+Nowhere. The page only answers your own computer, and it does not write your text to a file or a log. The only thing your browser keeps is your choice of settings, under the name "ownwords-settings". Clear your browser's data for the page to remove it.
