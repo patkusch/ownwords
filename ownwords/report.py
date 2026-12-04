@@ -55,7 +55,7 @@ def _changes(before: str, after: str) -> str:
             out.append(f"<del>{html.escape(gone)}</del> ")
         if new.strip():
             out.append(f"<ins>{html.escape(new.strip())}</ins>" + html.escape(new[len(new.rstrip()):]))
-    return "".join(out)
+    return re.sub(r"(?<=[^\s>])(<ins>|<del>)", r" \1", "".join(out))
 
 
 def _row(label: str, before, after) -> str:
@@ -76,7 +76,8 @@ def page(before: str, after: str, result: dict, labels: dict, out_of_place: bool
     for f in result.get("waived", []):
         points.append(f'<li><span class="tag review">Waived</span>{html.escape(labels.get(f["kind"], f["kind"]))}: '
                       f'{html.escape(str(f["detail"]))}. Reason given: {html.escape(f["reason"])}</li>')
-    notes = "".join(f"<li>{html.escape(n.split(': ', 1)[-1])}</li>" for n in result.get("plain", []))
+    notes = "".join(f'<li><span class="tag">{html.escape(n.split(":")[0].capitalize())}</span>'
+                    f"{html.escape(n.split(': ', 1)[-1])}</li>" for n in result.get("plain", []))
     m_a, m_b = plain.measure(before), plain.measure(after)
     s_a, s_b = tells.score(before), tells.score(after)
     table = "".join([

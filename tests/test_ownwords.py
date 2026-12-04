@@ -374,6 +374,9 @@ class CommandLine(unittest.TestCase):
         self.assertIn("<del>12</del>", page)
         self.assertNotIn("<script>", page)
         self.assertIn("&lt;script&gt;", page)
+        from ownwords import report
+        self.assertEqual(report._changes("The pilot ran in 12 clinics.", "The pilot ran across 12 clinics."),
+                         "The pilot ran <del>in</del> <ins>across</ins> 12 clinics.")
 
     def test_a_folder_and_a_file_together_is_refused(self):
         (self.dir / "only").mkdir()
