@@ -108,7 +108,7 @@
           <span class="grow"></span>
           <button class="plainbtn" id="open-file" type="button">Open a text file</button>
           <input type="file" id="file" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden>
-          <button class="go" id="go-rewrite">Rewrite</button>
+          <button class="go" id="go-rewrite" title="Or press Cmd+Enter (Ctrl+Enter on Windows)">Rewrite</button>
         </div>
         <fieldset class="mistakes">
           <legend>How it should sound</legend>
@@ -176,7 +176,7 @@
       <div class="card">
         <h2><label for="after">The rewrite</label></h2>
         <textarea id="after" placeholder="Paste the rewrite here." spellcheck="false"></textarea>
-        <div class="row"><span class="grow"></span><button class="go" id="go-check">Check it</button></div>
+        <div class="row"><span class="grow"></span><button class="go" id="go-check" title="Or press Cmd+Enter (Ctrl+Enter on Windows)">Check it</button></div>
       </div>
     </div>
   </section>
@@ -447,6 +447,19 @@
 
   $("another").onclick = function () { version += 1; $("go-rewrite").onclick(); };
   $("draft").addEventListener("input", function () { version = 0; });
+
+  // Cmd+Enter or Ctrl+Enter starts the rewrite, or the check, from the box you are typing in.
+  function shortcut(ids, button) {
+    ids.forEach(function (id) {
+      $(id).addEventListener("keydown", function (event) {
+        if (event.key === "Enter" && (event.metaKey || event.ctrlKey) && !$(button).disabled) {
+          event.preventDefault(); $(button).onclick();
+        }
+      });
+    });
+  }
+  shortcut(["draft"], "go-rewrite");
+  shortcut(["before", "after"], "go-check");
 
   $("go-check").onclick = function () {
     var button = this;
