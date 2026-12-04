@@ -30,6 +30,12 @@ The number changed, so it cannot be sure the amount did not. It checks the sum f
 **It passed, but a sentence was added. How?**
 The check only compares words. A new sentence built from words the original already used is not noticed.
 
+**Can I send someone the result?**
+Yes. `ownwords check original.txt rewrite.txt --html report.html` saves one page with the verdict, every point, and what changed word by word. It opens in any browser, needs no internet, and prints cleanly.
+
+**Can I check many rewrites at once?**
+Yes. Give two folders in place of two files. Each rewrite is checked against the original with the same file name, and you get one line per file.
+
 **Can I choose how it sounds?**
 On the page, yes. Pick a voice, say how much to change, name words to keep, or paste your own writing for it to copy. The check runs the same way whatever you pick.
 
