@@ -10,12 +10,12 @@
 from __future__ import annotations
 
 import argparse
-from collections import Counter
 import datetime
 import difflib
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 from . import __version__, claims, facts, plain, quirks, tells
@@ -185,6 +185,32 @@ def _check_folders(args, waive: dict) -> int:
     return EXIT_REVIEW if "review" in verdicts else EXIT_OK
 
 
+def word_changes(before: str, after: str, colour: bool = False) -> str:
+    """The rewrite with every cut word in [-...-] and every added word in {+...+}."""
+    a, b = re.split(r"(\s+)", before), re.split(r"(\s+)", after)
+    cut, add = ("[-", "-]"), ("{+", "+}")
+    out = []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag == "equal":
+            out.append("".join(b[j1:j2]))
+            continue
+        gone, new = "".join(a[i1:i2]).strip(), "".join(b[j1:j2])
+        lead, word, trail = new[:len(new) - len(new.lstrip())], new.strip(), new[len(new.rstrip()):]
+        parts = ([cut[0] + gone + cut[1]] if gone else []) + ([add[0] + word + add[1]] if word else [])
+        if not word and gone:
+            # A cut between two kept words keeps one space on each side of the mark.
+            out.append(cut[0] + gone + cut[1] + (" " if not lead else lead))
+            continue
+        out.append(lead + " ".join(parts) + trail)
+    text = "".join(out)
+    text = re.sub(r"(?<=\S)(\[-|\{\+)", r" \1", text)        # a space before every mark
+    text = re.sub(r"(-\]|\+\})[ \t]{2,}", r"\1 ", text)       # and only one after it
+    if colour:
+        text = (text.replace("[-", "\033[31m[-").replace("-]", "-]\033[0m")
+                .replace("{+", "\033[32m{+").replace("+}", "+}\033[0m"))
+    return text
+
+
 def _read(path: str) -> str:
     if path == "-":
         return sys.stdin.read()
@@ -206,6 +232,7 @@ def main(argv: list[str] | None = None) -> int:
                          help="a word or phrase the rewrite must keep exactly; may be given more than once")
     p_check.add_argument("--strict", action="store_true", help="treat review points as failures")
     p_check.add_argument("--json", action="store_true")
+    p_check.add_argument("--diff", action="store_true", help="also show every word that was cut or added")
 
     p_score = sub.add_parser("score", help="count signs of machine drafting")
     p_score.add_argument("files", nargs="+")
@@ -305,6 +332,9 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(result, indent=2, ensure_ascii=False))
         else:
             _print_check(result)
+            if args.diff:
+                print("\nWhat changed, word by word: [-cut-] {+added+}\n")
+                print(word_changes(_read(args.before), _read(args.after), colour=sys.stdout.isatty()))
         if result["verdict"] == "fail" or (args.strict and result["verdict"] == "review"):
             return EXIT_FAIL
         return EXIT_REVIEW if result["verdict"] == "review" else EXIT_OK

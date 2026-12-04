@@ -350,6 +350,18 @@ class CommandLine(unittest.TestCase):
         as_json = json.loads(self.run_cli("check", str(originals), str(rewrites), "--json").stdout)
         self.assertEqual({k: v["verdict"] for k, v in as_json.items()}, {"a.txt": "pass", "b.txt": "fail"})
 
+    def test_diff_marks_cut_and_added_words(self):
+        from ownwords.cli import word_changes
+        self.assertEqual(word_changes("It is important to note that costs rose.", "Costs rose."),
+                         "[-It is important to note that costs-] {+Costs+} rose.")
+        self.assertEqual(word_changes("Same text here.", "Same text here."), "Same text here.")
+        self.assertEqual(word_changes("The very big cat sat.", "The cat sat."), "The [-very big-] cat sat.")
+        self.assertEqual(word_changes("The cat sat.", "The big cat sat."), "The {+big+} cat sat.")
+        (self.dir / "b.txt").write_text("The pilot ran in 12 clinics.\n")
+        (self.dir / "a.txt").write_text("The pilot ran in twelve clinics.\n")
+        done = self.run_cli("check", str(self.dir / "b.txt"), str(self.dir / "a.txt"), "--diff")
+        self.assertIn("[-12-] {+twelve+}", done.stdout)
+
     def test_a_folder_and_a_file_together_is_refused(self):
         (self.dir / "only").mkdir()
         (self.dir / "x.txt").write_text("Hello there.\n")
