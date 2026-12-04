@@ -334,6 +334,27 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(done.returncode, 0)
         self.assertIn(f'version = "{done.stdout.strip()}"', (ROOT / "pyproject.toml").read_text())
 
+    def test_a_folder_of_rewrites_is_checked_file_by_file(self):
+        originals, rewrites = self.dir / "originals", self.dir / "rewrites"
+        originals.mkdir(); rewrites.mkdir()
+        (originals / "a.txt").write_text("It ran in 12 clinics.\n")
+        (rewrites / "a.txt").write_text("It ran in twelve clinics.\n")
+        (originals / "b.txt").write_text("It cost about $3 million.\n")
+        (rewrites / "b.txt").write_text("It cost $4 million.\n")
+        (rewrites / "c.txt").write_text("No original for this one.\n")
+        done = self.run_cli("check", str(originals), str(rewrites))
+        self.assertEqual(done.returncode, 1)
+        self.assertIn("2 checked: 1 passed, 0 to look at, 1 failed.", done.stdout)
+        self.assertIn("Not checked", done.stdout)
+        self.assertIn("c.txt", done.stdout)
+        as_json = json.loads(self.run_cli("check", str(originals), str(rewrites), "--json").stdout)
+        self.assertEqual({k: v["verdict"] for k, v in as_json.items()}, {"a.txt": "pass", "b.txt": "fail"})
+
+    def test_a_folder_and_a_file_together_is_refused(self):
+        (self.dir / "only").mkdir()
+        (self.dir / "x.txt").write_text("Hello there.\n")
+        self.assertEqual(self.run_cli("check", str(self.dir / "only"), str(self.dir / "x.txt")).returncode, 2)
+
     def test_a_fact_in_the_wrong_place_gets_its_own_headline(self):
         (self.dir / "b.txt").write_text("It ran in 12 clinics with 40 staff.\n")
         (self.dir / "a.txt").write_text("It ran in 40 clinics with 12 staff.\n")

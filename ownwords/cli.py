@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import datetime
 import difflib
 import json
@@ -149,6 +150,41 @@ def kept(rewrite: str, final: str) -> dict:
             "sentences_changed": len(removed), "removed": removed, "added": added}
 
 
+TEXT_FILES = (".txt", ".md", ".markdown")
+
+
+def _check_folders(args, waive: dict) -> int:
+    """Check every rewrite in one folder against the file of the same name in another."""
+    before, after = Path(args.before), Path(args.after)
+    if not (before.is_dir() and after.is_dir()):
+        print("Give two folders, or two files, not one of each.", file=sys.stderr)
+        return EXIT_USAGE
+    names = sorted(p.name for p in after.iterdir() if p.suffix.lower() in TEXT_FILES and (before / p.name).is_file())
+    if not names:
+        print(f"No file in {after} has a file of the same name in {before}.", file=sys.stderr)
+        return EXIT_USAGE
+    results = {name: check((before / name).read_text(encoding="utf-8"), (after / name).read_text(encoding="utf-8"),
+                           waive, keep=args.keep) for name in names}
+    alone = sorted(p.name for p in after.iterdir() if p.suffix.lower() in TEXT_FILES and p.name not in results)
+    if args.json:
+        print(json.dumps(results, indent=2, ensure_ascii=False))
+    else:
+        width = max(len(name) for name in names)
+        for name, result in results.items():
+            points = Counter(f["kind"] for f in result["fail"] + result["review"])
+            print(f"{name:<{width}}  {result['verdict'].upper():<6}  "
+                  + ", ".join(kind if n == 1 else f"{kind} x{n}" for kind, n in points.items()))
+        counts = {v: sum(1 for r in results.values() if r["verdict"] == v) for v in ("pass", "review", "fail")}
+        print(f"\n{len(results)} checked: {counts['pass']} passed, {counts['review']} to look at, {counts['fail']} failed.")
+        if alone:
+            print(f"Not checked, because {before} has no file of the same name: " + ", ".join(alone))
+        print("Run the check on one pair of files to see each point in full.")
+    verdicts = {r["verdict"] for r in results.values()}
+    if "fail" in verdicts or (args.strict and "review" in verdicts):
+        return EXIT_FAIL
+    return EXIT_REVIEW if "review" in verdicts else EXIT_OK
+
+
 def _read(path: str) -> str:
     if path == "-":
         return sys.stdin.read()
@@ -162,8 +198,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_check = sub.add_parser("check", help="compare a rewrite with the original")
-    p_check.add_argument("before")
-    p_check.add_argument("after")
+    p_check.add_argument("before", help="the original, or a folder of originals")
+    p_check.add_argument("after", help="the rewrite, or a folder of rewrites with the same file names")
     p_check.add_argument("--waive", action="append", default=[], metavar="KIND=REASON",
                          help="accept one kind of finding, with a reason that is shown in the report")
     p_check.add_argument("--keep", action="append", default=[], metavar="WORDS",
@@ -258,6 +294,8 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"--waive needs a reason: {item}", file=sys.stderr)
                 return EXIT_USAGE
             waive[kind.strip()] = reason.strip()
+        if Path(args.before).is_dir() or Path(args.after).is_dir():
+            return _check_folders(args, waive)
         try:
             result = check(_read(args.before), _read(args.after), waive, keep=args.keep)
         except OSError as error:
