@@ -497,7 +497,7 @@
       }).then(function (blob) {
         var link = document.createElement("a");
         link.href = URL.createObjectURL(blob);
-        link.download = "ownwords-report.html";
+        link.download = "ownwords-report-" + new Date().toISOString().slice(0, 10) + ".html";
         document.body.appendChild(link); link.click(); link.remove();
         setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
       }).catch(function (error) { banner("error", error.message); })
