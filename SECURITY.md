@@ -8,6 +8,6 @@ Include what you found, how to reproduce it, and what you think the impact is. I
 
 ## What the browser page exposes
 
-`ownwords web` answers only on your own computer (127.0.0.1). It turns away requests that come from another website, and it does not save or log the text you paste. A way around any of these is a security problem worth reporting.
+`ownwords web` answers only on your own computer (127.0.0.1). It turns away requests that come from another website, and it does not save or log the text you paste. The browser keeps only your settings, never your text. A report saved with `--html` runs no script and loads nothing from the internet. A way around any of these is a security problem worth reporting.
 
 This is a personal project, so there is no bounty and no guaranteed fix time, but a real problem will be taken seriously and credited if you want.
