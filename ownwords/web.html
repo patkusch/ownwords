@@ -162,6 +162,7 @@
           <button class="plainbtn" id="show-changes" hidden>Show what changed</button>
           <button class="plainbtn" id="another" hidden>Another version</button>
           <button class="plainbtn" id="copy" hidden>Copy</button>
+          <button class="plainbtn" id="download" hidden>Save as a file</button>
         </div>
       </div>
     </div>
@@ -422,12 +423,22 @@
     }
   };
 
+  // The file is made in the browser from the text on screen. Nothing is sent anywhere.
+  $("download").onclick = function () {
+    var text = showing === "slips" ? slipped : clean;
+    var link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+    link.download = "rewrite.txt";
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+  };
+
   $("go-rewrite").onclick = function () {
     var button = $("go-rewrite"), text = $("draft").value;
     if (!text.trim()) { banner("error", "Paste some text first."); return; }
     var kinds = Array.prototype.map.call(document.querySelectorAll(".slip:checked"), function (box) { return box.value; });
     button.disabled = true; button.textContent = "Rewriting…";
-    $("report").hidden = true; $("copy").hidden = true; $("show-slips").hidden = true;
+    $("report").hidden = true; $("copy").hidden = true; $("download").hidden = true; $("show-slips").hidden = true;
     $("show-changes").hidden = true; $("another").hidden = true;
     banner("note", "Working on it.", "A model on this computer is writing the rewrite. Longer texts take longer.");
     post("/api/rewrite", { text: text, slips: kinds, how_many: $("how-many").value,
@@ -437,7 +448,7 @@
       clean = data.rewrite; slipped = data.with_slips || ""; original = text; flagged = quoted(data.findings);
       $("show-changes").hidden = false; $("another").hidden = false;
       show(slipped ? "slips" : "clean");
-      $("copy").hidden = false;
+      $("copy").hidden = false; $("download").hidden = false;
       $("show-slips").hidden = !slipped;
       report(data, true);
     }).catch(function (error) {
