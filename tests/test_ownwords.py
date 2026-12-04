@@ -362,6 +362,14 @@ class CommandLine(unittest.TestCase):
         done = self.run_cli("check", str(self.dir / "b.txt"), str(self.dir / "a.txt"), "--diff")
         self.assertIn("[-12-] {+twelve+}", done.stdout)
 
+    def test_html_report_loads_nothing_and_runs_nothing(self):
+        from ownwords import report
+        from ownwords.cli import PLAIN, check as run
+        page = report.page("It cost $3.", "It cost $4.", run("It cost $3.", "It cost $4."), PLAIN)
+        self.assertIn("default-src 'none'", page)
+        self.assertNotIn("<script", page)
+        self.assertNotIn("http", page.split("<main>")[0].replace("http-equiv", ""))
+
     def test_html_report_is_saved_and_escapes_the_text(self):
         (self.dir / "b.txt").write_text('The pilot ran in 12 clinics. <script>alert(1)</script>\n')
         (self.dir / "a.txt").write_text('The pilot ran in 14 clinics. <script>alert(1)</script>\n')
