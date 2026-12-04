@@ -89,7 +89,13 @@ Then ask it to "humanize this" or "what makes this read as AI?".
 python3 scripts/ownwords check examples/before.txt examples/bad-rewrite.txt
 ```
 
-It lists each thing that changed. More commands are in [scripts/README.md](scripts/README.md).
+It lists each thing that changed.
+
+- Add `--diff` to see every word that was cut or added.
+- Add `--html report.html` to save the result as a page you can send or print.
+- Give two folders in place of two files to check every rewrite at once. Files are paired by name.
+
+More commands are in [scripts/README.md](scripts/README.md).
 
 ## How well it works
 
