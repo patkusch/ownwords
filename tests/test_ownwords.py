@@ -666,6 +666,7 @@ class Web(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertIn("Rewrite my text", page)
         self.assertIn("Open a text file", page)
+        self.assertIn("The check asks you to look at this", page)
         self.assertTrue(json.loads(self.call("/api/status")[1])["running"])
 
     def test_a_link_you_follow_is_not_told_where_you_came_from(self):
