@@ -233,6 +233,7 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("--strict", action="store_true", help="treat review points as failures")
     p_check.add_argument("--json", action="store_true")
     p_check.add_argument("--diff", action="store_true", help="also show every word that was cut or added")
+    p_check.add_argument("--html", metavar="FILE", help="also save the check as a page you can open, send or print")
 
     p_score = sub.add_parser("score", help="count signs of machine drafting")
     p_score.add_argument("files", nargs="+")
@@ -332,6 +333,12 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(result, indent=2, ensure_ascii=False))
         else:
             _print_check(result)
+            if args.html:
+                from . import report
+                Path(args.html).write_text(report.page(_read(args.before), _read(args.after), result, PLAIN,
+                                                       out_of_place(result), (args.before, args.after)),
+                                           encoding="utf-8")
+                print(f"\nReport saved to {args.html}")
             if args.diff:
                 print("\nWhat changed, word by word: [-cut-] {+added+}\n")
                 print(word_changes(_read(args.before), _read(args.after), colour=sys.stdout.isatty()))

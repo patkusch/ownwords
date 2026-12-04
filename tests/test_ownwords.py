@@ -362,6 +362,19 @@ class CommandLine(unittest.TestCase):
         done = self.run_cli("check", str(self.dir / "b.txt"), str(self.dir / "a.txt"), "--diff")
         self.assertIn("[-12-] {+twelve+}", done.stdout)
 
+    def test_html_report_is_saved_and_escapes_the_text(self):
+        (self.dir / "b.txt").write_text('The pilot ran in 12 clinics. <script>alert(1)</script>\n')
+        (self.dir / "a.txt").write_text('The pilot ran in 14 clinics. <script>alert(1)</script>\n')
+        out = self.dir / "report.html"
+        done = self.run_cli("check", str(self.dir / "b.txt"), str(self.dir / "a.txt"), "--html", str(out))
+        self.assertEqual(done.returncode, 1)
+        page = out.read_text()
+        self.assertIn("Failed.", page)
+        self.assertIn("A number is missing: 12", page)
+        self.assertIn("<del>12</del>", page)
+        self.assertNotIn("<script>", page)
+        self.assertIn("&lt;script&gt;", page)
+
     def test_a_folder_and_a_file_together_is_refused(self):
         (self.dir / "only").mkdir()
         (self.dir / "x.txt").write_text("Hello there.\n")
