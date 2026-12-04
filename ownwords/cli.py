@@ -247,6 +247,7 @@ def main(argv: list[str] | None = None) -> int:
     p_check.add_argument("--keep-file", metavar="FILE",
                          help="a file of words or phrases to keep exactly, one per line")
     p_check.add_argument("--json", action="store_true")
+    p_check.add_argument("--quiet", action="store_true", help="print only PASS, REVIEW or FAIL")
     p_check.add_argument("--diff", action="store_true", help="also show every word that was cut or added")
     p_check.add_argument("--html", metavar="FILE", help="also save the check as a page you can open, send or print (for two folders, give a folder)")
 
@@ -355,6 +356,8 @@ def main(argv: list[str] | None = None) -> int:
             return EXIT_USAGE
         if args.json:
             print(json.dumps(result, indent=2, ensure_ascii=False))
+        elif args.quiet:
+            print(result["verdict"].upper())
         else:
             _print_check(result)
             if args.html:

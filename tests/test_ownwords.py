@@ -412,6 +412,12 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(self.run_cli("check", str(self.dir / "b.txt"), str(self.dir / "a.txt"),
                                       "--keep-file", str(self.dir / "missing.txt")).returncode, 2)
 
+    def test_quiet_prints_only_the_verdict(self):
+        (self.dir / "b.txt").write_text("It cost $3 million.\n")
+        (self.dir / "a.txt").write_text("It cost $4 million.\n")
+        done = self.run_cli("check", str(self.dir / "b.txt"), str(self.dir / "a.txt"), "--quiet")
+        self.assertEqual((done.returncode, done.stdout), (1, "FAIL\n"))
+
     def test_a_folder_and_a_file_together_is_refused(self):
         (self.dir / "only").mkdir()
         (self.dir / "x.txt").write_text("Hello there.\n")
