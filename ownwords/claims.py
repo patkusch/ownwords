@@ -107,7 +107,10 @@ LARGER = ["larger", "bigger", "largest", "biggest", "longer", "longest"]
 SMALLER = ["smaller", "smallest", "shorter", "shortest"]
 WON = ["won", "wins", "winning", "victory", "beat", "beaten"]
 LOST = ["lost", "loses", "losing", "defeat", "defeated"]
-PAIRS = [(UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER), (FASTER, SLOWER), (LARGER, SMALLER), (WON, LOST)]
+APPROVED = ["approved", "approve", "approves", "accepted", "granted", "allowed", "permitted", "passed"]
+REFUSED = ["rejected", "reject", "rejects", "declined", "refused", "denied", "banned", "prohibited", "failed"]
+PAIRS = [(UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER), (FASTER, SLOWER), (LARGER, SMALLER), (WON, LOST),
+         (APPROVED, REFUSED)]
 
 
 NOT_JUST_BEFORE = re.compile(r"\b(?:not|never|no|n['’]t)\s+(?:\w+\s+)?$", re.I)
