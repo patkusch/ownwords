@@ -8,7 +8,7 @@ What is still open, so nobody has to guess.
 - **A removed sentence with no number or name in it.** Caught about half the time. A check for this was tried and raised far too many false alarms. See [what was turned down](REJECTED.md).
 - **Some swapped names.** 7 of 31 planted swaps are still missed, where both names sit beside the same words.
 - **Swapped numbers in a heavily reworded sentence.** All 30 planted swaps are seen, but those were planted in text that was otherwise unchanged.
-- **A claim turned round in other words.** "Rose" to "fell", "better" to "worse" and "more" to "fewer" are seen 24 times in 25. "Before" to "after", or "won" to "lost", is not looked at.
+- **A claim turned round in other words.** "Rose" to "fell", "better" to "worse", "more" to "fewer", "higher" to "lower", "faster" to "slower", "larger" to "smaller", "won" to "lost" and "approved" to "rejected" are seen 25 times in 26 planted cases. "Before" to "after" is not looked at, because rewrites move those around all the time. When both opposite words sit in the same sentence ("the higher high water and the lower high water") a swap is not noticed.
 - **A dropped direction word.** "The rise in bookings" becoming "the change in bookings" is missed. A check for it was tried and raised too many false alarms.
 - **Some honest conversions still fail.** "90 minutes" to "1.5 hours" is now a point to look at. "3 months" to "90 days", or km to miles, still fails, because those do not convert exactly.
 - **A fact moved to the wrong subject in any other way.** The checker does not read for meaning.
