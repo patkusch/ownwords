@@ -4,6 +4,10 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ## Not yet released
 
+### 2026-12-09
+
+- The turned-round check knows more opposites: higher and lower, faster and slower, larger and smaller, won and lost, approved and rejected. The planted set has them too, and the check sees 25 of 26 planted cases.
+
 ### 2026-12-04
 
 - `ownwords check` takes two folders as well as two files. Each rewrite is checked against the original with the same name, with one line per file.
