@@ -101,7 +101,11 @@ MORE = ["more"]
 FEWER = ["fewer", "less"]
 HIGHER = ["higher", "highest", "greater", "greatest"]
 LOWER = ["lower", "lowest", "lesser", "least"]
-PAIRS = [(UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER)]
+FASTER = ["faster", "quicker", "fastest", "quickest"]
+SLOWER = ["slower", "slowest"]
+LARGER = ["larger", "bigger", "largest", "biggest", "longer", "longest"]
+SMALLER = ["smaller", "smallest", "shorter", "shortest"]
+PAIRS = [(UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER), (FASTER, SLOWER), (LARGER, SMALLER)]
 
 
 NOT_JUST_BEFORE = re.compile(r"\b(?:not|never|no|n['’]t)\s+(?:\w+\s+)?$", re.I)

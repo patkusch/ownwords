@@ -118,6 +118,15 @@ class Direction(unittest.TestCase):
         self.assertIn("direction-changed", kinds("The tide was higher at the harbour.", "The tide was lower at the harbour."))
         self.assertNotIn("direction-changed", kinds("The tide was higher at the harbour.", "At the harbour the tide stood higher."))
 
+    def test_faster_larger_and_longer_turned_round_are_pointed_at(self):
+        for before, after in (("Deliveries now arrive faster.", "Deliveries now arrive slower."),
+                              ("The new queue is longer on Mondays.", "The new queue is shorter on Mondays."),
+                              ("The team grew larger last year.", "The team grew smaller last year.")):
+            self.assertIn("direction-changed", kinds(before, after), before)
+
+    def test_no_longer_is_not_a_direction(self):
+        self.assertNotIn("direction-changed", kinds("The queue is no longer open on Mondays.", "The queue is shorter on Mondays."))
+
     def test_a_direction_word_after_not_is_left_alone(self):
         before = ("Missed calls were reduced from 40 to 12, but no-shows stayed level. "
                   "The biggest change was the rise in bookings outside office hours.")
