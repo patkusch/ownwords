@@ -114,6 +114,10 @@ class Direction(unittest.TestCase):
                                                  "Results worsened after the change."))
         self.assertIn("direction-changed", kinds("The new rota needs more staff.", "The new rota needs fewer staff."))
 
+    def test_higher_turned_into_lower_is_pointed_at(self):
+        self.assertIn("direction-changed", kinds("The tide was higher at the harbour.", "The tide was lower at the harbour."))
+        self.assertNotIn("direction-changed", kinds("The tide was higher at the harbour.", "At the harbour the tide stood higher."))
+
     def test_a_direction_word_after_not_is_left_alone(self):
         before = ("Missed calls were reduced from 40 to 12, but no-shows stayed level. "
                   "The biggest change was the rise in bookings outside office hours.")

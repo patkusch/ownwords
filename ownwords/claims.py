@@ -99,7 +99,9 @@ BETTER = ["improve", "improves", "improved", "improving", "improvement", "improv
 WORSE = ["worsen", "worsens", "worsened", "worsening", "worse", "deteriorate", "deteriorated"]
 MORE = ["more"]
 FEWER = ["fewer", "less"]
-PAIRS = [(UP, DOWN), (BETTER, WORSE), (MORE, FEWER)]
+HIGHER = ["higher", "highest", "greater", "greatest"]
+LOWER = ["lower", "lowest", "lesser", "least"]
+PAIRS = [(UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER)]
 
 
 NOT_JUST_BEFORE = re.compile(r"\b(?:not|never|no|n['’]t)\s+(?:\w+\s+)?$", re.I)
