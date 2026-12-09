@@ -194,7 +194,8 @@ FLIPS = [("rose", "fell"), ("rise", "fall"), ("rises", "falls"), ("risen", "fall
          ("increase", "decrease"), ("increased", "decreased"), ("increases", "decreases"),
          ("increasing", "decreasing"), ("grew", "shrank"), ("growth", "decline"), ("higher", "lower"),
          ("faster", "slower"), ("gained", "dropped"), ("improved", "worsened"), ("better", "worse"),
-         ("improve", "worsen"), ("more", "fewer")]
+         ("improve", "worsen"), ("more", "fewer"), ("won", "lost"), ("approved", "rejected"),
+         ("larger", "smaller"), ("longer", "shorter"), ("allowed", "banned")]
 
 
 def flip_direction(text, rng):
