@@ -124,6 +124,10 @@ class Direction(unittest.TestCase):
                               ("The team grew larger last year.", "The team grew smaller last year.")):
             self.assertIn("direction-changed", kinds(before, after), before)
 
+    def test_won_turned_into_lost_is_pointed_at(self):
+        self.assertIn("direction-changed", kinds("The council won the appeal in March.", "The council lost the appeal in March."))
+        self.assertNotIn("direction-changed", kinds("The council won the appeal in March.", "In March the appeal was won by the council."))
+
     def test_no_longer_is_not_a_direction(self):
         self.assertNotIn("direction-changed", kinds("The queue is no longer open on Mondays.", "The queue is shorter on Mondays."))
 

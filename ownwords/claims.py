@@ -105,7 +105,9 @@ FASTER = ["faster", "quicker", "fastest", "quickest"]
 SLOWER = ["slower", "slowest"]
 LARGER = ["larger", "bigger", "largest", "biggest", "longer", "longest"]
 SMALLER = ["smaller", "smallest", "shorter", "shortest"]
-PAIRS = [(UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER), (FASTER, SLOWER), (LARGER, SMALLER)]
+WON = ["won", "wins", "winning", "victory", "beat", "beaten"]
+LOST = ["lost", "loses", "losing", "defeat", "defeated"]
+PAIRS = [(UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER), (FASTER, SLOWER), (LARGER, SMALLER), (WON, LOST)]
 
 
 NOT_JUST_BEFORE = re.compile(r"\b(?:not|never|no|n['’]t)\s+(?:\w+\s+)?$", re.I)
