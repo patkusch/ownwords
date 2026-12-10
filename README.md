@@ -119,6 +119,7 @@ Every number, and what it does not show, is in [docs/RESULTS.md](docs/RESULTS.md
 - [How it is allowed to change](docs/SHIP-RULE.md)
 - [What changed and when](CHANGELOG.md)
 - [How to contribute](CONTRIBUTING.md)
+- [Reporting a security problem](SECURITY.md)
 
 The ideas come from Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), [slop-guard](https://github.com/eric-tramel/slop-guard) and [academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer). No code or text was copied from them.
 
