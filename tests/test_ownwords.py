@@ -342,6 +342,11 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(out.returncode, 2)
         self.assertIn("Only one of the two texts can be read from -", out.stderr)
 
+    def test_waive_refuses_a_kind_that_does_not_exist(self):
+        out = self.run_cli("check", str(self.dir / "a.txt"), str(self.dir / "bad.txt"), "--waive", "number-lsot=agreed with client")
+        self.assertEqual(out.returncode, 2)
+        self.assertIn("--waive: number-lsot is not a kind of finding. Did you mean number-lost?", out.stderr)
+
     def test_every_check_option_is_explained_somewhere(self):
         import re
         docs = "".join(f.read_text() for f in [ROOT / "README.md", ROOT / "scripts" / "README.md", *(ROOT / "docs").glob("*.md")])

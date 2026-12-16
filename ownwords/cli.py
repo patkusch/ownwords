@@ -340,6 +340,11 @@ def main(argv: list[str] | None = None) -> int:
             if not reason.strip():
                 print(f"--waive needs a reason: {item}", file=sys.stderr)
                 return EXIT_USAGE
+            if kind.strip() not in PLAIN:
+                close = difflib.get_close_matches(kind.strip(), PLAIN, n=1)
+                print(f"--waive: {kind.strip()} is not a kind of finding." + (f" Did you mean {close[0]}?" if close else "")
+                      + " The kind is the word in brackets at the end of each point.", file=sys.stderr)
+                return EXIT_USAGE
             waive[kind.strip()] = reason.strip()
         if args.keep_file:
             try:
