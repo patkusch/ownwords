@@ -182,7 +182,9 @@ def _check_folders(args, waive: dict) -> int:
         print(f"\n{len(results)} checked: {counts['pass']} passed, {counts['review']} to look at, {counts['fail']} failed.")
         if alone:
             print(f"Not checked, because {before} has no file of the same name: " + ", ".join(alone))
-        if args.html:
+        if not args.html:
+            print("Run the check on one pair of files to see each point in full, or add --html FOLDER.")
+    if args.html:
             from . import report
             folder = Path(args.html)
             folder.mkdir(parents=True, exist_ok=True)
@@ -193,9 +195,7 @@ def _check_folders(args, waive: dict) -> int:
                                 result, PLAIN, out_of_place(result), (str(before / name), str(after / name))),
                     encoding="utf-8")
             (folder / "index.html").write_text(report.index(results, links, (str(before), str(after))), encoding="utf-8")
-            print(f"Reports saved in {folder}. Open index.html first.")
-        else:
-            print("Run the check on one pair of files to see each point in full, or add --html FOLDER.")
+            print(f"Reports saved in {folder}. Open index.html first.", file=sys.stderr if args.json or args.quiet else sys.stdout)
     if "fail" in verdicts or (args.strict and "review" in verdicts):
         return EXIT_FAIL
     return EXIT_REVIEW if "review" in verdicts else EXIT_OK
@@ -372,12 +372,13 @@ def main(argv: list[str] | None = None) -> int:
             print(result["verdict"].upper())
         else:
             _print_check(result)
-            if args.html:
-                from . import report
-                Path(args.html).write_text(report.page(before_text, after_text, result, PLAIN,
-                                                       out_of_place(result), (args.before, args.after)),
-                                           encoding="utf-8")
-                print(f"\nReport saved to {args.html}")
+        if args.html:
+            from . import report
+            Path(args.html).write_text(report.page(before_text, after_text, result, PLAIN,
+                                                   out_of_place(result), (args.before, args.after)),
+                                       encoding="utf-8")
+            print(f"\nReport saved to {args.html}", file=sys.stderr if args.json or args.quiet else sys.stdout)
+        if not (args.json or args.quiet):
             if args.diff:
                 print("\nWhat changed, word by word: [-cut-] {+added+}\n")
                 print(word_changes(before_text, after_text, colour=sys.stdout.isatty()))

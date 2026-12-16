@@ -347,6 +347,16 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(out.returncode, 2)
         self.assertIn("--waive: number-lsot is not a kind of finding. Did you mean number-lost?", out.stderr)
 
+    def test_html_is_saved_with_quiet_or_json_too(self):
+        for flag in ("--quiet", "--json"):
+            page = self.dir / f"r{flag}.html"
+            self.run_cli("check", str(self.dir / "a.txt"), str(self.dir / "good.txt"), flag, "--html", str(page))
+            self.assertTrue(page.exists(), flag)
+        ex = ROOT / "examples" / "folder"
+        folder = self.dir / "pages"
+        self.run_cli("check", "--quiet", str(ex / "originals"), str(ex / "rewrites"), "--html", str(folder))
+        self.assertTrue((folder / "index.html").exists())
+
     def test_every_check_option_is_explained_somewhere(self):
         import re
         docs = "".join(f.read_text() for f in [ROOT / "README.md", ROOT / "scripts" / "README.md", *(ROOT / "docs").glob("*.md")])
