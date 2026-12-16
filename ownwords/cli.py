@@ -230,7 +230,10 @@ def word_changes(before: str, after: str, colour: bool = False) -> str:
 def _read(path: str) -> str:
     if path == "-":
         return sys.stdin.read()
-    return Path(path).read_text(encoding="utf-8")
+    try:
+        return Path(path).read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        raise OSError(f"{path} is not UTF-8 text. Save it as UTF-8 and try again.") from None
 
 
 def main(argv: list[str] | None = None) -> int:

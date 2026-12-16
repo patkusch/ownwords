@@ -357,6 +357,15 @@ class CommandLine(unittest.TestCase):
         self.run_cli("check", "--quiet", str(ex / "originals"), str(ex / "rewrites"), "--html", str(folder))
         self.assertTrue((folder / "index.html").exists())
 
+    def test_a_file_that_is_not_utf8_text_is_a_plain_message(self):
+        odd = self.dir / "latin1.txt"
+        odd.write_bytes("Caf\xe9 for 40 teams.".encode("latin-1"))
+        for args in (("check", str(odd), str(self.dir / "good.txt")), ("score", str(odd))):
+            out = self.run_cli(*args)
+            self.assertEqual(out.returncode, 2, args[0])
+            self.assertIn(f"{odd} is not UTF-8 text", out.stderr)
+            self.assertNotIn("Traceback", out.stderr)
+
     def test_every_check_option_is_explained_somewhere(self):
         import re
         docs = "".join(f.read_text() for f in [ROOT / "README.md", ROOT / "scripts" / "README.md", *(ROOT / "docs").glob("*.md")])
