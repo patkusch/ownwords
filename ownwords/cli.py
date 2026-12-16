@@ -289,6 +289,17 @@ def main(argv: list[str] | None = None) -> int:
                        help="where the local model answers")
 
     args = parser.parse_args(argv)
+    try:
+        return _main(args)
+    except OSError as error:
+        if error.filename:
+            print(f"Could not save {error.filename}: {error.strerror}", file=sys.stderr)
+        else:
+            print(error, file=sys.stderr)
+        return EXIT_USAGE
+
+
+def _main(args) -> int:
 
     if args.command == "web":
         from . import web

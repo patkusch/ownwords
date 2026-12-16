@@ -6,11 +6,13 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ### 2026-12-16
 
+- A report, rewrite or log that could not be saved (for example into a folder that does not exist) crashed with a Python error. It now says what could not be saved.
 - A file saved in another encoding, such as Latin-1, crashed with a Python error. It now says the file is not UTF-8 text.
 - `--html` was silently skipped when `--quiet` or `--json` was also given. The report is now saved either way.
 - A misspelt `--waive` kind, such as `number-lsot`, was accepted and then waived nothing, so the check still failed with no hint why. It is now refused, with the closest kind suggested.
 - `ownwords check - -` read the piped text as the original and an empty rewrite, and reported that most words were gone. It is now refused.
 - When the original was piped in with `-`, the HTML report and the `--diff` view read it a second time and got nothing, so both showed an empty original.
+
 ### 2026-12-09
 
 - The turned-round check knows more opposites: higher and lower, faster and slower, larger and smaller, won and lost, approved and rejected. The planted set has them too, and the check sees 25 of 26 planted cases.

@@ -366,6 +366,15 @@ class CommandLine(unittest.TestCase):
             self.assertIn(f"{odd} is not UTF-8 text", out.stderr)
             self.assertNotIn("Traceback", out.stderr)
 
+    def test_result_files_that_cannot_be_saved_are_a_plain_message(self):
+        nowhere = self.dir / "no-such-folder" / "out"
+        a, good = str(self.dir / "a.txt"), str(self.dir / "good.txt")
+        for args in (("check", a, good, "--html", str(nowhere)), ("quirks", a, "-o", str(nowhere))):
+            out = self.run_cli(*args)
+            self.assertEqual(out.returncode, 2, args[0])
+            self.assertIn(f"Could not save {nowhere}", out.stderr)
+            self.assertNotIn("Traceback", out.stderr)
+
     def test_every_check_option_is_explained_somewhere(self):
         import re
         docs = "".join(f.read_text() for f in [ROOT / "README.md", ROOT / "scripts" / "README.md", *(ROOT / "docs").glob("*.md")])
