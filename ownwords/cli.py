@@ -350,6 +350,9 @@ def main(argv: list[str] | None = None) -> int:
             # One word or phrase per line. Blank lines and lines starting with # are skipped.
             args.keep = list(args.keep) + [line.strip() for line in lines
                                            if line.strip() and not line.strip().startswith("#")]
+        if args.before == "-" and args.after == "-":
+            print("Only one of the two texts can be read from - (piped in); give the other as a file.", file=sys.stderr)
+            return EXIT_USAGE
         if Path(args.before).is_dir() or Path(args.after).is_dir():
             return _check_folders(args, waive)
         try:

@@ -337,6 +337,11 @@ class CommandLine(unittest.TestCase):
         self.assertIn("[-not just-]", out.stdout)
         self.assertIn("not just a tool", page.read_text())
 
+    def test_both_texts_cannot_come_from_the_keyboard(self):
+        out = self.feed("same", "check", "-", "-")
+        self.assertEqual(out.returncode, 2)
+        self.assertIn("Only one of the two texts can be read from -", out.stderr)
+
     def test_every_check_option_is_explained_somewhere(self):
         import re
         docs = "".join(f.read_text() for f in [ROOT / "README.md", ROOT / "scripts" / "README.md", *(ROOT / "docs").glob("*.md")])

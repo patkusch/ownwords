@@ -6,6 +6,7 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ### 2026-12-16
 
+- `ownwords check - -` read the piped text as the original and an empty rewrite, and reported that most words were gone. It is now refused.
 - When the original was piped in with `-`, the HTML report and the `--diff` view read it a second time and got nothing, so both showed an empty original.
 ### 2026-12-09
 
