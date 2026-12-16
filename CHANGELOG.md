@@ -4,6 +4,9 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ## Not yet released
 
+### 2026-12-16
+
+- When the original was piped in with `-`, the HTML report and the `--diff` view read it a second time and got nothing, so both showed an empty original.
 ### 2026-12-09
 
 - The turned-round check knows more opposites: higher and lower, faster and slower, larger and smaller, won and lost, approved and rejected. The planted set has them too, and the check sees 25 of 26 planted cases.

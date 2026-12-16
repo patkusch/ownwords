@@ -353,7 +353,8 @@ def main(argv: list[str] | None = None) -> int:
         if Path(args.before).is_dir() or Path(args.after).is_dir():
             return _check_folders(args, waive)
         try:
-            result = check(_read(args.before), _read(args.after), waive, keep=args.keep)
+            before_text, after_text = _read(args.before), _read(args.after)
+            result = check(before_text, after_text, waive, keep=args.keep)
         except OSError as error:
             print(error, file=sys.stderr)
             return EXIT_USAGE
@@ -365,13 +366,13 @@ def main(argv: list[str] | None = None) -> int:
             _print_check(result)
             if args.html:
                 from . import report
-                Path(args.html).write_text(report.page(_read(args.before), _read(args.after), result, PLAIN,
+                Path(args.html).write_text(report.page(before_text, after_text, result, PLAIN,
                                                        out_of_place(result), (args.before, args.after)),
                                            encoding="utf-8")
                 print(f"\nReport saved to {args.html}")
             if args.diff:
                 print("\nWhat changed, word by word: [-cut-] {+added+}\n")
-                print(word_changes(_read(args.before), _read(args.after), colour=sys.stdout.isatty()))
+                print(word_changes(before_text, after_text, colour=sys.stdout.isatty()))
         if result["verdict"] == "fail" or (args.strict and result["verdict"] == "review"):
             return EXIT_FAIL
         return EXIT_REVIEW if result["verdict"] == "review" else EXIT_OK

@@ -326,6 +326,17 @@ class CommandLine(unittest.TestCase):
         (self.dir / "good.txt").write_text("It is a tool and a platform used by 40 teams.")
         (self.dir / "bad.txt").write_text("It is a platform used by 50 teams.")
 
+    def feed(self, text, *args):
+        return subprocess.run([sys.executable, str(ROOT / "scripts" / "ownwords"), *args],
+                              capture_output=True, text=True, input=text)
+
+    def test_an_original_piped_in_is_used_for_the_report_and_the_word_diff_too(self):
+        page = self.dir / "r.html"
+        original = (self.dir / "a.txt").read_text()
+        out = self.feed(original, "check", "-", str(self.dir / "good.txt"), "--diff", "--html", str(page))
+        self.assertIn("[-not just-]", out.stdout)
+        self.assertIn("not just a tool", page.read_text())
+
     def test_every_check_option_is_explained_somewhere(self):
         import re
         docs = "".join(f.read_text() for f in [ROOT / "README.md", ROOT / "scripts" / "README.md", *(ROOT / "docs").glob("*.md")])
