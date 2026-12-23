@@ -6,6 +6,7 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ### 2026-12-23
 
+- A quotation in single quotes, 'like this' or ‘like this’, as British writing often has, was not checked, so changing its words passed. It is now checked like one in double quotes. Apostrophes (don't, the teams' work, the '90s) are not taken for quotation marks.
 - "Five dollars" rewritten as "5 dollars" was failed, and "five dollars" changed to "five euros" was not noticed, because dollars, euros and pounds after a number word were not read. They now are, as they already were after digits.
 - "Twenty-five people" rewritten as "25 people" was failed, because the words were read as 20 and 5. "Twenty-five" and "forty two" are now read as one number.
 - "One hundred people" rewritten as "100 people", or "a million users" as "1,000,000 users", was failed as an added number, because "one hundred" and "a million" were not read as numbers. They now are.

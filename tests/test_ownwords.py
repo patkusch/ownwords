@@ -64,6 +64,13 @@ class Facts(unittest.TestCase):
         self.assertEqual(kinds("Ten pounds each.", "10 pounds each."), set())
         self.assertIn("number-lost", kinds("It cost five dollars.", "It cost five euros."))
 
+    def test_quotations_in_single_quotes(self):
+        self.assertIn("quote-lost", kinds("She said 'we will ship'.", "She said 'we might ship'."))
+        self.assertIn("quote-lost", kinds("She said ‘we don’t ship’.", "She said ‘we do ship’."))
+        self.assertEqual(facts.extract("He said 'we don't ship' today.")["quote"], {"we don't ship"})
+        # apostrophes are not quotation marks
+        self.assertEqual(facts.extract("Ana's team and the teams' work, in the '90s, rock 'n' roll.")["quote"], set())
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

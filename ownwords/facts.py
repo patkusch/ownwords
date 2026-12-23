@@ -39,6 +39,9 @@ AUTHOR_CITE_RE = re.compile(
     r"\(([A-Z][A-Za-z'’-]+(?:\s+et al\.?|\s+(?:and|&)\s+[A-Z][A-Za-z'’-]+)?),?\s+(\d{4}[a-z]?)\)"
 )
 QUOTE_RE = re.compile(r"[\"“]([^\"“”\n]{2,400})[\"”]")
+# 'like this' or ‘like this’. An opening mark never follows a letter (Ana's, the teams' work),
+# and an apostrophe inside a word (don't) does not end the quotation.
+SINGLE_QUOTE_RE = re.compile(r"(?<![\w'’])['‘](?=\w)((?:[^'‘’\"“”\n]|(?<=\w)['’](?=\w)){2,400}?)['’](?!\w)")
 NUMBER_RE = re.compile(
     r"(?:(?<![\w.])(?P<neg>[-−])(?=[$€£]?\d))?"   # a minus, not the hyphen in 10-20 or COVID-19
     r"(?P<cur>[$€£])?\s?(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
@@ -230,7 +233,7 @@ def extract(text: str) -> dict:
     """Pull every hard fact out of a text, grouped by kind."""
     facts = {k: set() for k in ("link", "email", "date", "time", "citation",
                                 "quote", "number", "name")}
-    for match in QUOTE_RE.finditer(text):
+    for match in [*QUOTE_RE.finditer(text), *SINGLE_QUOTE_RE.finditer(text)]:
         quote = _clean_quote(match.group(1))
         if len(quote.split()) >= 2:
             facts["quote"].add(quote)
