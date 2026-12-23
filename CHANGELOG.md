@@ -1,8 +1,10 @@
 # Changelog
 
-What changed, newest first. Nothing has been released as a numbered version yet.
+What changed, newest first.
 
-## Not yet released
+## [0.1.0](https://github.com/patkusch/ownwords/releases/tag/v0.1.0) (2026-12-23)
+
+The first numbered release. Everything below, back to the start, is in it.
 
 ### 2026-12-23
 
