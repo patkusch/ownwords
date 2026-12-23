@@ -6,6 +6,7 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ### 2026-12-23
 
+- "A dozen eggs" rewritten as "twelve eggs" was failed as an added number. "Dozen" is now 12. "Dozens of" still means many, not a count.
 - "2025-03-03" rewritten as "3 March 2025" was failed as a lost date and two added numbers. A date written as year-month-day now reads as the same date in words. Changing its day, month or year still fails.
 - A quotation in single quotes, 'like this' or ‘like this’, as British writing often has, was not checked, so changing its words passed. It is now checked like one in double quotes. Apostrophes (don't, the teams' work, the '90s) are not taken for quotation marks.
 - "Five dollars" rewritten as "5 dollars" was failed, and "five dollars" changed to "five euros" was not noticed, because dollars, euros and pounds after a number word were not read. They now are, as they already were after digits.

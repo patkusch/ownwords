@@ -79,6 +79,11 @@ class Facts(unittest.TestCase):
         self.assertIn("date-lost", kinds("Due on 2025-03-03.", "Due on 3 April 2025."))
         self.assertIn("number-lost", kinds("Due on 2025-03-03.", "Due on 2025-03-04."))
 
+    def test_a_dozen_is_twelve(self):
+        self.assertEqual(kinds("A dozen eggs.", "Twelve eggs."), set())
+        self.assertIn("number-lost", kinds("A dozen eggs.", "Ten eggs."))
+        self.assertEqual(facts.extract("Dozens of people came.")["number"], set())   # many, not a count
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
