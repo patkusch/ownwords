@@ -59,6 +59,11 @@ class Facts(unittest.TestCase):
         self.assertEqual(kinds("Twenty-five people came.", "25 people came."), set())
         self.assertIn("number-lost", kinds("Twenty-five people came.", "Twenty-six people came."))
 
+    def test_a_currency_word_after_a_number_word_counts(self):
+        self.assertEqual(kinds("It cost five dollars.", "It cost 5 dollars."), set())
+        self.assertEqual(kinds("Ten pounds each.", "10 pounds each."), set())
+        self.assertIn("number-lost", kinds("It cost five dollars.", "It cost five euros."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

@@ -55,7 +55,7 @@ WORD_NUMBER_RE = re.compile(
     r"\b(?:(?P<tens>" + "|".join(TENS) + r")[\s-](?P<unit>" + "|".join(UNITS) + r")"
     r"|(?P<word>" + "|".join(NUMBER_WORDS) + r"))\b"
     r"(?:[\s-](?P<scale>hundred|thousand|million|billion|trillion)\b)?"
-    r"(?:\s(?P<pct>percent|per cent)\b)?",
+    r"(?:\s(?P<pct>percent\b|per cent\b|dollars\b|euros\b|pounds\b))?",
     re.I,
 )
 FRACTIONS = {"half": 2, "halves": 2, "third": 3, "thirds": 3, "quarter": 4, "quarters": 4,
@@ -140,7 +140,7 @@ def _numbers(text: str) -> tuple[set, bool]:
             value = Decimal(NUMBER_WORDS[match.group("word").lower()])
         if match.group("scale"):
             value *= SCALES[match.group("scale").lower()]
-        unit = "%" if match.group("pct") else ""
+        unit = UNIT_NAMES.get((match.group("pct") or "").lower(), "")
         found.add(_canon(value) + unit)
     for match in ONE_SCALE_RE.finditer(text):   # "one hundred", "a million"
         found.add(_canon(Decimal(SCALES[match.group(1).lower()])) + UNIT_NAMES.get((match.group(2) or "").lower(), ""))

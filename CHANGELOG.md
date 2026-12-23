@@ -6,6 +6,7 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ### 2026-12-23
 
+- "Five dollars" rewritten as "5 dollars" was failed, and "five dollars" changed to "five euros" was not noticed, because dollars, euros and pounds after a number word were not read. They now are, as they already were after digits.
 - "Twenty-five people" rewritten as "25 people" was failed, because the words were read as 20 and 5. "Twenty-five" and "forty two" are now read as one number.
 - "One hundred people" rewritten as "100 people", or "a million users" as "1,000,000 users", was failed as an added number, because "one hundred" and "a million" were not read as numbers. They now are.
 - "£10k" rewritten as "£10,000", or "$2m" as "$2 million", was failed as a changed number. After a currency sign, k, m and bn are now read as thousand, million and billion. Without a sign they are left alone, because 5k may be a run and 2m may be metres.
