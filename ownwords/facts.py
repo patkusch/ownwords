@@ -229,6 +229,16 @@ def _names(text: str) -> tuple[set, set]:
     return names, words, lower_seen
 
 
+MONTH_ABBR = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def _iso_in_words(match: re.Match) -> str:
+    year, month, day = (int(x) for x in match.group(0).split("-"))
+    if not (1 <= month <= 12 and 1 <= day <= 31):
+        return match.group(0)
+    return f"{day} {MONTH_ABBR[month - 1]} {year}"
+
+
 def extract(text: str) -> dict:
     """Pull every hard fact out of a text, grouped by kind."""
     facts = {k: set() for k in ("link", "email", "date", "time", "citation",
@@ -239,7 +249,8 @@ def extract(text: str) -> dict:
             facts["quote"].add(quote)
     work = _mask(text, URL_RE, facts["link"], clean=_clean_url)
     work = _mask(work, EMAIL_RE, facts["email"], clean=str.lower)
-    work = _mask(work, ISO_DATE_RE, facts["date"])
+    work = ISO_DATE_RE.sub(_iso_in_words, work)   # 2025-03-03 reads as 3 Mar 2025, so either form matches
+    work = _mask(work, ISO_DATE_RE, facts["date"])     # what is left is not a real date
     work = _mask(work, SLASH_DATE_RE, facts["date"])
     work = re.sub(r"\b24/7\b", "    ", work)  # an idiom, not two numbers
     work = _mask(work, TIME_RE, facts["time"], clean=lambda s: re.sub(r"[\s.]", "", s.lower()))

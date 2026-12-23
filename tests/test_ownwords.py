@@ -71,6 +71,14 @@ class Facts(unittest.TestCase):
         # apostrophes are not quotation marks
         self.assertEqual(facts.extract("Ana's team and the teams' work, in the '90s, rock 'n' roll.")["quote"], set())
 
+    def test_an_iso_date_and_the_same_date_in_words_match(self):
+        for after in ("Due on 3 March 2025.", "Due on March 3, 2025.", "Due on 3 Mar 2025."):
+            self.assertEqual(kinds("Due on 2025-03-03.", after), set(), after)
+        self.assertEqual(kinds("Opens 2026-05-14.", "Opens 14 May 2026."), set())
+        self.assertIn("number-lost", kinds("Due on 2025-03-03.", "Due on 4 March 2025."))
+        self.assertIn("date-lost", kinds("Due on 2025-03-03.", "Due on 3 April 2025."))
+        self.assertIn("number-lost", kinds("Due on 2025-03-03.", "Due on 2025-03-04."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
@@ -81,7 +89,7 @@ class Facts(unittest.TestCase):
 
     def test_dates_and_times(self):
         got = facts.extract("We met on Tuesday 3 March 2025 at 10:30am, then on 2026-01-09.")
-        self.assertEqual(got["date"], {"tuesday", "mar", "2026-01-09"})
+        self.assertEqual(got["date"], {"tuesday", "mar", "jan"})   # 2026-01-09 reads as 9 Jan 2026
         self.assertEqual(got["time"], {"10:30am"})
 
     def test_may_the_month(self):
