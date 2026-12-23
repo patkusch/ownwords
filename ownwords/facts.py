@@ -48,10 +48,14 @@ NUMBER_RE = re.compile(
     r"(?:\s?(?P<unit>%|percent\b|per cent\b|dollars\b|euros\b|pounds\b))?",
     re.I,
 )
+TENS = ("twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety")
+UNITS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9}
 WORD_NUMBER_RE = re.compile(
-    r"\b(" + "|".join(NUMBER_WORDS) + r")\b"
-    r"(?:[\s-](hundred|thousand|million|billion|trillion)\b)?"
-    r"(?:\s(percent|per cent)\b)?",
+    # "twenty-five" and "forty two" are one number, not 20 and 5
+    r"\b(?:(?P<tens>" + "|".join(TENS) + r")[\s-](?P<unit>" + "|".join(UNITS) + r")"
+    r"|(?P<word>" + "|".join(NUMBER_WORDS) + r"))\b"
+    r"(?:[\s-](?P<scale>hundred|thousand|million|billion|trillion)\b)?"
+    r"(?:\s(?P<pct>percent|per cent)\b)?",
     re.I,
 )
 FRACTIONS = {"half": 2, "halves": 2, "third": 3, "thirds": 3, "quarter": 4, "quarters": 4,
@@ -130,10 +134,13 @@ def _numbers(text: str) -> tuple[set, bool]:
         return " " * len(match.group(0))
     text = FRACTION_RE.sub(fraction, text)   # "two thirds" is one number, not 2 and a part
     for match in WORD_NUMBER_RE.finditer(text):
-        value = Decimal(NUMBER_WORDS[match.group(1).lower()])
-        if match.group(2):
-            value *= SCALES[match.group(2).lower()]
-        unit = "%" if match.group(3) else ""
+        if match.group("tens"):
+            value = Decimal(NUMBER_WORDS[match.group("tens").lower()] + UNITS[match.group("unit").lower()])
+        else:
+            value = Decimal(NUMBER_WORDS[match.group("word").lower()])
+        if match.group("scale"):
+            value *= SCALES[match.group("scale").lower()]
+        unit = "%" if match.group("pct") else ""
         found.add(_canon(value) + unit)
     for match in ONE_SCALE_RE.finditer(text):   # "one hundred", "a million"
         found.add(_canon(Decimal(SCALES[match.group(1).lower()])) + UNIT_NAMES.get((match.group(2) or "").lower(), ""))

@@ -54,6 +54,11 @@ class Facts(unittest.TestCase):
             self.assertEqual(kinds(before, after), set(), before)
         self.assertIn("number-lost", kinds("A million users.", "A billion users."))
 
+    def test_compound_number_words_are_one_number(self):
+        self.assertEqual(facts.extract("Twenty-five people and forty two thousand sites.")["number"], {"25", "42000"})
+        self.assertEqual(kinds("Twenty-five people came.", "25 people came."), set())
+        self.assertIn("number-lost", kinds("Twenty-five people came.", "Twenty-six people came."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
