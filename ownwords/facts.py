@@ -33,7 +33,7 @@ URL_RE = re.compile(r"https?://[^\s<>\"')\]]+|www\.[^\s<>\"')\]]+")
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 ISO_DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 SLASH_DATE_RE = re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b")
-TIME_RE = re.compile(r"\b\d{1,2}:\d{2}(?::\d{2})?(?:\s?[ap]\.?m\.?)?", re.I)
+TIME_RE = re.compile(r"\b\d{1,2}:\d{2}(?::\d{2})?(?:\s?[ap]\.?m\.?)?|\b\d{1,2}\s?[ap]\.?m\.?(?![A-Za-z])", re.I)
 BRACKET_CITE_RE = re.compile(r"\[\d+(?:\s*[,–-]\s*\d+)*\]")
 AUTHOR_CITE_RE = re.compile(
     r"\(([A-Z][A-Za-z'’-]+(?:\s+et al\.?|\s+(?:and|&)\s+[A-Z][A-Za-z'’-]+)?),?\s+(\d{4}[a-z]?)\)"
@@ -229,6 +229,19 @@ def _names(text: str) -> tuple[set, set]:
     return names, words, lower_seen
 
 
+def _clock(found: str) -> str:
+    """'3pm', '3 p.m.' and '15:00' all become '15:00', so the same time written two ways matches."""
+    text = re.sub(r"[\s.]", "", found.lower())
+    half = text[-2:] if text[-2:] in ("am", "pm") else ""
+    parts = text.removesuffix(half).split(":")
+    hour = int(parts[0])
+    if half == "pm" and hour < 12:
+        hour += 12
+    if half == "am" and hour == 12:
+        hour = 0
+    return ":".join([f"{hour:02d}", *(parts[1:] or ["00"])])
+
+
 MONTH_ABBR = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
@@ -253,7 +266,7 @@ def extract(text: str) -> dict:
     work = _mask(work, ISO_DATE_RE, facts["date"])     # what is left is not a real date
     work = _mask(work, SLASH_DATE_RE, facts["date"])
     work = re.sub(r"\b24/7\b", "    ", work)  # an idiom, not two numbers
-    work = _mask(work, TIME_RE, facts["time"], clean=lambda s: re.sub(r"[\s.]", "", s.lower()))
+    work = _mask(work, TIME_RE, facts["time"], clean=_clock)
     work = _mask(work, BRACKET_CITE_RE, facts["citation"], clean=lambda s: re.sub(r"\s", "", s))
     for match in AUTHOR_CITE_RE.finditer(work):
         facts["citation"].add(f"({' '.join(match.group(1).split())} {match.group(2)})".replace("et al.", "et al"))

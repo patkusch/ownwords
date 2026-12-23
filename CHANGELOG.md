@@ -6,6 +6,7 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ### 2026-12-23
 
+- "3pm" rewritten as "15:00" was failed as a lost number, because a time with no minutes was not read as a time. "3pm", "3 p.m." and "15:00" are now all the same time; 3am and 3pm are still different.
 - "A dozen eggs" rewritten as "twelve eggs" was failed as an added number. "Dozen" is now 12. "Dozens of" still means many, not a count.
 - "2025-03-03" rewritten as "3 March 2025" was failed as a lost date and two added numbers. A date written as year-month-day now reads as the same date in words. Changing its day, month or year still fails.
 - A quotation in single quotes, 'like this' or ‘like this’, as British writing often has, was not checked, so changing its words passed. It is now checked like one in double quotes. Apostrophes (don't, the teams' work, the '90s) are not taken for quotation marks.

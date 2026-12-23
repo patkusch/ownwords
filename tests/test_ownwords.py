@@ -84,6 +84,13 @@ class Facts(unittest.TestCase):
         self.assertIn("number-lost", kinds("A dozen eggs.", "Ten eggs."))
         self.assertEqual(facts.extract("Dozens of people came.")["number"], set())   # many, not a count
 
+    def test_the_same_time_written_two_ways_matches(self):
+        for before, after in (("At 3pm.", "At 15:00."), ("At 3 p.m.", "At 3pm."), ("At 10:30am.", "At 10:30."),
+                              ("At 12am.", "At 00:00."), ("At 12:15pm.", "At 12:15.")):
+            self.assertEqual(kinds(before, after), set(), before)
+        self.assertIn("time-lost", kinds("At 3pm.", "At 4pm."))
+        self.assertIn("time-lost", kinds("At 3pm.", "At 3am."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
@@ -95,7 +102,7 @@ class Facts(unittest.TestCase):
     def test_dates_and_times(self):
         got = facts.extract("We met on Tuesday 3 March 2025 at 10:30am, then on 2026-01-09.")
         self.assertEqual(got["date"], {"tuesday", "mar", "jan"})   # 2026-01-09 reads as 9 Jan 2026
-        self.assertEqual(got["time"], {"10:30am"})
+        self.assertEqual(got["time"], {"10:30"})   # on the 24-hour clock
 
     def test_may_the_month(self):
         self.assertIn("may", facts.extract("It opens in May 2026.")["date"])
