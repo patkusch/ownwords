@@ -47,6 +47,13 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.extract("A 5k run and a 2m wall.")["number"], {"5", "2"})
         self.assertEqual(facts.extract("A 10km walk at 25mph.")["number"], {"10", "25"})
 
+    def test_one_or_a_hundred_thousand_or_million_is_a_number(self):
+        for before, after in (("One hundred people came.", "100 people came."),
+                              ("A million users signed up.", "1,000,000 users signed up."),
+                              ("A thousand dollars.", "1,000 dollars.")):
+            self.assertEqual(kinds(before, after), set(), before)
+        self.assertIn("number-lost", kinds("A million users.", "A billion users."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

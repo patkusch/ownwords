@@ -60,6 +60,8 @@ COUNTS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4}
 # "half" on its own, or a count in front of the rest: "a third", "two thirds". A count keeps out
 # "came third" and "fifth try", which are places, not parts.
 FRACTION_RE = re.compile(r"\b(?:(a|an|one|two|three|four)[\s-]+)?(half|halves|thirds?|quarters?|fifths?)\b", re.I)
+ONE_SCALE_RE = re.compile(r"\b(?:one|a)\s+(hundred|thousand|million|billion|trillion)\b"
+                          r"(?:\s(percent\b|per cent\b|dollars\b|euros\b|pounds\b))?", re.I)
 MONTH_RE = re.compile(r"\b(" + "|".join(sorted(MONTHS, key=len, reverse=True)) + r")\b\.?", re.I)
 MAY_RE = re.compile(
     r"(?:\b(?:in|of|on|since|during|until|by|last|next|early|late|mid)\s+May\b)"
@@ -133,6 +135,8 @@ def _numbers(text: str) -> tuple[set, bool]:
             value *= SCALES[match.group(2).lower()]
         unit = "%" if match.group(3) else ""
         found.add(_canon(value) + unit)
+    for match in ONE_SCALE_RE.finditer(text):   # "one hundred", "a million"
+        found.add(_canon(Decimal(SCALES[match.group(1).lower()])) + UNIT_NAMES.get((match.group(2) or "").lower(), ""))
     has_one = bool(re.search(r"\b(one|a single|once)\b", text, re.I))
     return found, has_one
 
