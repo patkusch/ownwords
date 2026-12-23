@@ -38,6 +38,15 @@ class Facts(unittest.TestCase):
         # a third place or a fifth attempt is not a fraction
         self.assertEqual(facts.extract("She came third on her fifth try.")["number"], set())
 
+    def test_money_shorthand_matches_the_number_written_out(self):
+        for before, after in (("Budget of £10k.", "Budget of £10,000."), ("It raised $2m.", "It raised $2 million."),
+                              ("A €3bn fund.", "A €3 billion fund."), ("A $1.5M round.", "A $1,500,000 round.")):
+            self.assertEqual(kinds(before, after), set(), before)
+        self.assertIn("number-lost", kinds("It raised $2m.", "It raised $3m."))
+        # without a currency sign, 5k may be a run and 2m may be metres: read the number only
+        self.assertEqual(facts.extract("A 5k run and a 2m wall.")["number"], {"5", "2"})
+        self.assertEqual(facts.extract("A 10km walk at 25mph.")["number"], {"10", "25"})
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

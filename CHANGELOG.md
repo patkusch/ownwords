@@ -6,6 +6,7 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ### 2026-12-23
 
+- "£10k" rewritten as "£10,000", or "$2m" as "$2 million", was failed as a changed number. After a currency sign, k, m and bn are now read as thousand, million and billion. Without a sign they are left alone, because 5k may be a run and 2m may be metres.
 - Fractions in words were not facts, so "half the staff" rewritten as "a third of the staff" passed. "Half", and "a third", "two thirds", "a quarter" and so on (with a count in front) are now numbers. "Came third" and "fifth try" are left alone.
 - A minus sign that went missing, as in "-5 million" rewritten to "5 million", was not noticed, so a loss could become a profit and still pass. A number now keeps its minus sign (`-` or `−`). The hyphen in 10-20 or COVID-19 is not read as one.
 
