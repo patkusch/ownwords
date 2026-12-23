@@ -40,6 +40,7 @@ AUTHOR_CITE_RE = re.compile(
 )
 QUOTE_RE = re.compile(r"[\"“]([^\"“”\n]{2,400})[\"”]")
 NUMBER_RE = re.compile(
+    r"(?:(?<![\w.])(?P<neg>[-−])(?=[$€£]?\d))?"   # a minus, not the hyphen in 10-20 or COVID-19
     r"(?P<cur>[$€£])?\s?(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
     r"(?P<ord>st|nd|rd|th)?"
     r"(?:\s?(?P<scale>hundred|thousand|million|billion|trillion)\b)?"
@@ -100,6 +101,8 @@ def _numbers(text: str) -> tuple[set, bool]:
             value = Decimal(raw)
         except InvalidOperation:
             continue
+        if match.group("neg"):
+            value = -value
         scale = (match.group("scale") or "").lower()
         if scale:
             value *= SCALES[scale]

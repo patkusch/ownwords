@@ -4,6 +4,10 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ## Not yet released
 
+### 2026-12-23
+
+- A minus sign that went missing, as in "-5 million" rewritten to "5 million", was not noticed, so a loss could become a profit and still pass. A number now keeps its minus sign (`-` or `−`). The hyphen in 10-20 or COVID-19 is not read as one.
+
 ### 2026-12-16
 
 - A report, rewrite or log that could not be saved (for example into a folder that does not exist) crashed with a Python error. It now says what could not be saved.

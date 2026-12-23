@@ -21,6 +21,15 @@ class Facts(unittest.TestCase):
         got = facts.extract("It cost $1,200, up 3.50% on 3 million users and twelve sites.")["number"]
         self.assertEqual(got, {"1200$", "3.5%", "3000000", "12"})
 
+    def test_a_lost_minus_sign_is_a_changed_number(self):
+        self.assertIn("number-lost", kinds("Profit was -5 million.", "Profit was 5 million."))
+        self.assertIn("number-lost", kinds("It fell to −3%.", "It fell to 3%."))
+        self.assertEqual(facts.extract("The low was -£40 and −2.5%.")["number"], {"-40£", "-2.5%"})
+
+    def test_a_hyphen_between_numbers_or_after_a_word_is_not_a_minus(self):
+        self.assertEqual(facts.extract("Ages 10-20 had COVID-19 and a 3 -4 split.")["number"],
+                         {"10", "20", "19", "3", "-4"})
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
