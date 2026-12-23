@@ -6,6 +6,7 @@ What changed, newest first. Nothing has been released as a numbered version yet.
 
 ### 2026-12-23
 
+- Fractions in words were not facts, so "half the staff" rewritten as "a third of the staff" passed. "Half", and "a third", "two thirds", "a quarter" and so on (with a count in front) are now numbers. "Came third" and "fifth try" are left alone.
 - A minus sign that went missing, as in "-5 million" rewritten to "5 million", was not noticed, so a loss could become a profit and still pass. A number now keeps its minus sign (`-` or `−`). The hyphen in 10-20 or COVID-19 is not read as one.
 
 ### 2026-12-16

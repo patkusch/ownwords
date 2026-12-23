@@ -53,6 +53,12 @@ WORD_NUMBER_RE = re.compile(
     r"(?:\s(percent|per cent)\b)?",
     re.I,
 )
+FRACTIONS = {"half": 2, "halves": 2, "third": 3, "thirds": 3, "quarter": 4, "quarters": 4,
+             "fifth": 5, "fifths": 5}
+COUNTS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4}
+# "half" on its own, or a count in front of the rest: "a third", "two thirds". A count keeps out
+# "came third" and "fifth try", which are places, not parts.
+FRACTION_RE = re.compile(r"\b(?:(a|an|one|two|three|four)[\s-]+)?(half|halves|thirds?|quarters?|fifths?)\b", re.I)
 MONTH_RE = re.compile(r"\b(" + "|".join(sorted(MONTHS, key=len, reverse=True)) + r")\b\.?", re.I)
 MAY_RE = re.compile(
     r"(?:\b(?:in|of|on|since|during|until|by|last|next|early|late|mid)\s+May\b)"
@@ -110,6 +116,13 @@ def _numbers(text: str) -> tuple[set, bool]:
         if match.group("cur"):
             unit = match.group("cur")
         found.add(_canon(value) + unit)
+    def fraction(match: re.Match) -> str:
+        count, part = (match.group(1) or "").lower(), match.group(2).lower()
+        if not count and part != "half":
+            return match.group(0)
+        found.add(f"{COUNTS.get(count, 1)}/{FRACTIONS[part]}")
+        return " " * len(match.group(0))
+    text = FRACTION_RE.sub(fraction, text)   # "two thirds" is one number, not 2 and a part
     for match in WORD_NUMBER_RE.finditer(text):
         value = Decimal(NUMBER_WORDS[match.group(1).lower()])
         if match.group(2):

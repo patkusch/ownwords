@@ -30,6 +30,14 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.extract("Ages 10-20 had COVID-19 and a 3 -4 split.")["number"],
                          {"10", "20", "19", "3", "-4"})
 
+    def test_fractions_in_words_are_numbers(self):
+        self.assertIn("number-lost", kinds("Half the staff left.", "A third of the staff left."))
+        self.assertIn("number-lost", kinds("A quarter of sales.", "A fifth of sales."))
+        self.assertEqual(facts.extract("Two thirds agreed and half left; a quarter stayed.")["number"],
+                         {"2/3", "1/2", "1/4"})
+        # a third place or a fifth attempt is not a fraction
+        self.assertEqual(facts.extract("She came third on her fifth try.")["number"], set())
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
