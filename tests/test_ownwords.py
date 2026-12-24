@@ -134,6 +134,11 @@ class Facts(unittest.TestCase):
         self.assertIn("number-lost", kinds("A coffee is €3,50.", "A coffee is €3.60."))
         self.assertEqual(facts.extract("It cost €3,500.")["number"], {"3500€"})
 
+    def test_capitals_in_a_link_address_do_not_matter_but_in_the_path_they_do(self):
+        self.assertEqual(kinds("See https://Example.COM/x.", "See https://example.com/x."), set())
+        self.assertEqual(kinds("See HTTPS://example.com/x.", "See https://example.com/x."), set())
+        self.assertIn("link-lost", kinds("See https://example.com/Report.", "See https://example.com/report."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

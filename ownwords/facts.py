@@ -29,7 +29,7 @@ NUMBER_WORDS = {
 SCALES = {"hundred": 100, "thousand": 1000, "million": 10**6, "billion": 10**9,
           "trillion": 10**12}
 
-URL_RE = re.compile(r"https?://[^\s<>\"')\]]+|www\.[^\s<>\"')\]]+")
+URL_RE = re.compile(r"https?://[^\s<>\"')\]]+|www\.[^\s<>\"')\]]+", re.I)
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 ISO_DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 SLASH_DATE_RE = re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b")
@@ -101,7 +101,9 @@ def _mask(text: str, pattern: re.Pattern, out: set, clean=None) -> str:
 
 
 def _clean_url(url: str) -> str:
-    return url.rstrip(".,;:!?")
+    """Capitals do not matter in https://Example.COM, but they can in the path after it."""
+    url = url.rstrip(".,;:!?")
+    return re.sub(r"^[a-z][a-z0-9+.-]*://[^/?#]*", lambda m: m.group(0).lower(), url, flags=re.I)
 
 
 def _clean_quote(quote: str) -> str:
