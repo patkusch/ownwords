@@ -108,6 +108,13 @@ class Facts(unittest.TestCase):
         self.assertIn("number-lost", kinds("It cost US$40.", "It cost US$50."))
         self.assertIn("US", facts.extract("The US team won.")["name"])
 
+    def test_thousands_split_by_a_narrow_space(self):
+        for gap in ("\u00a0", "\u2009", "\u202f"):
+            self.assertEqual(kinds(f"It has 1{gap}200 staff.", "It has 1,200 staff."), set(), repr(gap))
+        self.assertIn("number-lost", kinds("It has 1\u00a0200 staff.", "It has 1,300 staff."))
+        # an ordinary space still separates two numbers
+        self.assertEqual(facts.extract("In 2020 300 staff left.")["number"], {"2020", "300"})
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

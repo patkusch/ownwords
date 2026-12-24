@@ -44,7 +44,7 @@ QUOTE_RE = re.compile(r"[\"“]([^\"“”\n]{2,400})[\"”]")
 SINGLE_QUOTE_RE = re.compile(r"(?<![\w'’])['‘](?=\w)((?:[^'‘’\"“”\n]|(?<=\w)['’](?=\w)){2,400}?)['’](?!\w)")
 NUMBER_RE = re.compile(
     r"(?:(?<![\w.])(?P<neg>[-−])(?=[$€£]?\d))?"   # a minus, not the hyphen in 10-20 or COVID-19
-    r"(?P<cur>[$€£])?\s?(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
+    r"(?P<cur>[$€£])?\s?(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{1,3}(?:[\u00a0\u2009\u202f]\d{3})+(?![\d,])|\d+(?:\.\d+)?)"
     r"(?P<ord>st|nd|rd|th)?"
     r"(?:(?P<short>k|m|bn)(?![A-Za-z]))?"   # £10k, $2m, €3bn: read only after a currency sign
     r"(?:\s?(?P<scale>hundred|thousand|million|billion|trillion)\b)?"
@@ -112,7 +112,7 @@ def _clean_quote(quote: str) -> str:
 def _numbers(text: str) -> tuple[set, bool]:
     found = set()
     for match in NUMBER_RE.finditer(text):
-        raw = match.group("num").replace(",", "")
+        raw = re.sub(r"[,\u00a0\u2009\u202f]", "", match.group("num"))   # 1,200 and 1 200 are 1200
         try:
             value = Decimal(raw)
         except InvalidOperation:
