@@ -6,6 +6,7 @@ What changed, newest first.
 
 ### 2026-12-24
 
+- "12 pct", as news writing often has it, rewritten as "12%" was failed as a changed number. "Pct" now means per cent.
 - "At noon" rewritten as "at 12pm" was failed as an added time. Noon and midday are now 12:00, and midnight is 00:00, so either way of writing them matches; noon changed to midnight fails.
 
 ## [0.1.0](https://github.com/patkusch/ownwords/releases/tag/v0.1.0) (2026-12-23)

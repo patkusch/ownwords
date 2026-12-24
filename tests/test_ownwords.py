@@ -97,6 +97,11 @@ class Facts(unittest.TestCase):
         self.assertIn("time-lost", kinds("We meet at noon.", "We meet at midnight."))
         self.assertEqual(facts.extract("We met in the afternoon.")["time"], set())
 
+    def test_pct_is_per_cent(self):
+        self.assertEqual(kinds("Sales rose 12 pct.", "Sales rose 12%."), set())
+        self.assertEqual(kinds("Sales rose 12pct.", "Sales rose 12 percent."), set())
+        self.assertIn("number-lost", kinds("Sales rose 12 pct.", "Sales rose 12 points."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
