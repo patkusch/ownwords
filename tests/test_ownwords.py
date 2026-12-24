@@ -494,6 +494,18 @@ class CommandLine(unittest.TestCase):
         self.assertIn("no text to score", out.stdout)
         self.assertNotIn("Reading level", out.stdout)
 
+    def test_a_byte_order_mark_is_not_text(self):
+        (self.dir / "bom.txt").write_bytes("\ufeffIt is a tool and a platform used by 40 teams.".encode("utf-8"))
+        out = self.run_cli("check", str(self.dir / "bom.txt"), str(self.dir / "good.txt"), "--diff")
+        self.assertIn("PASS", out.stdout)
+        self.assertNotIn("[-", out.stdout.split("word by word", 1)[-1].split("\n", 1)[-1])
+        self.assertNotIn("\ufeff", out.stdout)
+        for side in ("x", "y"):
+            (self.dir / side).mkdir()
+        (self.dir / "x" / "one.txt").write_bytes("\ufeffAna came.".encode("utf-8"))
+        (self.dir / "y" / "one.txt").write_text("Ana came.")
+        self.assertEqual(self.run_cli("check", str(self.dir / "x"), str(self.dir / "y"), "--quiet").stdout.strip(), "PASS")
+
     def test_an_original_piped_in_is_used_for_the_report_and_the_word_diff_too(self):
         page = self.dir / "r.html"
         original = (self.dir / "a.txt").read_text()

@@ -6,6 +6,7 @@ What changed, newest first.
 
 ### 2026-12-24, after 0.1.1
 
+- A file saved with a byte-order mark, as Windows Notepad often does, showed a stray invisible character as a change in the word-by-word view. The mark is now dropped when a file, a folder of files or a words-to-keep file is read.
 - Scoring an empty file printed "0.0 points" and "school grade 0.0", as if it were a very plain text. It now says there is no text to score. An empty text was also counted as 1 word.
 - An empty rewrite passed, because no fact check had anything to compare. It now fails: "The rewrite is empty".
 - A file that does not exist was reported as "[Errno 2] No such file or directory". It is now "nope.txt: there is no such file", and a folder or a file you may not read is named in plain words too.

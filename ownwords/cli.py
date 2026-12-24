@@ -167,7 +167,7 @@ def _check_folders(args, waive: dict) -> int:
     if not names:
         print(f"No file in {after} has a file of the same name in {before}.", file=sys.stderr)
         return EXIT_USAGE
-    results = {name: check((before / name).read_text(encoding="utf-8"), (after / name).read_text(encoding="utf-8"),
+    results = {name: check(_read(str(before / name)), _read(str(after / name)),
                            waive, keep=args.keep) for name in names}
     alone = sorted(p.name for p in after.iterdir() if p.suffix.lower() in TEXT_FILES and p.name not in results)
     verdicts = {r["verdict"] for r in results.values()}
@@ -195,7 +195,7 @@ def _check_folders(args, waive: dict) -> int:
             links = {name: Path(name).stem + ".html" for name in results}
             for name, result in results.items():
                 (folder / links[name]).write_text(
-                    report.page((before / name).read_text(encoding="utf-8"), (after / name).read_text(encoding="utf-8"),
+                    report.page(_read(str(before / name)), _read(str(after / name)),
                                 result, PLAIN, out_of_place(result), (str(before / name), str(after / name))),
                     encoding="utf-8")
             (folder / "index.html").write_text(report.index(results, links, (str(before), str(after))), encoding="utf-8")
@@ -233,9 +233,9 @@ def word_changes(before: str, after: str, colour: bool = False) -> str:
 
 def _read(path: str) -> str:
     if path == "-":
-        return sys.stdin.read()
+        return sys.stdin.read().removeprefix("\ufeff")
     try:
-        return Path(path).read_text(encoding="utf-8")
+        return Path(path).read_text(encoding="utf-8-sig")   # Notepad often starts a file with a byte-order mark
     except UnicodeDecodeError:
         raise OSError(f"{path} is not UTF-8 text. Save it as UTF-8 and try again.") from None
     except FileNotFoundError:
@@ -372,7 +372,7 @@ def _main(args) -> int:
             waive[kind.strip()] = reason.strip()
         if args.keep_file:
             try:
-                lines = Path(args.keep_file).read_text(encoding="utf-8").splitlines()
+                lines = _read(args.keep_file).splitlines()
             except OSError as error:
                 print(error, file=sys.stderr)
                 return EXIT_USAGE
