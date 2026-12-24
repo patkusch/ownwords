@@ -234,6 +234,12 @@ def _read(path: str) -> str:
         return Path(path).read_text(encoding="utf-8")
     except UnicodeDecodeError:
         raise OSError(f"{path} is not UTF-8 text. Save it as UTF-8 and try again.") from None
+    except FileNotFoundError:
+        raise OSError(f"{path}: there is no such file. Check the name and the folder.") from None
+    except IsADirectoryError:
+        raise OSError(f"{path} is a folder. Give a file here.") from None
+    except PermissionError:
+        raise OSError(f"{path}: this file cannot be opened (no permission to read it).") from None
 
 
 def main(argv: list[str] | None = None) -> int:

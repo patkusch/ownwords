@@ -471,6 +471,14 @@ class CommandLine(unittest.TestCase):
         return subprocess.run([sys.executable, str(ROOT / "scripts" / "ownwords"), *args],
                               capture_output=True, text=True, input=text)
 
+    def test_a_missing_file_is_named_in_plain_words(self):
+        for args in (("check", str(self.dir / "a.txt"), str(self.dir / "nope.txt")), ("score", str(self.dir / "nope.txt")),
+                     ("kept", str(self.dir / "a.txt"), str(self.dir / "nope.txt"))):
+            out = self.run_cli(*args)
+            self.assertEqual(out.returncode, 2, args)
+            self.assertIn("nope.txt: there is no such file", out.stderr, args)
+            self.assertNotIn("Errno", out.stderr, args)
+
     def test_an_original_piped_in_is_used_for_the_report_and_the_word_diff_too(self):
         page = self.dir / "r.html"
         original = (self.dir / "a.txt").read_text()
