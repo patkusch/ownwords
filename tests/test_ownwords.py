@@ -91,6 +91,12 @@ class Facts(unittest.TestCase):
         self.assertIn("time-lost", kinds("At 3pm.", "At 4pm."))
         self.assertIn("time-lost", kinds("At 3pm.", "At 3am."))
 
+    def test_noon_and_midnight_are_times(self):
+        self.assertEqual(kinds("We meet at noon.", "We meet at 12pm."), set())
+        self.assertEqual(kinds("It shuts at midnight.", "It shuts at 00:00."), set())
+        self.assertIn("time-lost", kinds("We meet at noon.", "We meet at midnight."))
+        self.assertEqual(facts.extract("We met in the afternoon.")["time"], set())
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

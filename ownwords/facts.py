@@ -267,6 +267,8 @@ def extract(text: str) -> dict:
     work = _mask(work, SLASH_DATE_RE, facts["date"])
     work = re.sub(r"\b24/7\b", "    ", work)  # an idiom, not two numbers
     work = _mask(work, TIME_RE, facts["time"], clean=_clock)
+    for match in re.finditer(r"\b(noon|midday|midnight)\b", work, re.I):   # noon is 12:00, midnight 00:00
+        facts["time"].add("00:00" if match.group(1).lower() == "midnight" else "12:00")
     work = _mask(work, BRACKET_CITE_RE, facts["citation"], clean=lambda s: re.sub(r"\s", "", s))
     for match in AUTHOR_CITE_RE.finditer(work):
         facts["citation"].add(f"({' '.join(match.group(1).split())} {match.group(2)})".replace("et al.", "et al"))
