@@ -6,6 +6,7 @@ What changed, newest first.
 
 ### 2026-12-24
 
+- "Up 5-10%" rewritten as "up 5% to 10%" was failed, because the 5 had no per cent sign. In a range, the sign now belongs to both ends. "5%-10%" is no longer read as 5% and minus 10%.
 - "Half a million users" rewritten as "500,000 users" was failed, because it was read as a half and a million. "Half a million", "half a billion" and so on are now the number they stand for.
 - A link whose address only changed case (https://Example.COM/x to https://example.com/x) was failed as a changed link. Capitals in the address part are now ignored; a change of case in the path after it still fails, because it can lead somewhere else.
 - "All staff left" changed to "some staff left", or "always" to "sometimes", passed. It is now pointed at for review, as a claim that got smaller.

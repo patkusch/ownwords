@@ -43,7 +43,7 @@ QUOTE_RE = re.compile(r"[\"“]([^\"“”\n]{2,400})[\"”]")
 # and an apostrophe inside a word (don't) does not end the quotation.
 SINGLE_QUOTE_RE = re.compile(r"(?<![\w'’])['‘](?=\w)((?:[^'‘’\"“”\n]|(?<=\w)['’](?=\w)){2,400}?)['’](?!\w)")
 NUMBER_RE = re.compile(
-    r"(?:(?<![\w.])(?P<neg>[-−])(?=[$€£]?\d))?"   # a minus, not the hyphen in 10-20 or COVID-19
+    r"(?:(?<![\w.%])(?P<neg>[-−])(?=[$€£]?\d))?"   # a minus, not the dash in 10-20, 5%-10% or COVID-19
     r"(?P<cur>[$€£])?\s?(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{1,3}(?:[\u00a0\u2009\u202f]\d{3})+(?![\d,])|\d+(?:\.\d+)?)"
     r"(?P<ord>st|nd|rd|th)?"
     r"(?:(?P<short>k|m|bn)(?![A-Za-z]))?"   # £10k, $2m, €3bn: read only after a currency sign
@@ -113,6 +113,11 @@ def _clean_quote(quote: str) -> str:
 
 def _numbers(text: str) -> tuple[set, bool]:
     found = set()
+    # "5-10%" and "5 to 10 percent" are 5% and 10%: the sign belongs to both ends of the range.
+    # "And" makes a range only after "between": "20 and 30%" are two numbers.
+    pct_next = r"(?=\d+(?:\.\d+)?\s?(?:%|percent\b|per cent\b|pct\b))"
+    text = re.sub(r"(?<![\d.])(\d+(?:\.\d+)?)\s?(?:[-–]|to)\s?" + pct_next, r"\1% to ", text, flags=re.I)
+    text = re.sub(r"(\bbetween\s+\d+(?:\.\d+)?)\s+and\s+" + pct_next, r"\1% and ", text, flags=re.I)
     def digit_fraction(match: re.Match) -> str:
         top, bottom = int(match.group(1)), int(match.group(2))
         if not 0 < top < bottom <= 10:   # 50/50 is a split, not a part

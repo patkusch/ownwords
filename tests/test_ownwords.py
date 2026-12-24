@@ -144,6 +144,14 @@ class Facts(unittest.TestCase):
         self.assertEqual(kinds("Half a billion dollars.", "500,000,000 dollars."), set())
         self.assertIn("number-lost", kinds("Half a million users.", "A million users."))
 
+    def test_a_range_shares_its_per_cent_sign(self):
+        for after in ("Up 5% to 10%.", "Up 5%-10%.", "Up between 5% and 10%."):
+            self.assertEqual(kinds("Up 5-10%.", after), set(), after)
+        self.assertEqual(kinds("Up 5 to 10 percent.", "Up 5% to 10%."), set())
+        self.assertIn("number-lost", kinds("Up 5-10%.", "Up 5-12%."))
+        self.assertEqual(kinds("Up between 5 and 10%.", "Up 5% to 10%."), set())
+        self.assertEqual(facts.extract("Ages 10-20 and 30%.")["number"], {"10", "20", "30%"})
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
