@@ -115,6 +115,14 @@ class Facts(unittest.TestCase):
         # an ordinary space still separates two numbers
         self.assertEqual(facts.extract("In 2020 300 staff left.")["number"], {"2020", "300"})
 
+    def test_twice_is_two_times(self):
+        self.assertIn("number-added", kinds("We met once a week.", "We met twice a week."))
+        self.assertIn("number-lost", kinds("We met twice a week.", "We met three times a week."))
+        self.assertEqual(kinds("We met twice a week.", "We met two times a week."), set())
+        self.assertEqual(kinds("It ran thrice.", "It ran three times."), set())
+        # "once" often means "when", so it is not read as a number
+        self.assertEqual(kinds("Once it opens, we go.", "When it opens, we go."), set())
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
