@@ -129,6 +129,11 @@ class Facts(unittest.TestCase):
         self.assertIn("number-lost", kinds("1/3 of staff left.", "1/4 of staff left."))
         self.assertEqual(facts.extract("A 50/50 split, open 24/7.")["number"], {"50"})
 
+    def test_a_euro_amount_with_a_decimal_comma(self):
+        self.assertEqual(kinds("A coffee is €3,50.", "A coffee is €3.50."), set())
+        self.assertIn("number-lost", kinds("A coffee is €3,50.", "A coffee is €3.60."))
+        self.assertEqual(facts.extract("It cost €3,500.")["number"], {"3500€"})
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

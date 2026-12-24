@@ -269,6 +269,7 @@ def extract(text: str) -> dict:
             facts["quote"].add(quote)
     work = _mask(text, URL_RE, facts["link"], clean=_clean_url)
     work = _mask(work, EMAIL_RE, facts["email"], clean=str.lower)
+    work = re.sub(r"(€\s?\d+),(\d{2})(?![\d,])", r"\1.\2", work)   # €3,50 is €3.50; €3,500 is still 3500
     work = re.sub(r"\bUS(?=\$\d)", "  ", work)   # US$40 is $40: "US" here is not a name
     work = ISO_DATE_RE.sub(_iso_in_words, work)   # 2025-03-03 reads as 3 Mar 2025, so either form matches
     work = _mask(work, ISO_DATE_RE, facts["date"])     # what is left is not a real date
