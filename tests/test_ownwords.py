@@ -488,6 +488,12 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(out.returncode, 1)
         self.assertIn("The rewrite is empty", out.stdout)
 
+    def test_scoring_an_empty_file_says_there_is_nothing_to_score(self):
+        out = self.run_cli("score", str(self.dir / "empty.txt"))
+        self.assertEqual(out.returncode, 0)
+        self.assertIn("no text to score", out.stdout)
+        self.assertNotIn("Reading level", out.stdout)
+
     def test_an_original_piped_in_is_used_for_the_report_and_the_word_diff_too(self):
         page = self.dir / "r.html"
         original = (self.dir / "a.txt").read_text()

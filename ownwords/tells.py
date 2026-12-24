@@ -33,7 +33,7 @@ def _excerpt(text: str, start: int, end: int) -> str:
 def score(text: str, today: datetime.date | None = None) -> dict:
     """Return every sign found, and a single figure per 1,000 words."""
     data = load()
-    total_words = max(count_words(text), 1)
+    total_words = count_words(text)   # an empty text has 0 words, not 1
     found, stale, points = [], [], 0.0
     for tell in data["tells"]:
         if is_stale(tell, today):
@@ -64,7 +64,7 @@ def score(text: str, today: datetime.date | None = None) -> dict:
     return {
         "words": total_words,
         "points": points,
-        "per_1000_words": round(points * 1000 / total_words, 1),
+        "per_1000_words": round(points * 1000 / max(1, total_words), 1),
         "found": found,
         "stale_not_scored": stale,
     }

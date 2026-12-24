@@ -110,6 +110,9 @@ def _print_check(result: dict) -> None:
 
 
 def _print_score(result: dict, name: str) -> None:
+    if not result["words"]:
+        print(f"{name}: no text to score (the file is empty).")
+        return
     print(f"{name}: {result['per_1000_words']} points per 1,000 words "
           f"({result['words']} words)")
     if not result["found"]:
