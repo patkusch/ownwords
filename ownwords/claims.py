@@ -111,7 +111,9 @@ APPROVED = ["approved", "approve", "approves", "accepted", "granted", "allowed",
 REFUSED = ["rejected", "reject", "rejects", "declined", "refused", "denied", "banned", "prohibited", "failed"]
 MUST = ["must", "required", "mandatory", "compulsory"]
 MAY = ["may", "optional", "voluntary"]   # "must sign" turned into "may sign" is no longer a rule
-PAIRS = [(MUST, MAY), (UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER), (FASTER, SLOWER), (LARGER, SMALLER), (WON, LOST),
+ALL = ["all", "every", "everyone", "always"]
+SOME = ["some", "sometimes", "occasionally"]   # "all staff" turned into "some staff" is a smaller claim
+PAIRS = [(ALL, SOME), (MUST, MAY), (UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER), (FASTER, SLOWER), (LARGER, SMALLER), (WON, LOST),
          (APPROVED, REFUSED)]
 
 
