@@ -139,6 +139,11 @@ class Facts(unittest.TestCase):
         self.assertEqual(kinds("See HTTPS://example.com/x.", "See https://example.com/x."), set())
         self.assertIn("link-lost", kinds("See https://example.com/Report.", "See https://example.com/report."))
 
+    def test_half_a_million_is_500000(self):
+        self.assertEqual(kinds("Half a million users.", "500,000 users."), set())
+        self.assertEqual(kinds("Half a billion dollars.", "500,000,000 dollars."), set())
+        self.assertIn("number-lost", kinds("Half a million users.", "A million users."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

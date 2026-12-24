@@ -6,6 +6,7 @@ What changed, newest first.
 
 ### 2026-12-24
 
+- "Half a million users" rewritten as "500,000 users" was failed, because it was read as a half and a million. "Half a million", "half a billion" and so on are now the number they stand for.
 - A link whose address only changed case (https://Example.COM/x to https://example.com/x) was failed as a changed link. Capitals in the address part are now ignored; a change of case in the path after it still fails, because it can lead somewhere else.
 - "All staff left" changed to "some staff left", or "always" to "sometimes", passed. It is now pointed at for review, as a claim that got smaller.
 - "Staff must sign" changed to "staff may sign", or "required" to "optional", passed, though a rule had become a choice. It is now pointed at for review, like "rose" turned into "fell".

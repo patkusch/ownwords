@@ -138,6 +138,11 @@ def _numbers(text: str) -> tuple[set, bool]:
         if match.group("cur"):
             unit = match.group("cur")
         found.add(_canon(value) + unit)
+    def half_scale(match: re.Match) -> str:   # "half a million" is 500,000, not a half and a million
+        found.add(_canon(Decimal(SCALES[match.group(1).lower()]) / 2) + UNIT_NAMES.get((match.group(2) or "").lower(), ""))
+        return " " * len(match.group(0))
+    text = re.sub(r"\bhalf an?\s+(hundred|thousand|million|billion|trillion)\b"
+                  r"(?:\s(percent\b|per cent\b|dollars\b|euros\b|pounds\b))?", half_scale, text, flags=re.I)
     def fraction(match: re.Match) -> str:
         count, part = (match.group(1) or "").lower(), match.group(2).lower()
         if not count and part != "half":
