@@ -331,7 +331,7 @@ def handler(send: Callable[[list[dict]], str], status: Callable[[], dict]):
                 data = json.loads(self.rfile.read(length) or b"{}")
                 if not isinstance(data, dict):
                     raise ValueError
-            except ValueError:
+            except (ValueError, RecursionError):   # RecursionError: JSON nested thousands deep
                 return self._json(400, {"error": "That could not be read."})
 
             def field(name: str) -> str:

@@ -991,6 +991,13 @@ class Web(unittest.TestCase):
                           b'Content-Length: -1\r\n\r\n{"before": "Ana came.", "after": "Ana came."}')
         self.assertIn(b" 400 ", answer.split(b"\r\n")[0])
 
+    def test_deeply_nested_json_is_refused_politely(self):
+        self.start([self.GOOD])
+        body = b"[" * 100000 + b"]" * 100000
+        answer = self.raw(b"POST /api/check HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/json\r\n"
+                          b"Content-Length: " + str(len(body)).encode() + b"\r\n\r\n" + body)
+        self.assertIn(b" 400 ", answer.split(b"\r\n")[0])
+
     def test_page_and_status(self):
         self.start([self.GOOD])
         code, page = self.call("/")
