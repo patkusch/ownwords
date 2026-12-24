@@ -506,6 +506,16 @@ class CommandLine(unittest.TestCase):
         (self.dir / "y" / "one.txt").write_text("Ana came.")
         self.assertEqual(self.run_cli("check", str(self.dir / "x"), str(self.dir / "y"), "--quiet").stdout.strip(), "PASS")
 
+    def test_a_folder_check_names_originals_with_no_rewrite(self):
+        for side in ("x", "y"):
+            (self.dir / side).mkdir()
+        (self.dir / "x" / "one.txt").write_text("Ana came.")
+        (self.dir / "y" / "one.txt").write_text("Ana came.")
+        (self.dir / "x" / "two.txt").write_text("Bo came.")
+        out = self.run_cli("check", str(self.dir / "x"), str(self.dir / "y"))
+        self.assertIn("two.txt", out.stdout)
+        self.assertIn("has no rewrite", out.stdout)
+
     def test_an_original_piped_in_is_used_for_the_report_and_the_word_diff_too(self):
         page = self.dir / "r.html"
         original = (self.dir / "a.txt").read_text()

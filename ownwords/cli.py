@@ -186,6 +186,9 @@ def _check_folders(args, waive: dict) -> int:
         print(f"\n{len(results)} checked: {counts['pass']} passed, {counts['review']} to look at, {counts['fail']} failed.")
         if alone:
             print(f"Not checked, because {before} has no file of the same name: " + ", ".join(alone))
+        no_rewrite = sorted(p.name for p in before.iterdir() if p.suffix.lower() in TEXT_FILES and p.name not in results)
+        if no_rewrite:
+            print(f"Not checked, because {after} has no rewrite of: " + ", ".join(no_rewrite))
         if not args.html:
             print("Run the check on one pair of files to see each point in full, or add --html FOLDER.")
     if args.html:
