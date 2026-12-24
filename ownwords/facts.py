@@ -111,6 +111,13 @@ def _clean_quote(quote: str) -> str:
 
 def _numbers(text: str) -> tuple[set, bool]:
     found = set()
+    def digit_fraction(match: re.Match) -> str:
+        top, bottom = int(match.group(1)), int(match.group(2))
+        if not 0 < top < bottom <= 10:   # 50/50 is a split, not a part
+            return match.group(0)
+        found.add(f"{top}/{bottom}")
+        return " " * len(match.group(0))
+    text = re.sub(r"(?<![\d/.])(\d{1,2})/(\d{1,2})(?![\d/])", digit_fraction, text)   # 3/4 is "three quarters"
     for match in NUMBER_RE.finditer(text):
         raw = re.sub(r"[,\u00a0\u2009\u202f]", "", match.group("num"))   # 1,200 and 1 200 are 1200
         try:

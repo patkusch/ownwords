@@ -6,6 +6,7 @@ What changed, newest first.
 
 ### 2026-12-24
 
+- "Half (1/2) of staff" rewritten as "half of staff" was failed, because 1/2 was read as the numbers 1 and 2. A fraction in digits, up to tenths, is now one number, the same as it is in words (3/4 is three quarters). 50/50 is still two numbers.
 - "Once a week" changed to "twice a week" passed. "Twice" and "thrice" are now 2 and 3, so the change is caught and "two times" still matches. "Once" is left alone, because it often means "when".
 - "1 200 staff" with a narrow or non-breaking space between the thousands, as French and some style guides write it, rewritten as "1,200 staff" was failed. Those spaces now group thousands like a comma; an ordinary space still separates two numbers.
 - "$40" rewritten as "US$40" was failed, because "US" was taken for an added name. "US$" is now read as a dollar sign.

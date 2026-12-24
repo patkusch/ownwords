@@ -123,6 +123,12 @@ class Facts(unittest.TestCase):
         # "once" often means "when", so it is not read as a number
         self.assertEqual(kinds("Once it opens, we go.", "When it opens, we go."), set())
 
+    def test_a_fraction_in_digits_is_one_number(self):
+        self.assertEqual(kinds("Half (1/2) of staff left.", "Half of staff left."), set())
+        self.assertEqual(kinds("3/4 of staff left.", "Three quarters of staff left."), set())
+        self.assertIn("number-lost", kinds("1/3 of staff left.", "1/4 of staff left."))
+        self.assertEqual(facts.extract("A 50/50 split, open 24/7.")["number"], {"50"})
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
