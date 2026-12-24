@@ -102,6 +102,12 @@ class Facts(unittest.TestCase):
         self.assertEqual(kinds("Sales rose 12pct.", "Sales rose 12 percent."), set())
         self.assertIn("number-lost", kinds("Sales rose 12 pct.", "Sales rose 12 points."))
 
+    def test_us_dollars_are_dollars(self):
+        self.assertEqual(kinds("It cost $40.", "It cost US$40."), set())
+        self.assertEqual(kinds("It cost US$40.", "It cost 40 dollars."), set())
+        self.assertIn("number-lost", kinds("It cost US$40.", "It cost US$50."))
+        self.assertIn("US", facts.extract("The US team won.")["name"])
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

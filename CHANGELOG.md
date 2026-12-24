@@ -6,6 +6,7 @@ What changed, newest first.
 
 ### 2026-12-24
 
+- "$40" rewritten as "US$40" was failed, because "US" was taken for an added name. "US$" is now read as a dollar sign.
 - "12 pct", as news writing often has it, rewritten as "12%" was failed as a changed number. "Pct" now means per cent.
 - "At noon" rewritten as "at 12pm" was failed as an added time. Noon and midday are now 12:00, and midnight is 00:00, so either way of writing them matches; noon changed to midnight fails.
 
