@@ -516,6 +516,14 @@ class CommandLine(unittest.TestCase):
         self.assertIn("two.txt", out.stdout)
         self.assertIn("has no rewrite", out.stdout)
 
+    def test_waive_with_no_kind_shows_the_form_to_use(self):
+        out = self.run_cli("check", str(self.dir / "a.txt"), str(self.dir / "good.txt"), "--waive", "=because")
+        self.assertEqual(out.returncode, 2)
+        self.assertIn("--waive needs a kind before the =", out.stderr)
+        self.assertIn("KIND=reason", out.stderr)
+        out = self.run_cli("check", str(self.dir / "a.txt"), str(self.dir / "good.txt"), "--waive", "number-lost")
+        self.assertIn("KIND=reason", out.stderr)
+
     def test_an_original_piped_in_is_used_for_the_report_and_the_word_diff_too(self):
         page = self.dir / "r.html"
         original = (self.dir / "a.txt").read_text()

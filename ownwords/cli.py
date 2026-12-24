@@ -364,8 +364,11 @@ def _main(args) -> int:
         waive = {}
         for item in args.waive:
             kind, _, reason = item.partition("=")
+            if not kind.strip():
+                print(f"--waive needs a kind before the =, written as KIND=reason: {item}", file=sys.stderr)
+                return EXIT_USAGE
             if not reason.strip():
-                print(f"--waive needs a reason: {item}", file=sys.stderr)
+                print(f"--waive needs a reason, written as KIND=reason: {item}", file=sys.stderr)
                 return EXIT_USAGE
             if kind.strip() not in PLAIN:
                 close = difflib.get_close_matches(kind.strip(), PLAIN, n=1)
