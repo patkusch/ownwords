@@ -998,6 +998,14 @@ class Web(unittest.TestCase):
                           b"Content-Length: " + str(len(body)).encode() + b"\r\n\r\n" + body)
         self.assertIn(b" 400 ", answer.split(b"\r\n")[0])
 
+    def test_the_page_opens_with_a_question_mark_after_the_address(self):
+        self.start([self.GOOD])
+        for path in ("/?", "/?from=bookmark", "/index.html?v=2"):
+            code, page = self.call(path)
+            self.assertEqual(code, 200, path)
+            self.assertIn("Rewrite my text", page)
+        self.assertEqual(self.call("/api/status?x=1")[0], 200)
+
     def test_page_and_status(self):
         self.start([self.GOOD])
         code, page = self.call("/")

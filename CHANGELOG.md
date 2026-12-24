@@ -6,6 +6,7 @@ What changed, newest first.
 
 ### 2026-12-24, after 0.1.1
 
+- The page answered "Nothing here" when its address had a question mark after it (http://127.0.0.1:8787/?from=bookmark). It now opens.
 - On the page, JSON nested thousands of levels deep broke the request off with no answer. It is now refused with "That could not be read."
 - On the page, a request with a length of -1 made the server wait for ever. A negative length is now refused at once.
 - A file saved with a byte-order mark, as Windows Notepad often does, showed a stray invisible character as a change in the word-by-word view. The mark is now dropped when a file, a folder of files or a words-to-keep file is read.

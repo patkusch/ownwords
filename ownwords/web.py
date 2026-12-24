@@ -305,11 +305,12 @@ def handler(send: Callable[[list[dict]], str], status: Callable[[], dict]):
         def do_GET(self) -> None:
             if not self._local():
                 return self._json(403, {"error": "This page only answers on this computer."})
-            if self.path in ("/", "/index.html"):
+            path = self.path.split("?", 1)[0]   # "/?from=bookmark" is still the page
+            if path in ("/", "/index.html"):
                 return self._reply(200, PAGE.read_bytes(), "text/html; charset=utf-8")
-            if self.path == "/api/status":
+            if path == "/api/status":
                 return self._json(200, status())
-            if self.path == "/favicon.ico":
+            if path == "/favicon.ico":
                 # Browsers ask for this on their own. There is no icon, and that is not an error.
                 self.send_response(204)
                 self.send_header("Content-Length", "0")
