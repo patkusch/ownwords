@@ -466,6 +466,7 @@ class CommandLine(unittest.TestCase):
         (self.dir / "a.txt").write_text("It is not just a tool, but a platform used by 40 teams.")
         (self.dir / "good.txt").write_text("It is a tool and a platform used by 40 teams.")
         (self.dir / "bad.txt").write_text("It is a platform used by 50 teams.")
+        (self.dir / "empty.txt").write_text("")
 
     def feed(self, text, *args):
         return subprocess.run([sys.executable, str(ROOT / "scripts" / "ownwords"), *args],
@@ -478,6 +479,14 @@ class CommandLine(unittest.TestCase):
             self.assertEqual(out.returncode, 2, args)
             self.assertIn("nope.txt: there is no such file", out.stderr, args)
             self.assertNotIn("Errno", out.stderr, args)
+
+    def test_an_empty_rewrite_fails(self):
+        self.assertIn("text-gone", kinds("Hello there, team.", ""))
+        self.assertIn("text-gone", kinds("Hello there, team.", "  \n "))
+        self.assertEqual(kinds("", ""), set())
+        out = self.run_cli("check", str(self.dir / "a.txt"), str(self.dir / "empty.txt"))
+        self.assertEqual(out.returncode, 1)
+        self.assertIn("The rewrite is empty", out.stdout)
 
     def test_an_original_piped_in_is_used_for_the_report_and_the_word_diff_too(self):
         page = self.dir / "r.html"

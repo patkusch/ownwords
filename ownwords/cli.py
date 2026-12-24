@@ -37,6 +37,7 @@ PLAIN = {
     "certainty-added": "A word of certainty was added",
     "negation-changed": "The number of \"not\" words changed, so a meaning may have flipped",
     "text-grew": "The text got more than a fifth longer",
+    "text-gone": "The rewrite is empty",
     "text-halved": "More than half the words are gone",
     "sentences-added": "There are noticeably more sentences than before",
     "kept-word-lost": "A word you asked to keep is missing",

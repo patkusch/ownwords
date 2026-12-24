@@ -6,6 +6,7 @@ What changed, newest first.
 
 ### 2026-12-24, after 0.1.1
 
+- An empty rewrite passed, because no fact check had anything to compare. It now fails: "The rewrite is empty".
 - A file that does not exist was reported as "[Errno 2] No such file or directory". It is now "nope.txt: there is no such file", and a folder or a file you may not read is named in plain words too.
 
 ## [0.1.1](https://github.com/patkusch/ownwords/releases/tag/v0.1.1) (2026-12-24)

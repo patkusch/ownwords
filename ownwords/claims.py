@@ -184,6 +184,8 @@ def compare(before: str, after: str) -> list[dict]:
                          "detail": f"{neg_a} before, {neg_b} after"})
 
     words_a, words_b = words(before), words(after)
+    if words_a and not words_b:   # nothing left at all: no single fact check would say so
+        findings.append({"level": "fail", "kind": "text-gone", "detail": f"{words_a} words before, none after"})
     sent_a, sent_b = sentences(before), sentences(after)
     if words_a >= 20:
         if words_b > words_a * 1.2:
