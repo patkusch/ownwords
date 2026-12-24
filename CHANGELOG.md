@@ -2,7 +2,9 @@
 
 What changed, newest first.
 
-## Not yet released
+## [0.1.1](https://github.com/patkusch/ownwords/releases/tag/v0.1.1) (2026-12-24)
+
+Twelve fixes to the fact check.
 
 ### 2026-12-24
 
