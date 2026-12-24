@@ -2,7 +2,9 @@
 
 What changed, newest first.
 
-## Not yet released
+## [0.1.2](https://github.com/patkusch/ownwords/releases/tag/v0.1.2) (2026-12-24)
+
+Ten fixes to the commands and the page.
 
 ### 2026-12-24, after 0.1.1
 
