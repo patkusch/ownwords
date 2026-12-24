@@ -1024,6 +1024,25 @@ class Web(unittest.TestCase):
             self.assertIn("Rewrite my text", page)
         self.assertEqual(self.call("/api/status?x=1")[0], 200)
 
+    def test_another_must_be_a_whole_number_not_true(self):
+        self.start([self.GOOD])
+        from ownwords import web
+        seen = []
+
+        def send(messages):
+            return self.GOOD
+        send.another = lambda n: (seen.append(n), send)[1]
+        server = web.serve(0, send, lambda: {})
+        import threading
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        self.base = f"http://127.0.0.1:{server.server_address[1]}"
+        self.assertEqual(self.call("/api/rewrite", {"text": self.DRAFT, "another": True})[0], 200)
+        self.assertEqual(seen, [])
+        self.assertEqual(self.call("/api/rewrite", {"text": self.DRAFT, "another": 2})[0], 200)
+        self.assertEqual(seen, [2])
+
     def test_page_and_status(self):
         self.start([self.GOOD])
         code, page = self.call("/")

@@ -368,7 +368,8 @@ def handler(send: Callable[[list[dict]], str], status: Callable[[], dict]):
                 keep = data.get("keep")
                 keep = [k for k in keep if isinstance(k, str)] if isinstance(keep, list) else []
                 another = data.get("another")
-                sender = send.another(another) if isinstance(another, int) and another > 0 and hasattr(send, "another") else send
+                wanted = isinstance(another, int) and not isinstance(another, bool) and another > 0   # true is not 1
+                sender = send.another(another) if wanted and hasattr(send, "another") else send
                 try:
                     return self._json(200, rewrite(text, sender, slips=_slips(data.get("slips")),
                                                    how_many=str(data.get("how_many") or "some"),

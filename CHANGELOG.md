@@ -6,6 +6,7 @@ What changed, newest first.
 
 ### 2026-12-24, after 0.1.1
 
+- On the page, "another": true was taken as "version 1", because Python counts true as the number 1. Only a whole number asks for another version now.
 - "--waive =because" said "--waive:  is not a kind of finding", with a blank where the kind should be. It now says a kind is needed before the =, and both waive messages show the form to use: KIND=reason.
 - A folder check said nothing about an original that had no rewrite in the other folder, so a missing rewrite was easy to miss. It now lists them: "Not checked, because the other folder has no rewrite of: two.txt".
 - The page answered "Nothing here" when its address had a question mark after it (http://127.0.0.1:8787/?from=bookmark). It now opens.
