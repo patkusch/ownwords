@@ -975,6 +975,22 @@ class Web(unittest.TestCase):
             with error:
                 return error.code, error.read().decode()
 
+    def raw(self, request: bytes) -> bytes:
+        import socket
+        host, port = self.base.removeprefix("http://").split(":")
+        with socket.create_connection((host, int(port)), timeout=5) as conn:
+            conn.sendall(request)   # the connection stays open, as a browser's does
+            try:
+                return conn.recv(4096)
+            except socket.timeout:
+                return b"no answer: the server is still waiting"
+
+    def test_a_negative_length_is_refused_at_once(self):
+        self.start([self.GOOD])
+        answer = self.raw(b"POST /api/check HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/json\r\n"
+                          b'Content-Length: -1\r\n\r\n{"before": "Ana came.", "after": "Ana came."}')
+        self.assertIn(b" 400 ", answer.split(b"\r\n")[0])
+
     def test_page_and_status(self):
         self.start([self.GOOD])
         code, page = self.call("/")

@@ -324,6 +324,8 @@ def handler(send: Callable[[list[dict]], str], status: Callable[[], dict]):
                 return self._json(415, {"error": "Send JSON."})
             try:
                 length = int(self.headers.get("Content-Length") or 0)
+                if length < 0:   # read(-5) would wait for the browser to close the connection
+                    raise ValueError
                 if length > MOST_CHARACTERS * 12:
                     return self._json(413, {"error": "That is too much text for one go."})
                 data = json.loads(self.rfile.read(length) or b"{}")
