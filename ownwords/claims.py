@@ -109,7 +109,9 @@ WON = ["won", "wins", "winning", "victory", "beat", "beaten"]
 LOST = ["lost", "loses", "losing", "defeat", "defeated"]
 APPROVED = ["approved", "approve", "approves", "accepted", "granted", "allowed", "permitted", "passed"]
 REFUSED = ["rejected", "reject", "rejects", "declined", "refused", "denied", "banned", "prohibited", "failed"]
-PAIRS = [(UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER), (FASTER, SLOWER), (LARGER, SMALLER), (WON, LOST),
+MUST = ["must", "required", "mandatory", "compulsory"]
+MAY = ["may", "optional", "voluntary"]   # "must sign" turned into "may sign" is no longer a rule
+PAIRS = [(MUST, MAY), (UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER), (FASTER, SLOWER), (LARGER, SMALLER), (WON, LOST),
          (APPROVED, REFUSED)]
 
 

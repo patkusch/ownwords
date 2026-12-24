@@ -6,6 +6,7 @@ What changed, newest first.
 
 ### 2026-12-24
 
+- "Staff must sign" changed to "staff may sign", or "required" to "optional", passed, though a rule had become a choice. It is now pointed at for review, like "rose" turned into "fell".
 - "€3,50", the way most of Europe writes it, rewritten as "€3.50" was failed. After a euro sign, a comma followed by two digits is now read as the decimal point; "€3,500" is still three thousand five hundred.
 - "Half (1/2) of staff" rewritten as "half of staff" was failed, because 1/2 was read as the numbers 1 and 2. A fraction in digits, up to tenths, is now one number, the same as it is in words (3/4 is three quarters). 50/50 is still two numbers.
 - "Once a week" changed to "twice a week" passed. "Twice" and "thrice" are now 2 and 3, so the change is caught and "two times" still matches. "Once" is left alone, because it often means "when".

@@ -227,6 +227,11 @@ class Direction(unittest.TestCase):
                                                  "Results worsened after the change."))
         self.assertIn("direction-changed", kinds("The new rota needs more staff.", "The new rota needs fewer staff."))
 
+    def test_must_turned_into_may_is_pointed_at(self):
+        self.assertIn("direction-changed", kinds("Staff must sign the form.", "Staff may sign the form."))
+        self.assertIn("direction-changed", kinds("Signing is required for staff.", "Signing is optional for staff."))
+        self.assertNotIn("direction-changed", kinds("Staff must sign the form.", "Staff have to sign the form."))
+
     def test_higher_turned_into_lower_is_pointed_at(self):
         self.assertIn("direction-changed", kinds("The tide was higher at the harbour.", "The tide was lower at the harbour."))
         self.assertNotIn("direction-changed", kinds("The tide was higher at the harbour.", "At the harbour the tide stood higher."))
