@@ -118,6 +118,8 @@ def _numbers(text: str) -> tuple[set, bool]:
     pct_next = r"(?=\d+(?:\.\d+)?\s?(?:%|percent\b|per cent\b|pct\b))"
     text = re.sub(r"(?<![\d.])(\d+(?:\.\d+)?)\s?(?:[-–]|to)\s?" + pct_next, r"\1% to ", text, flags=re.I)
     text = re.sub(r"(\bbetween\s+\d+(?:\.\d+)?)\s+and\s+" + pct_next, r"\1% and ", text, flags=re.I)
+    # '90s is the 1990s. '10s and '20s are left alone, because they can be 1920s or 2020s.
+    text = re.sub(r"(?<!\w)['’‘]([3-9]0)(?=['’]?s\b)", r"19\1", text)
     def digit_fraction(match: re.Match) -> str:
         top, bottom = int(match.group(1)), int(match.group(2))
         if not 0 < top < bottom <= 10:   # 50/50 is a split, not a part

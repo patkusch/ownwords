@@ -148,6 +148,14 @@ class Facts(unittest.TestCase):
         self.assertIn("link-lost", kinds("See www.example.com.", "See https://example.com."))
         self.assertIn("link-lost", kinds("See http://www.example.com.", "See https://www.example.com."))
 
+    def test_a_short_decade_matches_the_full_one(self):
+        for after in ("Sales grew in the '90s.", "Sales grew in the ’90s.", "Sales grew in the ‘90s."):
+            self.assertEqual(kinds("Sales grew in the 1990s.", after), set(), after)
+        self.assertIn("number-lost", kinds("Sales grew in the 1980s.", "Sales grew in the '90s."))
+        self.assertIn("number-lost", kinds("Sales grew in the 1890s.", "Sales grew in the '90s."))
+        self.assertIn("number-lost", kinds("Sales grew in the 2020s.", "Sales grew in the '20s."))
+        self.assertIn("number-lost", kinds("They were in their 90s.", "They were in the 1990s."))
+
     def test_half_a_million_is_500000(self):
         self.assertEqual(kinds("Half a million users.", "500,000 users."), set())
         self.assertEqual(kinds("Half a billion dollars.", "500,000,000 dollars."), set())

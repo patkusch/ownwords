@@ -5,6 +5,7 @@ What changed, newest first.
 ## Not yet released
 
 - www.example.com and https://www.example.com were taken as two different links. They now match. A change from http to https is still pointed out.
+- "The '90s" and "the 1990s" were taken as two different numbers. They now match, for the '30s to the '90s. The '10s and '20s are left alone, because they could be this century or the last.
 
 ## [0.1.2](https://github.com/patkusch/ownwords/releases/tag/v0.1.2) (2026-12-24)
 
