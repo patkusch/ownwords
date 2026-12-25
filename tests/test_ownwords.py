@@ -139,6 +139,15 @@ class Facts(unittest.TestCase):
         self.assertEqual(kinds("See HTTPS://example.com/x.", "See https://example.com/x."), set())
         self.assertIn("link-lost", kinds("See https://example.com/Report.", "See https://example.com/report."))
 
+    def test_a_www_link_matches_the_same_link_written_in_full(self):
+        for full in ("https://www.example.com/a", "http://www.example.com/a"):
+            self.assertEqual(kinds("See www.example.com/a.", f"See {full}."), set(), full)
+            self.assertEqual(kinds(f"See {full}.", "See www.example.com/a."), set(), full)
+        self.assertEqual(kinds("See WWW.Example.com/a.", "See www.example.com/a."), set())
+        self.assertIn("link-lost", kinds("See www.example.com/a.", "See https://www.example.com/b."))
+        self.assertIn("link-lost", kinds("See www.example.com.", "See https://example.com."))
+        self.assertIn("link-lost", kinds("See http://www.example.com.", "See https://www.example.com."))
+
     def test_half_a_million_is_500000(self):
         self.assertEqual(kinds("Half a million users.", "500,000 users."), set())
         self.assertEqual(kinds("Half a billion dollars.", "500,000,000 dollars."), set())

@@ -2,6 +2,10 @@
 
 What changed, newest first.
 
+## Not yet released
+
+- www.example.com and https://www.example.com were taken as two different links. They now match. A change from http to https is still pointed out.
+
 ## [0.1.2](https://github.com/patkusch/ownwords/releases/tag/v0.1.2) (2026-12-24)
 
 Ten fixes to the commands and the page.

@@ -103,7 +103,7 @@ def _mask(text: str, pattern: re.Pattern, out: set, clean=None) -> str:
 def _clean_url(url: str) -> str:
     """Capitals do not matter in https://Example.COM, but they can in the path after it."""
     url = url.rstrip(".,;:!?")
-    return re.sub(r"^[a-z][a-z0-9+.-]*://[^/?#]*", lambda m: m.group(0).lower(), url, flags=re.I)
+    return re.sub(r"^(?:[a-z][a-z0-9+.-]*://|www\.)[^/?#]*", lambda m: m.group(0).lower(), url, flags=re.I)
 
 
 def _clean_quote(quote: str) -> str:
@@ -314,6 +314,14 @@ def extract(text: str) -> dict:
 def compare(before: str, after: str) -> list[dict]:
     """List every fact that was lost or added between two versions."""
     a, b = extract(before), extract(after)
+    # www.example.com is the same link with https:// or http:// put in front of it, or taken off.
+    # http:// changed to https:// is still a changed link.
+    for one, other in ((a["link"], b["link"]), (b["link"], a["link"])):
+        for link in [x for x in one if x.startswith("www.")]:
+            full = {"https://" + link, "http://" + link} & other
+            if full and link not in other:
+                one.remove(link)
+                one.update(full)
     findings = []
     for kind in ("number", "date", "time", "link", "email", "citation", "quote"):
         for item in sorted(a[kind] - b[kind]):
