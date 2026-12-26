@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "3.30pm", as British writing has it, rewritten as "3:30pm" was failed. A dot between hour and minutes is now read as a time when am or pm follows. Without am or pm, 3.30 stays a number, since it may be a price.
 - "Room No. 5" rewritten as "room number 5" was failed as a dropped "no". "No." before a number is now read as "number".
 - "Only Ana came" rewritten as "Ana came", or a dropped "unless" or "except", passed, though the claim had become wider. It is now pointed at for review (limit-removed). "Not only" is a figure of speech and is not counted.
 - "It hardly rained" rewritten as "it rained" passed. Hardly, barely and scarcely now count as a "not", so dropping one fails; swapping one for another is fine.

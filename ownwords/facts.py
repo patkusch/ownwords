@@ -33,7 +33,9 @@ URL_RE = re.compile(r"https?://[^\s<>\"')\]]+|www\.[^\s<>\"')\]]+", re.I)
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 ISO_DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 SLASH_DATE_RE = re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b")
-TIME_RE = re.compile(r"\b\d{1,2}:\d{2}(?::\d{2})?(?:\s?[ap]\.?m\.?)?|\b\d{1,2}\s?[ap]\.?m\.?(?![A-Za-z])", re.I)
+TIME_RE = re.compile(r"\b\d{1,2}:\d{2}(?::\d{2})?(?:\s?[ap]\.?m\.?)?"
+                     r"|\b\d{1,2}\.\d{2}\s?[ap]\.?m\.?(?![A-Za-z])"   # 3.30pm: a dot is a time only with am or pm
+                     r"|\b\d{1,2}\s?[ap]\.?m\.?(?![A-Za-z])", re.I)
 BRACKET_CITE_RE = re.compile(r"\[\d+(?:\s*[,–-]\s*\d+)*\]")
 AUTHOR_CITE_RE = re.compile(
     r"\(([A-Z][A-Za-z'’-]+(?:\s+et al\.?|\s+(?:and|&)\s+[A-Z][A-Za-z'’-]+)?),?\s+(\d{4}[a-z]?)\)"
@@ -269,7 +271,8 @@ def _names(text: str) -> tuple[set, set]:
 
 def _clock(found: str) -> str:
     """'3pm', '3 p.m.' and '15:00' all become '15:00', so the same time written two ways matches."""
-    text = re.sub(r"[\s.]", "", found.lower())
+    text = re.sub(r"^(\d{1,2})\.(\d{2})", r"\1:\2", found.lower().strip())   # 3.30pm is 3:30pm
+    text = re.sub(r"[\s.]", "", text)
     half = text[-2:] if text[-2:] in ("am", "pm") else ""
     parts = text.removesuffix(half).split(":")
     hour = int(parts[0])
