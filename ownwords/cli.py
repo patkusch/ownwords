@@ -260,6 +260,12 @@ def _points(value: str) -> float:
     return points
 
 
+def _words(value: str) -> int:
+    if not value.isdigit() or int(value) < 1:   # 0 or -5 put a slip on almost every word
+        raise argparse.ArgumentTypeError("--every must be a whole number of words, 1 or more")
+    return int(value)
+
+
 def _port(value: str) -> int:
     if not value.isdigit() or int(value) > 65535:   # 99999 crashed with a Python error
         raise argparse.ArgumentTypeError("--port must be a number from 0 to 65535")
@@ -309,7 +315,7 @@ def main(argv: list[str] | None = None) -> int:
     p_quirks.add_argument("--kinds", default="", metavar="LIST",
                           help="which slips to add, with commas between: spelling, grammar, "
                                "punctuation, spacing (default: all four)")
-    p_quirks.add_argument("--every", type=int, default=90, metavar="WORDS",
+    p_quirks.add_argument("--every", type=_words, default=90, metavar="WORDS",
                           help="roughly one slip per this many words (default 90)")
 
     p_web = sub.add_parser("web", help="open a page in your browser: paste text, get a rewrite")

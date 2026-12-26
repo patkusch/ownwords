@@ -637,6 +637,12 @@ class CommandLine(unittest.TestCase):
             self.assertIn("--fail-over must be a number of points, 0 or more", out.stderr)
         self.assertEqual(self.run_cli("score", str(self.dir / "good.txt"), "--fail-over", "0").returncode, 0)
 
+    def test_quirks_every_must_be_at_least_one_word(self):
+        for bad in ("0", "-5"):
+            out = self.run_cli("quirks", str(self.dir / "a.txt"), "--every", bad)
+            self.assertEqual(out.returncode, 2, bad)
+            self.assertIn("--every must be a whole number of words, 1 or more", out.stderr)
+
     def test_an_original_piped_in_is_used_for_the_report_and_the_word_diff_too(self):
         page = self.dir / "r.html"
         original = (self.dir / "a.txt").read_text()
