@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "Room No. 5" rewritten as "room number 5" was failed as a dropped "no". "No." before a number is now read as "number".
 - "Only Ana came" rewritten as "Ana came", or a dropped "unless" or "except", passed, though the claim had become wider. It is now pointed at for review (limit-removed). "Not only" is a figure of speech and is not counted.
 - "It hardly rained" rewritten as "it rained" passed. Hardly, barely and scarcely now count as a "not", so dropping one fails; swapping one for another is fine.
 - "Sales doubled" changed to "sales tripled" passed. Doubled, tripled, quadrupled and twofold to tenfold are now numbers, so the change is caught, and "tripled" still matches "threefold" or "3x". "Double room" and "double-check" are not counts.

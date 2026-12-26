@@ -270,6 +270,11 @@ class Claims(unittest.TestCase):
         self.assertNotIn("limit-removed", kinds("It is not only cheap but quick.", "It is cheap and quick."))
         self.assertNotIn("limit-removed", kinds("Only Ana came.", "Ana alone came, only her."))
 
+    def test_no_dot_before_a_number_is_not_a_no(self):
+        self.assertEqual(kinds("Room No. 5 is free.", "Room number 5 is free."), set())
+        self.assertEqual(kinds("See no.12 for this.", "See number 12 for this."), set())
+        self.assertIn("negation-changed", kinds("No. It is not free.", "It is free."))
+
     def test_swapping_one_doubt_word_for_another_is_fine(self):
         self.assertEqual(claims.compare("It might rain.", "It may rain."), [])
 
