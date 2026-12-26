@@ -319,6 +319,9 @@ def extract(text: str) -> dict:
     for match in DAY_RE.finditer(work):
         if match.group(1)[0].isupper():
             facts["date"].add(match.group(1).lower())
+    # "Acme Inc." and "Acme Limited" are Acme: the ending is not a second name
+    work = re.sub(r"(?<=[A-Za-z])(\s+(?:Inc|Ltd|Limited|LLC|plc|PLC|Corp|GmbH)\b\.?)",
+                  lambda m: " " * len(m.group(1)), work)
     facts["number"], has_one = _numbers(work)
     names, words, lower_seen = _names(work)
     facts["name"] = names

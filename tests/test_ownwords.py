@@ -185,6 +185,13 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.extract("Two hundred and ten people.")["number"], {"210"})
         self.assertEqual(kinds("One hundred and one rooms.", "101 rooms."), set())
 
+    def test_a_company_ending_is_not_a_name_of_its_own(self):
+        self.assertEqual(kinds("Acme Inc. paid the bill.", "Acme paid the bill."), set())
+        self.assertEqual(kinds("Acme Ltd paid the bill.", "Acme Limited paid the bill."), set())
+        self.assertEqual(kinds("Acme Corp. and Bolt LLC paid.", "Acme and Bolt paid."), set())
+        self.assertEqual(kinds("The bill went to Acme Inc. on Monday.", "The bill went to Acme on Monday."), set())
+        self.assertIn("name-lost", kinds("The bill went to Acme Ltd today.", "The bill went to Bolt Ltd today."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

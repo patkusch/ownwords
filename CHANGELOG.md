@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "Acme Inc." rewritten as "Acme", or "Acme Ltd" as "Acme Limited", was failed as a lost name. Company endings (Inc, Ltd, Limited, LLC, plc, Corp, GmbH) are no longer names of their own; the company name itself is still checked.
 - "Two hundred and five people" rewritten as "205 people" was failed, because the words were read as 200 and 5. A number in words with "hundred" in it is now read as one number.
 - "USD 40", "40 GBP" or "EUR40" rewritten with a currency sign ($40, £40, €40) was failed as a changed number and a lost name. The codes USD, GBP and EUR next to an amount now mean the same as the sign.
 - www.example.com and https://www.example.com were taken as two different links. They now match. A change from http to https is still pointed out.
