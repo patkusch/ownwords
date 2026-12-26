@@ -115,6 +115,8 @@ def _clean_quote(quote: str) -> str:
 
 def _numbers(text: str) -> tuple[set, bool]:
     found = set()
+    # "minus 5" is -5, but "10 minus 3" is a sum
+    text = re.sub(r"(?<![\d%])(?<!\d )\bminus\s+(?=\d)", "-", text, flags=re.I)
     # "twenty-first" is 21st. A one-word ordinal is still not read: "First," opens sentences and "a second" is time.
     text = re.sub(r"\b(" + "|".join(TENS) + r")[\s-](" + "|".join(ORDINAL_UNITS) + r")\b",
                   lambda m: f"{NUMBER_WORDS[m.group(1).lower()] + ORDINAL_UNITS[m.group(2).lower()]}th", text, flags=re.I)

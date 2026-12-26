@@ -224,6 +224,12 @@ class Facts(unittest.TestCase):
         self.assertIn("number-lost", kinds("It was built in 300 BC.", "It was built in 300 AD."))
         self.assertIn("BBC", facts.extract("The BBC said so in 1990.")["name"])
 
+    def test_minus_in_words_is_a_minus_sign(self):
+        self.assertEqual(kinds("It was minus 5 degrees.", "It was -5 degrees."), set())
+        self.assertIn("number-lost", kinds("It was minus 5 degrees.", "It was 5 degrees."))
+        # "10 minus 3" is a sum, not a minus 3
+        self.assertEqual(facts.extract("Take 10 minus 3.")["number"], {"10", "3"})
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
