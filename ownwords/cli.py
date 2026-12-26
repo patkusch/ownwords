@@ -312,7 +312,7 @@ def main(argv: list[str] | None = None) -> int:
     p_quirks.add_argument("file")
     p_quirks.add_argument("-o", "--out", help="where to save the result (default: print it)")
     p_quirks.add_argument("--seed", type=int, default=0, help="change this to get different slips")
-    p_quirks.add_argument("--kinds", default="", metavar="LIST",
+    p_quirks.add_argument("--kinds", default=None, metavar="LIST",
                           help="which slips to add, with commas between: spelling, grammar, "
                                "punctuation, spacing (default: all four)")
     p_quirks.add_argument("--every", type=_words, default=90, metavar="WORDS",
@@ -351,7 +351,10 @@ def _main(args) -> int:
         except OSError as error:
             print(error, file=sys.stderr)
             return EXIT_USAGE
-        kinds = [k.strip().lower() for k in args.kinds.split(",") if k.strip()]
+        kinds = [k.strip().lower() for k in (args.kinds or "").split(",") if k.strip()]
+        if args.kinds is not None and not kinds:   # an empty list was taken to mean every kind
+            print(f"--kinds needs at least one kind. Choose from: {', '.join(quirks.KINDS)}.", file=sys.stderr)
+            return EXIT_USAGE
         unknown = [k for k in kinds if k not in quirks.KINDS]
         if unknown:
             print(f"Unknown kind: {', '.join(unknown)}. Choose from: {', '.join(quirks.KINDS)}.", file=sys.stderr)

@@ -643,6 +643,13 @@ class CommandLine(unittest.TestCase):
             self.assertEqual(out.returncode, 2, bad)
             self.assertIn("--every must be a whole number of words, 1 or more", out.stderr)
 
+    def test_quirks_kinds_given_empty_is_refused(self):
+        for bad in ("", ",", " , "):
+            out = self.run_cli("quirks", str(self.dir / "a.txt"), "--kinds", bad)
+            self.assertEqual(out.returncode, 2, repr(bad))
+            self.assertIn("--kinds needs at least one kind", out.stderr)
+        self.assertEqual(self.run_cli("quirks", str(self.dir / "a.txt")).returncode, 0)
+
     def test_an_original_piped_in_is_used_for_the_report_and_the_word_diff_too(self):
         page = self.dir / "r.html"
         original = (self.dir / "a.txt").read_text()

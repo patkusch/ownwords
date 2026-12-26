@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "quirks --kinds ''" was taken to mean every kind of slip. An empty --kinds is now refused, with the kinds to choose from. Leaving --kinds out still means every kind.
 - "quirks --every 0" or a negative number put slips on almost every word. --every now takes a whole number of words, 1 or more.
 - "score --fail-over nan" let every file pass, and a negative number failed every file. --fail-over now takes only a number of points, 0 or more.
 - "ownwords web --port 99999" stopped with a Python error. A port outside 0 to 65535 is now refused with a plain message.
