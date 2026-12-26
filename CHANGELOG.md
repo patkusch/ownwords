@@ -2,7 +2,9 @@
 
 What changed, newest first.
 
-## Not yet released
+## [0.1.3](https://github.com/patkusch/ownwords/releases/tag/v0.1.3) (2026-12-26)
+
+Twenty fixes: the fact check reads more ways of writing the same fact, catches a few more real changes, and four command options refuse values that made no sense.
 
 - "quirks" printing to the screen left off the last line break, so the next prompt stuck to the end of the text. On a screen it now ends the line; into a pipe or a file the text is still written exactly as it is.
 - "quirks --kinds ''" was taken to mean every kind of slip. An empty --kinds is now refused, with the kinds to choose from. Leaving --kinds out still means every kind.
