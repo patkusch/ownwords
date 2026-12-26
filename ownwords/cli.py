@@ -250,6 +250,16 @@ def _read(path: str) -> str:
         raise OSError(f"{path}: this file cannot be opened (no permission to read it).") from None
 
 
+def _points(value: str) -> float:
+    try:
+        points = float(value)
+    except ValueError:
+        points = -1
+    if not (0 <= points < float("inf")):   # "nan" passed every file, "-1" failed every file
+        raise argparse.ArgumentTypeError("--fail-over must be a number of points, 0 or more")
+    return points
+
+
 def _port(value: str) -> int:
     if not value.isdigit() or int(value) > 65535:   # 99999 crashed with a Python error
         raise argparse.ArgumentTypeError("--port must be a number from 0 to 65535")
@@ -279,7 +289,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_score = sub.add_parser("score", help="count signs of machine drafting")
     p_score.add_argument("files", nargs="+", help="files, or folders of .txt and .md files")
-    p_score.add_argument("--fail-over", type=float, metavar="POINTS",
+    p_score.add_argument("--fail-over", type=_points, metavar="POINTS",
                          help="exit 1 if any file scores above this many points per 1,000 words")
     p_score.add_argument("--json", action="store_true", help="print the result as JSON, for other programs")
 

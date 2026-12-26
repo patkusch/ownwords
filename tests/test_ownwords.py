@@ -630,6 +630,13 @@ class CommandLine(unittest.TestCase):
             self.assertIn("--port must be a number from 0 to 65535", out.stderr)
             self.assertNotIn("Traceback", out.stderr)
 
+    def test_fail_over_must_be_a_real_number(self):
+        for bad in ("nan", "inf", "-1"):
+            out = self.run_cli("score", str(self.dir / "a.txt"), "--fail-over", bad)
+            self.assertEqual(out.returncode, 2, bad)
+            self.assertIn("--fail-over must be a number of points, 0 or more", out.stderr)
+        self.assertEqual(self.run_cli("score", str(self.dir / "good.txt"), "--fail-over", "0").returncode, 0)
+
     def test_an_original_piped_in_is_used_for_the_report_and_the_word_diff_too(self):
         page = self.dir / "r.html"
         original = (self.dir / "a.txt").read_text()

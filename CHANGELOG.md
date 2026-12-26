@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "score --fail-over nan" let every file pass, and a negative number failed every file. --fail-over now takes only a number of points, 0 or more.
 - "ownwords web --port 99999" stopped with a Python error. A port outside 0 to 65535 is now refused with a plain message.
 - "Zero errors" rewritten as "0 errors" was failed as an added number, and "zero" changed to "2" was missed. "Zero" is now the number 0.
 - "Minus 5 degrees" rewritten as "-5 degrees" was failed, and dropping the "minus" passed. "Minus" before a number is now a minus sign. "10 minus 3" is still a sum.
