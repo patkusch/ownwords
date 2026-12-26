@@ -250,6 +250,12 @@ def _read(path: str) -> str:
         raise OSError(f"{path}: this file cannot be opened (no permission to read it).") from None
 
 
+def _port(value: str) -> int:
+    if not value.isdigit() or int(value) > 65535:   # 99999 crashed with a Python error
+        raise argparse.ArgumentTypeError("--port must be a number from 0 to 65535")
+    return int(value)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="ownwords", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -297,7 +303,7 @@ def main(argv: list[str] | None = None) -> int:
                           help="roughly one slip per this many words (default 90)")
 
     p_web = sub.add_parser("web", help="open a page in your browser: paste text, get a rewrite")
-    p_web.add_argument("--port", type=int, default=8787)
+    p_web.add_argument("--port", type=_port, default=8787)
     p_web.add_argument("--model", default="gemma3:12b", help="the local model that writes the rewrite")
     p_web.add_argument("--ollama", default="http://127.0.0.1:11434", metavar="URL",
                        help="where the local model answers")

@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "ownwords web --port 99999" stopped with a Python error. A port outside 0 to 65535 is now refused with a plain message.
 - "Zero errors" rewritten as "0 errors" was failed as an added number, and "zero" changed to "2" was missed. "Zero" is now the number 0.
 - "Minus 5 degrees" rewritten as "-5 degrees" was failed, and dropping the "minus" passed. "Minus" before a number is now a minus sign. "10 minus 3" is still a sum.
 - "300 BC" rewritten as "300 BCE", or "AD 410" as "410 CE", was failed as a lost and an added name. BC and BCE now mean the same, and so do AD and CE; 300 BC changed to 300 AD still fails.

@@ -623,6 +623,13 @@ class CommandLine(unittest.TestCase):
         out = self.run_cli("check", str(self.dir / "a.txt"), str(self.dir / "good.txt"), "--waive", "number-lost")
         self.assertIn("KIND=reason", out.stderr)
 
+    def test_a_port_out_of_range_is_refused_plainly(self):
+        for port in ("99999", "-1"):
+            out = self.run_cli("web", "--port", port)
+            self.assertEqual(out.returncode, 2, port)
+            self.assertIn("--port must be a number from 0 to 65535", out.stderr)
+            self.assertNotIn("Traceback", out.stderr)
+
     def test_an_original_piped_in_is_used_for_the_report_and_the_word_diff_too(self):
         page = self.dir / "r.html"
         original = (self.dir / "a.txt").read_text()
