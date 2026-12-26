@@ -316,6 +316,7 @@ def extract(text: str) -> dict:
     work = _mask(work, ISO_DATE_RE, facts["date"])     # what is left is not a real date
     work = _mask(work, SLASH_DATE_RE, facts["date"])
     work = re.sub(r"\b24/7\b", "    ", work)  # an idiom, not two numbers
+    work = re.sub(r"\b(\d{1,2})\s?o['’]clock\b", lambda m: f"{m.group(1)}:00" + " " * (len(m.group(0)) - len(m.group(1)) - 3), work, flags=re.I)   # 3 o'clock is 3:00
     work = _mask(work, TIME_RE, facts["time"], clean=_clock)
     for match in re.finditer(r"\b(noon|midday|midnight)\b", work, re.I):   # noon is 12:00, midnight 00:00
         facts["time"].add("00:00" if match.group(1).lower() == "midnight" else "12:00")

@@ -213,6 +213,11 @@ class Facts(unittest.TestCase):
         # without am or pm, 3.30 may be a price or a measure, so it stays a number
         self.assertEqual(facts.extract("It cost 3.30 today.")["time"], set())
 
+    def test_three_o_clock_is_a_time(self):
+        self.assertEqual(kinds("We meet at 3 o'clock.", "We meet at 3:00."), set())
+        self.assertEqual(kinds("We meet at 3 o’clock.", "We meet at 3:00."), set())
+        self.assertIn("time-lost", kinds("We meet at 3 o'clock.", "We meet at 4:00."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
