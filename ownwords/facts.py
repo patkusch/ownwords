@@ -113,6 +113,9 @@ def _clean_quote(quote: str) -> str:
 
 def _numbers(text: str) -> tuple[set, bool]:
     found = set()
+    # "twenty-first" is 21st. A one-word ordinal is still not read: "First," opens sentences and "a second" is time.
+    text = re.sub(r"\b(" + "|".join(TENS) + r")[\s-](" + "|".join(ORDINAL_UNITS) + r")\b",
+                  lambda m: f"{NUMBER_WORDS[m.group(1).lower()] + ORDINAL_UNITS[m.group(2).lower()]}th", text, flags=re.I)
     def hundreds(match: re.Match) -> str:   # "two hundred and five" is 205, not 200 and 5
         head = NUMBER_WORDS.get(match.group(1).lower(), UNITS.get(match.group(1).lower()))
         if head is None or head > 9:
@@ -274,6 +277,8 @@ def _clock(found: str) -> str:
     return ":".join([f"{hour:02d}", *(parts[1:] or ["00"])])
 
 
+ORDINAL_UNITS = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7,
+                 "eighth": 8, "ninth": 9}
 CODE_SIGNS = {"USD": "$", "GBP": "£", "EUR": "€"}
 MONTH_ABBR = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 

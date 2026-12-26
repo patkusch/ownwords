@@ -192,6 +192,12 @@ class Facts(unittest.TestCase):
         self.assertEqual(kinds("The bill went to Acme Inc. on Monday.", "The bill went to Acme on Monday."), set())
         self.assertIn("name-lost", kinds("The bill went to Acme Ltd today.", "The bill went to Bolt Ltd today."))
 
+    def test_twenty_first_is_21st(self):
+        self.assertEqual(kinds("In the twenty-first century.", "In the 21st century."), set())
+        self.assertEqual(kinds("Her thirty second birthday.", "Her 32nd birthday."), set())
+        self.assertIn("number-lost", kinds("In the twenty-first century.", "In the 20th century."))
+        self.assertEqual(facts.extract("First, we met. A second later it rang.")["number"], set())
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
