@@ -113,6 +113,17 @@ def _clean_quote(quote: str) -> str:
 
 def _numbers(text: str) -> tuple[set, bool]:
     found = set()
+    def hundreds(match: re.Match) -> str:   # "two hundred and five" is 205, not 200 and 5
+        head = NUMBER_WORDS.get(match.group(1).lower(), UNITS.get(match.group(1).lower()))
+        if head is None or head > 9:
+            return match.group(0)
+        if match.group(2):
+            tail = NUMBER_WORDS[match.group(2).lower()] + UNITS[match.group(3).lower()]
+        else:
+            tail = NUMBER_WORDS.get(match.group(4).lower(), UNITS.get(match.group(4).lower(), 100))
+        return match.group(0) if tail >= 100 else str(head * 100 + tail)
+    text = re.sub(r"\b(\w+)\s+hundred(?:\s+and)?\s+(?:(" + "|".join(TENS) + r")[\s-](" + "|".join(UNITS)
+                  + r")|(\w+))\b(?!\s+(?:thousand|million|billion))", hundreds, text, flags=re.I)
     # "5-10%" and "5 to 10 percent" are 5% and 10%: the sign belongs to both ends of the range.
     # "And" makes a range only after "between": "20 and 30%" are two numbers.
     pct_next = r"(?=\d+(?:\.\d+)?\s?(?:%|percent\b|per cent\b|pct\b))"

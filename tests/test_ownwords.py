@@ -177,6 +177,14 @@ class Facts(unittest.TestCase):
         self.assertIn("number-lost", kinds("It cost USD 40.", "It cost €40."))
         self.assertIn("EUR", facts.extract("The EUR team met.")["name"])
 
+    def test_two_hundred_and_five_is_one_number(self):
+        self.assertEqual(kinds("Two hundred and five people came.", "205 people came."), set())
+        self.assertEqual(kinds("Three hundred twenty-two people came.", "322 people came."), set())
+        self.assertIn("number-lost", kinds("Two hundred and five people came.", "Two hundred and six people came."))
+        # "two hundred and five thousand" is left as it was read before
+        self.assertEqual(facts.extract("Two hundred and ten people.")["number"], {"210"})
+        self.assertEqual(kinds("One hundred and one rooms.", "101 rooms."), set())
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
