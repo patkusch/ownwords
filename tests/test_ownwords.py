@@ -198,6 +198,14 @@ class Facts(unittest.TestCase):
         self.assertIn("number-lost", kinds("In the twenty-first century.", "In the 20th century."))
         self.assertEqual(facts.extract("First, we met. A second later it rang.")["number"], set())
 
+    def test_doubled_and_tripled_are_numbers(self):
+        self.assertIn("number-lost", kinds("Sales doubled last year.", "Sales tripled last year."))
+        self.assertEqual(kinds("A threefold rise.", "A 3x rise."), set())
+        self.assertEqual(kinds("Sales tripled.", "Sales rose threefold."), set())
+        self.assertEqual(kinds("Costs doubled.", "Costs rose twofold."), set())
+        # "double-check" and "a double room" are not counts
+        self.assertEqual(facts.extract("Double-check the double room.")["number"], set())
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

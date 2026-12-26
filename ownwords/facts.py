@@ -116,6 +116,9 @@ def _numbers(text: str) -> tuple[set, bool]:
     # "twenty-first" is 21st. A one-word ordinal is still not read: "First," opens sentences and "a second" is time.
     text = re.sub(r"\b(" + "|".join(TENS) + r")[\s-](" + "|".join(ORDINAL_UNITS) + r")\b",
                   lambda m: f"{NUMBER_WORDS[m.group(1).lower()] + ORDINAL_UNITS[m.group(2).lower()]}th", text, flags=re.I)
+    # "doubled", "tripled" and "threefold" are 2 and 3, as "3x" already reads as 3. "Double room" is not a count.
+    text = re.sub(r"\b(doubl|tripl|quadrupl)(?:ed|es|ing)\b|\b(two|three|four|five|ten)fold\b",
+                  lambda m: str(TIMES[(m.group(1) or m.group(2)).lower()]), text, flags=re.I)
     def hundreds(match: re.Match) -> str:   # "two hundred and five" is 205, not 200 and 5
         head = NUMBER_WORDS.get(match.group(1).lower(), UNITS.get(match.group(1).lower()))
         if head is None or head > 9:
@@ -279,6 +282,7 @@ def _clock(found: str) -> str:
 
 ORDINAL_UNITS = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7,
                  "eighth": 8, "ninth": 9}
+TIMES = {"doubl": 2, "tripl": 3, "quadrupl": 4, "two": 2, "three": 3, "four": 4, "five": 5, "ten": 10}
 CODE_SIGNS = {"USD": "$", "GBP": "£", "EUR": "€"}
 MONTH_ABBR = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 

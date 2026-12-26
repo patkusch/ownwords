@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "Sales doubled" changed to "sales tripled" passed. Doubled, tripled, quadrupled and twofold to tenfold are now numbers, so the change is caught, and "tripled" still matches "threefold" or "3x". "Double room" and "double-check" are not counts.
 - "The twenty-first century" rewritten as "the 21st century" was failed. Ordinals in two words, such as twenty-first and thirty-second, are now read as numbers. "First" and "second" on their own still are not, because "First," opens many sentences and "a second" is also a length of time.
 - "Acme Inc." rewritten as "Acme", or "Acme Ltd" as "Acme Limited", was failed as a lost name. Company endings (Inc, Ltd, Limited, LLC, plc, Corp, GmbH) are no longer names of their own; the company name itself is still checked.
 - "Two hundred and five people" rewritten as "205 people" was failed, because the words were read as 200 and 5. A number in words with "hundred" in it is now read as one number.
