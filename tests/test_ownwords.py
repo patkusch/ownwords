@@ -230,6 +230,10 @@ class Facts(unittest.TestCase):
         # "10 minus 3" is a sum, not a minus 3
         self.assertEqual(facts.extract("Take 10 minus 3.")["number"], {"10", "3"})
 
+    def test_zero_is_a_number(self):
+        self.assertEqual(kinds("We had zero errors.", "We had 0 errors."), set())
+        self.assertIn("number-lost", kinds("We had zero errors.", "We had 2 errors."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
