@@ -266,6 +266,14 @@ def _words(value: str) -> int:
     return int(value)
 
 
+def _show(text: str, stream) -> None:
+    """Print the text as it is. On a screen, end the line, so the next prompt does not stick to it;
+    into a pipe or a file, add nothing, so the text stays exactly as it was."""
+    stream.write(text)
+    if stream.isatty() and not text.endswith("\n"):
+        stream.write("\n")
+
+
 def _port(value: str) -> int:
     if not value.isdigit() or int(value) > 65535:   # 99999 crashed with a Python error
         raise argparse.ArgumentTypeError("--port must be a number from 0 to 65535")
@@ -366,7 +374,7 @@ def _main(args) -> int:
         if args.out:
             Path(args.out).write_text(changed, encoding="utf-8")
         else:
-            print(changed, end="")
+            _show(changed, sys.stdout)
         print(f"{len(notes)} slips added on purpose:", file=sys.stderr)
         for note in notes:
             print("  " + note, file=sys.stderr)

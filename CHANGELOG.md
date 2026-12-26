@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "quirks" printing to the screen left off the last line break, so the next prompt stuck to the end of the text. On a screen it now ends the line; into a pipe or a file the text is still written exactly as it is.
 - "quirks --kinds ''" was taken to mean every kind of slip. An empty --kinds is now refused, with the kinds to choose from. Leaving --kinds out still means every kind.
 - "quirks --every 0" or a negative number put slips on almost every word. --every now takes a whole number of words, 1 or more.
 - "score --fail-over nan" let every file pass, and a negative number failed every file. --fail-over now takes only a number of points, 0 or more.

@@ -650,6 +650,22 @@ class CommandLine(unittest.TestCase):
             self.assertIn("--kinds needs at least one kind", out.stderr)
         self.assertEqual(self.run_cli("quirks", str(self.dir / "a.txt")).returncode, 0)
 
+    def test_quirks_output_ends_its_line_on_a_screen_only(self):
+        import io
+        from ownwords import cli
+
+        class Screen(io.StringIO):
+            def isatty(self):
+                return True
+        screen, pipe = Screen(), io.StringIO()
+        cli._show("It is done.", screen)
+        cli._show("It is done.", pipe)
+        self.assertEqual(screen.getvalue(), "It is done.\n")
+        self.assertEqual(pipe.getvalue(), "It is done.")
+        screen = Screen()
+        cli._show("It is done.\n", screen)
+        self.assertEqual(screen.getvalue(), "It is done.\n")
+
     def test_an_original_piped_in_is_used_for_the_report_and_the_word_diff_too(self):
         page = self.dir / "r.html"
         original = (self.dir / "a.txt").read_text()
