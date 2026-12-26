@@ -218,6 +218,12 @@ class Facts(unittest.TestCase):
         self.assertEqual(kinds("We meet at 3 o’clock.", "We meet at 3:00."), set())
         self.assertIn("time-lost", kinds("We meet at 3 o'clock.", "We meet at 4:00."))
 
+    def test_bc_and_bce_are_the_same_era(self):
+        self.assertEqual(kinds("It was built in 300 BC.", "It was built in 300 BCE."), set())
+        self.assertEqual(kinds("It fell in AD 410.", "It fell in 410 CE."), set())
+        self.assertIn("number-lost", kinds("It was built in 300 BC.", "It was built in 300 AD."))
+        self.assertIn("BBC", facts.extract("The BBC said so in 1990.")["name"])
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

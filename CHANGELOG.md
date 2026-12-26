@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "300 BC" rewritten as "300 BCE", or "AD 410" as "410 CE", was failed as a lost and an added name. BC and BCE now mean the same, and so do AD and CE; 300 BC changed to 300 AD still fails.
 - "3 o'clock" rewritten as "3:00" was failed as a changed number and an added time. "O'clock" after a number now makes it a time.
 - "3.30pm", as British writing has it, rewritten as "3:30pm" was failed. A dot between hour and minutes is now read as a time when am or pm follows. Without am or pm, 3.30 stays a number, since it may be a price.
 - "Room No. 5" rewritten as "room number 5" was failed as a dropped "no". "No." before a number is now read as "number".

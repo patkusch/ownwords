@@ -308,6 +308,11 @@ def extract(text: str) -> dict:
     work = _mask(text, URL_RE, facts["link"], clean=_clean_url)
     work = _mask(work, EMAIL_RE, facts["email"], clean=str.lower)
     work = re.sub(r"(€\s?\d+),(\d{2})(?![\d,])", r"\1.\2", work)   # €3,50 is €3.50; €3,500 is still 3500
+    # 300 BC and 300 BCE are the same year, and a year before Christ is kept apart from AD 300.
+    # The era letters are not names.
+    work = re.sub(r"\b(\d{1,4})\s?(?:BCE|BC|B\.C\.)", lambda m: "-" + m.group(1), work)
+    work = re.sub(r"\b(?:AD|A\.D\.)\s?(\d{1,4})\b|\b(\d{1,4})\s?(?:CE|AD|A\.D\.)(?!\w)",
+                  lambda m: m.group(1) or m.group(2), work)
     work = re.sub(r"\bUS(?=\$\d)", "  ", work)
     # USD 40, 40 USD and USD40 are $40 (and so on for GBP and EUR); "the EUR team" is left alone
     work = re.sub(r"\b(USD|GBP|EUR)\s?(?=\d)", lambda m: CODE_SIGNS[m.group(1)], work)
