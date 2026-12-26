@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "USD 40", "40 GBP" or "EUR40" rewritten with a currency sign ($40, £40, €40) was failed as a changed number and a lost name. The codes USD, GBP and EUR next to an amount now mean the same as the sign.
 - www.example.com and https://www.example.com were taken as two different links. They now match. A change from http to https is still pointed out.
 - "The '90s" and "the 1990s" were taken as two different numbers. They now match, for the '30s to the '90s. The '10s and '20s are left alone, because they could be this century or the last.
 

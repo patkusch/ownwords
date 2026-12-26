@@ -263,6 +263,7 @@ def _clock(found: str) -> str:
     return ":".join([f"{hour:02d}", *(parts[1:] or ["00"])])
 
 
+CODE_SIGNS = {"USD": "$", "GBP": "£", "EUR": "€"}
 MONTH_ABBR = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
@@ -284,7 +285,10 @@ def extract(text: str) -> dict:
     work = _mask(text, URL_RE, facts["link"], clean=_clean_url)
     work = _mask(work, EMAIL_RE, facts["email"], clean=str.lower)
     work = re.sub(r"(€\s?\d+),(\d{2})(?![\d,])", r"\1.\2", work)   # €3,50 is €3.50; €3,500 is still 3500
-    work = re.sub(r"\bUS(?=\$\d)", "  ", work)   # US$40 is $40: "US" here is not a name
+    work = re.sub(r"\bUS(?=\$\d)", "  ", work)
+    # USD 40, 40 USD and USD40 are $40 (and so on for GBP and EUR); "the EUR team" is left alone
+    work = re.sub(r"\b(USD|GBP|EUR)\s?(?=\d)", lambda m: CODE_SIGNS[m.group(1)], work)
+    work = re.sub(r"(?<![\w.,])(\d[\d,]*(?:\.\d+)?)\s?(USD|GBP|EUR)\b", lambda m: CODE_SIGNS[m.group(2)] + m.group(1), work)   # US$40 is $40: "US" here is not a name
     work = ISO_DATE_RE.sub(_iso_in_words, work)   # 2025-03-03 reads as 3 Mar 2025, so either form matches
     work = _mask(work, ISO_DATE_RE, facts["date"])     # what is left is not a real date
     work = _mask(work, SLASH_DATE_RE, facts["date"])

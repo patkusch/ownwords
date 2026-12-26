@@ -169,6 +169,14 @@ class Facts(unittest.TestCase):
         self.assertEqual(kinds("Up between 5 and 10%.", "Up 5% to 10%."), set())
         self.assertEqual(facts.extract("Ages 10-20 and 30%.")["number"], {"10", "20", "30%"})
 
+    def test_currency_codes_match_currency_signs(self):
+        for code, sign in (("USD", "$"), ("GBP", "£"), ("EUR", "€")):
+            self.assertEqual(kinds(f"It cost {code} 40.", f"It cost {sign}40."), set(), code)
+            self.assertEqual(kinds(f"It cost 40 {code}.", f"It cost {sign}40."), set(), code)
+            self.assertEqual(kinds(f"It cost {code}40.", f"It cost {sign}40."), set(), code)
+        self.assertIn("number-lost", kinds("It cost USD 40.", "It cost €40."))
+        self.assertIn("EUR", facts.extract("The EUR team met.")["name"])
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
