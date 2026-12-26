@@ -258,6 +258,11 @@ class Claims(unittest.TestCase):
         text = "It may help some people, but about 40 did not respond."
         self.assertEqual(claims.compare(text, text), [])
 
+    def test_hardly_and_barely_count_as_not(self):
+        self.assertIn("negation-changed", kinds("It hardly rained.", "It rained."))
+        self.assertIn("negation-changed", kinds("Staff barely used it.", "Staff used it."))
+        self.assertNotIn("negation-changed", kinds("It hardly rained.", "It barely rained."))
+
     def test_swapping_one_doubt_word_for_another_is_fine(self):
         self.assertEqual(claims.compare("It might rain.", "It may rain."), [])
 

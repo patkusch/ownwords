@@ -36,7 +36,8 @@ DOWN = ["fall", "falls", "fell", "fallen", "falling", "decrease", "decreases", "
 # Left out on purpose: "better" and "worse" (more delays is worse, so the two axes cross),
 # and "behind", "above", "later" (they mostly mean something else, as in "the reasons behind").
 NEGATION_RE = re.compile(
-    r"\b(?:not|no|never|none|neither|nor|without|cannot|lacks?|lacked|fails? to|failed to)\b"
+    r"\b(?:not|no|never|none|neither|nor|without|cannot|lacks?|lacked|fails? to|failed to"
+    r"|hardly|barely|scarcely)\b"   # "it hardly rained" is nearly "it did not rain"
     r"|n['’]t\b", re.I)
 # "Not just X but Y" is a figure of speech, not a real negation.
 RHETORICAL_RE = re.compile(
