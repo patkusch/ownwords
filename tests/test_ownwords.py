@@ -263,6 +263,13 @@ class Claims(unittest.TestCase):
         self.assertIn("negation-changed", kinds("Staff barely used it.", "Staff used it."))
         self.assertNotIn("negation-changed", kinds("It hardly rained.", "It barely rained."))
 
+    def test_dropping_only_unless_or_except_is_pointed_at(self):
+        self.assertIn("limit-removed", kinds("Only Ana came to the meeting.", "Ana came to the meeting."))
+        self.assertIn("limit-removed", kinds("Staff sign unless they are exempt.", "Staff sign."))
+        self.assertIn("limit-removed", kinds("All staff except Bo signed.", "All staff signed."))
+        self.assertNotIn("limit-removed", kinds("It is not only cheap but quick.", "It is cheap and quick."))
+        self.assertNotIn("limit-removed", kinds("Only Ana came.", "Ana alone came, only her."))
+
     def test_swapping_one_doubt_word_for_another_is_fine(self):
         self.assertEqual(claims.compare("It might rain.", "It may rain."), [])
 

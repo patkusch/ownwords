@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "Only Ana came" rewritten as "Ana came", or a dropped "unless" or "except", passed, though the claim had become wider. It is now pointed at for review (limit-removed). "Not only" is a figure of speech and is not counted.
 - "It hardly rained" rewritten as "it rained" passed. Hardly, barely and scarcely now count as a "not", so dropping one fails; swapping one for another is fine.
 - "Sales doubled" changed to "sales tripled" passed. Doubled, tripled, quadrupled and twofold to tenfold are now numbers, so the change is caught, and "tripled" still matches "threefold" or "3x". "Double room" and "double-check" are not counts.
 - "The twenty-first century" rewritten as "the 21st century" was failed. Ordinals in two words, such as twenty-first and thirty-second, are now read as numbers. "First" and "second" on their own still are not, because "First," opens many sentences and "a second" is also a length of time.

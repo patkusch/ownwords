@@ -156,6 +156,15 @@ def turned_round(before: str, after: str) -> list[str]:
     return list(dict.fromkeys(out))
 
 
+# Words that narrow a claim: "only Ana came" and "staff sign unless exempt" say less than
+# "Ana came" and "staff sign". "Not only" is a figure of speech, so it is not counted.
+LIMIT_RE = re.compile(r"(?<!\bnot )(?<!\bif )\b(?:only|unless|except|excluding|apart from|solely)\b", re.I)
+
+
+def _limits(text: str) -> int:
+    return len(LIMIT_RE.findall(text))
+
+
 def compare(before: str, after: str) -> list[dict]:
     findings = []
     doubt_a, doubt_b = _count(before, DOUBT), _count(after, DOUBT)
@@ -177,6 +186,10 @@ def compare(before: str, after: str) -> list[dict]:
         findings.append({"level": "fail" if doubt_dropped else "review",
                          "kind": "certainty-added",
                          "detail": ", ".join(_gained(sure_a, sure_b))})
+    limits_a, limits_b = _limits(before), _limits(after)
+    if limits_b < limits_a:
+        findings.append({"level": "review", "kind": "limit-removed",
+                         "detail": f"{limits_a} before, {limits_b} after"})
     for detail in turned_round(before, after):
         findings.append({"level": "review", "kind": "direction-changed", "detail": detail})
     neg_a, neg_b = _negations(before), _negations(after)

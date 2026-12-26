@@ -35,6 +35,7 @@ PLAIN = {
     "roughly-removed": "A word such as \"about\" or \"at least\" was removed, so a figure is now exact",
     "how-often-removed": "A word such as \"some\" or \"often\" was removed",
     "certainty-added": "A word of certainty was added",
+    "limit-removed": "A word such as \"only\", \"unless\" or \"except\" was removed, so the claim is now wider",
     "negation-changed": "The number of \"not\" words changed, so a meaning may have flipped",
     "text-grew": "The text got more than a fifth longer",
     "text-gone": "The rewrite is empty",
