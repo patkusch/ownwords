@@ -292,6 +292,13 @@ class Facts(unittest.TestCase):
         self.assertIn("number-lost", kinds("Sales fell in 2019-20.", "Sales fell from 2019 to 2021."))
         self.assertEqual(facts.extract("Ages 10-20 and 2019-15.")["number"], {"10", "20", "2019", "15"})
 
+    def test_1_5k_with_a_decimal_is_thousands(self):
+        self.assertEqual(kinds("About 1.5k fans came.", "About 1,500 fans came."), set())
+        self.assertEqual(kinds("About 2.5K fans came.", "About 2,500 fans came."), set())
+        self.assertIn("number-lost", kinds("About 1.5k fans came.", "About 1,600 fans came."))
+        # a whole number with k and no currency sign may be a run: still read as it is
+        self.assertEqual(facts.extract("A 5k run.")["number"], {"5"})
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

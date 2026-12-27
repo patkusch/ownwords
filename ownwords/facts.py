@@ -174,7 +174,8 @@ def _numbers(text: str) -> tuple[set, bool]:
         if match.group("neg"):
             value = -value
         short = (match.group("short") or "").lower()
-        if short and match.group("cur"):
+        # after a currency sign, or "1.5k" with a decimal (a 1.5k run is rare; a 5k run is not)
+        if short and (match.group("cur") or (short == "k" and "." in match.group("num") and not match.group("sp"))):
             value *= {"k": 1000, "m": 10**6, "bn": 10**9, "tn": 10**12}[short]
         scale = (match.group("scale") or "").lower()
         if scale:

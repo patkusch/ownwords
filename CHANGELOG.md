@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "1.5k fans" rewritten as "1,500 fans" was failed as a changed number. A number with a decimal point and k after it is now read as thousands. A whole number with k and no currency sign ("a 5k run") is still read as it is.
 - "2019-20" rewritten as "2019 to 2020" was failed, because the 20 was read as twenty. A year followed by the next year in two digits (2019-20, 1998–99, 2019/20) is now read as both full years.
 - "5 km" changed to "5 mi", or "5 ml" to "5 l", passed, because "mi" and "l" were not known as units. They now are, so the change is pointed at, and "5 mi" still matches "5 miles".
 - Dropping "approx.", "c.", "circa", "~", "or so" or "some" in front of a number ("~50 staff" to "50 staff") passed, though a rough number had become an exact one. It now fails like a dropped "about".
