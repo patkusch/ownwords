@@ -247,6 +247,15 @@ class Facts(unittest.TestCase):
         self.assertIn("number-lost", kinds("Prices rose 3,5%.", "Prices rose 3.6%."))
         self.assertEqual(facts.extract("It hit 1,500% growth.")["number"], {"1500%"})
 
+    def test_short_day_names_are_days(self):
+        self.assertEqual(kinds("We meet on Mon 3 March.", "We meet on Monday 3 March."), set())
+        self.assertEqual(facts.extract("Shut on Tue, Thurs and Sat this month.")["date"],
+                         {"tuesday", "thursday", "saturday"})
+        self.assertIn("date-lost", kinds("We meet on Mon 3 March.", "We meet on Tuesday 3 March."))
+        self.assertEqual(kinds("Open Mon to Fri.", "Open Monday to Friday."), set())
+        for words in ("The sun was out.", "Sat on it, she smiled.", "Sun Microsystems paid.", "Mon Dieu, said Ana."):
+            self.assertEqual(facts.extract(words)["date"], set(), words)
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

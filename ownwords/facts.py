@@ -77,6 +77,16 @@ MAY_RE = re.compile(
     r"|(?:\bMay\s+\d)|(?:\d(?:st|nd|rd|th)?\s+May\b)"
 )
 DAY_RE = re.compile(r"\b(" + "|".join(DAYS) + r")\b", re.I)
+# Mon, Tue, Thurs ... with a capital: "the sun" and "sat down" are not days
+SHORT_DAYS = {"Mon": "monday", "Tue": "tuesday", "Tues": "tuesday", "Wed": "wednesday", "Thu": "thursday",
+              "Thur": "thursday", "Thurs": "thursday", "Fri": "friday", "Sat": "saturday", "Sun": "sunday"}
+# Only beside a date or in a list ("Mon 3 March", "on Tue", "Mon to Fri", "Tue, Thu"), so
+# "Sat on it" and "Sun Microsystems" stay words.
+_SD = "(?:" + "|".join(sorted(SHORT_DAYS, key=len, reverse=True)) + ")"
+SHORT_DAY_RE = re.compile(
+    r"(?:(?<=\bon )|(?<=\bevery )|(?<=\bfrom )|(?<=\buntil )|(?<=\bto )|(?<=\band )|(?<=, )|(?<=– )|(?<=- ))"
+    r"\b(" + _SD + r")\b\.?"
+    r"|\b(" + _SD + r")\b\.?(?=\s*\d|,|\s+(?:to|and|or)\b|\s?[-–]\s?" + _SD + r")")
 TOKEN_RE = re.compile(r"[A-Za-z][A-Za-z0-9'’-]*")
 SENTENCE_END = set(".!?:")
 UNIT_NAMES = {"percent": "%", "per cent": "%", "pct": "%", "%": "%", "dollars": "$",
@@ -337,6 +347,9 @@ def extract(text: str) -> dict:
             facts["date"].add(MONTHS[word.lower()])
     if MAY_RE.search(work):
         facts["date"].add("may")
+    for match in SHORT_DAY_RE.finditer(work):
+        facts["date"].add(SHORT_DAYS[match.group(1) or match.group(2)])
+    work = SHORT_DAY_RE.sub(lambda m: " " * len(m.group(0)), work)   # so "Mon" is not also a name
     for match in DAY_RE.finditer(work):
         if match.group(1)[0].isupper():
             facts["date"].add(match.group(1).lower())

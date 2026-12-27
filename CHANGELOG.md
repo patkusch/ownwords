@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "Mon 3 March" rewritten as "Monday 3 March" was failed as a lost name and an added day. Short day names (Mon, Tue, Thurs, Sat ...) are now days when they sit beside a date or in a list: "Mon 3 March", "on Tue", "Mon to Fri". "Sat on it" and "Sun Microsystems" are left alone.
 - "3,5%", as most of Europe writes it, rewritten as "3.5%" was failed. A comma followed by one or two digits and a per cent sign is now read as a decimal point; "1,500%" is still fifteen hundred per cent.
 - "$3 bn" with a space, or "$1tn", rewritten as "$3 billion" or "$1 trillion" was failed as a changed number. After a currency sign, k, m, bn and now tn are read with or without a space.
 
