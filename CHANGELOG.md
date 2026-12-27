@@ -2,7 +2,9 @@
 
 What changed, newest first.
 
-## Not yet released
+## [0.1.5](https://github.com/patkusch/ownwords/releases/tag/v0.1.5) (2026-12-27)
+
+Twelve fixes: fewer false alarms from the signs of machine drafting, and the fact check reads ordinals, money ranges, short forms and percent spellings as the same facts.
 
 - "Great question, said the teacher" was scored as a sure chatbot leftover. "Great question" in quotation marks or followed by "said", "asked" and the like is now left alone.
 - "40 percent" rewritten as "40 per cent" or "40%" was flagged as new wording. The three spellings now count as one word.
