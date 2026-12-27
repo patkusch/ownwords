@@ -268,6 +268,13 @@ class Facts(unittest.TestCase):
         self.assertIn("number-lost", kinds("Profit rose in FY2024.", "Profit rose in FY2025."))
         self.assertEqual(kinds("Profit rose in FY24.", "Profit rose in FY24."), set())
 
+    def test_quotations_in_guillemets_and_german_quotes(self):
+        self.assertIn("quote-lost", kinds("Elle a dit «nous viendrons demain».", "Elle a dit «nous viendrons»."))
+        self.assertIn("quote-lost", kinds("Er sagte „wir kommen morgen“.", "Er sagte „wir kommen“."))
+        self.assertIn("quote-lost", kinds("Er sagte »wir kommen morgen«.", "Er sagte »wir kommen«."))
+        self.assertEqual(kinds("She said « we will ship soon ».", "She said \"we will ship soon\"."), set())
+        self.assertEqual(facts.extract("She said “we will” and “we can”.")["quote"], {"we will", "we can"})
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- A quotation in guillemets («comme ça», »so«) or German quotation marks („so“) was not checked, so changing its words passed. It is now checked like one in English quotation marks, and the same words in different marks still match.
 - "Over 50 staff" changed to "under 50 staff", "more than" to "less than", or "at least" to "at most", passed, because each side still had one word of the same kind. These are now pointed at for review, like "rose" turned into "fell".
 - "Nobody came" changed to "everybody came", or "nothing changed" to "everything changed", passed. Nobody, nothing and nowhere now count as a "not". "Nothing short of" and "nothing less than" are figures of speech and are not counted.
 - "FY2024" rewritten as "fiscal year 2024" was failed as a lost name. "FY" before a four-digit year now just marks the year, so the year itself is checked; FY2024 changed to FY2025 fails.

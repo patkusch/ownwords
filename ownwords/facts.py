@@ -40,7 +40,8 @@ BRACKET_CITE_RE = re.compile(r"\[\d+(?:\s*[,–-]\s*\d+)*\]")
 AUTHOR_CITE_RE = re.compile(
     r"\(([A-Z][A-Za-z'’-]+(?:\s+et al\.?|\s+(?:and|&)\s+[A-Z][A-Za-z'’-]+)?),?\s+(\d{4}[a-z]?)\)"
 )
-QUOTE_RE = re.compile(r"[\"“]([^\"“”\n]{2,400})[\"”]")
+# "like this", “like this”, «comme ça», »so« and „so“ (German closes with “)
+QUOTE_RE = re.compile(r"[\"“«»„]([^\"“”«»„\n]{2,400})[\"”»«“]")
 # 'like this' or ‘like this’. An opening mark never follows a letter (Ana's, the teams' work),
 # and an apostrophe inside a word (don't) does not end the quotation.
 SINGLE_QUOTE_RE = re.compile(r"(?<![\w'’])['‘](?=\w)((?:[^'‘’\"“”\n]|(?<=\w)['’](?=\w)){2,400}?)['’](?!\w)")
