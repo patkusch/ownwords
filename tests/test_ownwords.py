@@ -256,6 +256,12 @@ class Facts(unittest.TestCase):
         for words in ("The sun was out.", "Sat on it, she smiled.", "Sun Microsystems paid.", "Mon Dieu, said Ana."):
             self.assertEqual(facts.extract(words)["date"], set(), words)
 
+    def test_q3_is_the_third_quarter(self):
+        self.assertEqual(kinds("Sales rose in Q3 2024.", "Sales rose in the third quarter of 2024."), set())
+        self.assertEqual(kinds("Sales rose in Q3 2024.", "Sales rose in the 3rd quarter of 2024."), set())
+        self.assertIn("date-lost", kinds("Sales rose in Q3 2024.", "Sales rose in Q4 2024."))
+        self.assertIn("date-lost", kinds("Sales rose in Q3 2024.", "Sales rose in the fourth quarter of 2024."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

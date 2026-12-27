@@ -298,6 +298,7 @@ def _clock(found: str) -> str:
 ORDINAL_UNITS = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7,
                  "eighth": 8, "ninth": 9}
 TIMES = {"doubl": 2, "tripl": 3, "quadrupl": 4, "two": 2, "three": 3, "four": 4, "five": 5, "ten": 10}
+QUARTER_WORDS = {"first": 1, "second": 2, "third": 3, "fourth": 4}
 CODE_SIGNS = {"USD": "$", "GBP": "£", "EUR": "€"}
 MONTH_ABBR = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
@@ -347,6 +348,13 @@ def extract(text: str) -> dict:
             facts["date"].add(MONTHS[word.lower()])
     if MAY_RE.search(work):
         facts["date"].add("may")
+    # Q3, "the third quarter" and "the 3rd quarter" are one fact: quarter 3
+    def quarter(match: re.Match) -> str:
+        n = match.group(1) or match.group(2) or str(QUARTER_WORDS[match.group(3).lower()])
+        facts["date"].add(f"q{n}")
+        return " " * len(match.group(0))
+    work = re.sub(r"\bQ([1-4])\b|\b([1-4])(?:st|nd|rd|th)\s+quarter\b|\b(first|second|third|fourth)\s+quarter\b",
+                  quarter, work, flags=re.I)
     for match in SHORT_DAY_RE.finditer(work):
         facts["date"].add(SHORT_DAYS[match.group(1) or match.group(2)])
     work = SHORT_DAY_RE.sub(lambda m: " " * len(m.group(0)), work)   # so "Mon" is not also a name
