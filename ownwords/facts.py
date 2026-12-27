@@ -36,7 +36,7 @@ SLASH_DATE_RE = re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b")
 TIME_RE = re.compile(r"\b\d{1,2}:\d{2}(?::\d{2})?(?:\s?[ap]\.?m\.?)?"
                      r"|\b\d{1,2}\.\d{2}\s?[ap]\.?m\.?(?![A-Za-z])"   # 3.30pm: a dot is a time only with am or pm
                      r"|\b\d{1,2}\s?[ap]\.?m\.?(?![A-Za-z])", re.I)
-BRACKET_CITE_RE = re.compile(r"\[\d+(?:\s*[,–-]\s*\d+)*\]")
+BRACKET_CITE_RE = re.compile(r"\[\d+(?:\s*[,–—-]\s*\d+)*\]")
 AUTHOR_CITE_RE = re.compile(
     r"\(([A-Z][A-Za-z'’-]+(?:\s+et al\.?|\s+(?:and|&)\s+[A-Z][A-Za-z'’-]+)?),?\s+(\d{4}[a-z]?)\)"
 )
@@ -340,7 +340,7 @@ def extract(text: str) -> dict:
     work = _mask(work, TIME_RE, facts["time"], clean=_clock)
     for match in re.finditer(r"\b(noon|midday|midnight)\b", work, re.I):   # noon is 12:00, midnight 00:00
         facts["time"].add("00:00" if match.group(1).lower() == "midnight" else "12:00")
-    work = _mask(work, BRACKET_CITE_RE, facts["citation"], clean=lambda s: re.sub(r"\s", "", s))
+    work = _mask(work, BRACKET_CITE_RE, facts["citation"], clean=lambda s: re.sub(r"[–—]", "-", re.sub(r"\s", "", s)))   # [3–5] is [3-5]
     for match in AUTHOR_CITE_RE.finditer(work):
         facts["citation"].add(f"({' '.join(match.group(1).split())} {match.group(2)})".replace("et al.", "et al"))
     for match in MONTH_RE.finditer(work):

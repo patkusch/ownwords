@@ -275,6 +275,11 @@ class Facts(unittest.TestCase):
         self.assertEqual(kinds("She said « we will ship soon ».", "She said \"we will ship soon\"."), set())
         self.assertEqual(facts.extract("She said “we will” and “we can”.")["quote"], {"we will", "we can"})
 
+    def test_a_citation_range_with_any_dash_matches(self):
+        self.assertEqual(kinds("As shown [3-5].", "As shown [3–5]."), set())
+        self.assertEqual(kinds("As shown [3—5].", "As shown [3-5]."), set())
+        self.assertIn("citation-lost", kinds("As shown [3-5].", "As shown [3-6]."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
