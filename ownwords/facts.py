@@ -152,6 +152,8 @@ def _numbers(text: str) -> tuple[set, bool]:
     text = re.sub(r"\b(\w+)\s+hundred(?:\s+and)?\s+(?:(" + "|".join(TENS) + r")[\s-](" + "|".join(UNITS)
                   + r")|(\w+))\b(?!\s+(?:thousand|million|billion))", hundreds, text, flags=re.I)
     # "5-10%" and "5 to 10 percent" are 5% and 10%: the sign belongs to both ends of the range.
+    # "$5-10" and "$5 to 10" are $5 and $10: the sign belongs to both ends of the range.
+    text = re.sub(r"([$€£])(\d+(?:\.\d+)?(?:k|m|bn)?)\s?(?:[-–]|to)\s?(?=\d)", r"\1\2 to \1", text, flags=re.I)
     # "And" makes a range only after "between": "20 and 30%" are two numbers.
     pct_next = r"(?=\d+(?:\.\d+)?\s?(?:%|percent\b|per cent\b|pct\b))"
     text = re.sub(r"(?<![\d.])(\d+(?:\.\d+)?)\s?(?:[-–]|to)\s?" + pct_next, r"\1% to ", text, flags=re.I)

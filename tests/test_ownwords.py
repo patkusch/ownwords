@@ -307,6 +307,13 @@ class Facts(unittest.TestCase):
         self.assertIn("number-lost", kinds("It was 20°C in the shade.", "It was 20°F in the shade."))
         self.assertIn("number-lost", kinds("It was 20°C in the shade.", "It was 25°C in the shade."))
 
+    def test_a_money_range_shares_its_currency_sign(self):
+        self.assertEqual(kinds("Tickets cost $5-10.", "Tickets cost $5 to $10."), set())
+        self.assertEqual(kinds("Tickets cost £5–10 each.", "Tickets cost £5 to £10 each."), set())
+        self.assertEqual(kinds("Salaries of $5k-10k.", "Salaries of $5,000 to $10,000."), set())
+        self.assertIn("number-lost", kinds("Tickets cost $5-10.", "Tickets cost $5 to $12."))
+        self.assertEqual(facts.extract("It cost $5 for 10 days.")["number"], {"5$", "10"})
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

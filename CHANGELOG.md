@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "Tickets cost $5-10" rewritten as "$5 to $10" was failed, because the 10 had no dollar sign. In a money range, the currency sign now belongs to both ends.
 - "Tue, Thurs and Sat" rewritten as "Tuesday, Thursday and Saturday" was pointed at as new wording. The new-wording check now knows common short forms (day and month names, dept, govt, approx, info, admin, mgmt) as the same words spelled out.
 
 ## [0.1.4](https://github.com/patkusch/ownwords/releases/tag/v0.1.4) (2026-12-27)
