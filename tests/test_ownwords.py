@@ -395,6 +395,13 @@ class Direction(unittest.TestCase):
         self.assertIn("direction-changed", kinds("The bus always stops here.", "The bus sometimes stops here."))
         self.assertNotIn("direction-changed", kinds("All staff left the site.", "Every member of staff left the site."))
 
+    def test_more_than_turned_into_less_than_is_pointed_at(self):
+        self.assertIn("direction-changed", kinds("Over 50 staff came to the meeting.", "Under 50 staff came to the meeting."))
+        self.assertIn("direction-changed", kinds("More than 50 staff came.", "Less than 50 staff came."))
+        self.assertIn("direction-changed", kinds("At least 50 staff came.", "At most 50 staff came."))
+        self.assertNotIn("direction-changed", kinds("Over 50 staff came.", "More than 50 staff came."))
+        self.assertNotIn("direction-changed", kinds("We walked over the bridge.", "We walked across the bridge."))
+
     def test_higher_turned_into_lower_is_pointed_at(self):
         self.assertIn("direction-changed", kinds("The tide was higher at the harbour.", "The tide was lower at the harbour."))
         self.assertNotIn("direction-changed", kinds("The tide was higher at the harbour.", "At the harbour the tide stood higher."))

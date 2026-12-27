@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "Over 50 staff" changed to "under 50 staff", "more than" to "less than", or "at least" to "at most", passed, because each side still had one word of the same kind. These are now pointed at for review, like "rose" turned into "fell".
 - "Nobody came" changed to "everybody came", or "nothing changed" to "everything changed", passed. Nobody, nothing and nowhere now count as a "not". "Nothing short of" and "nothing less than" are figures of speech and are not counted.
 - "FY2024" rewritten as "fiscal year 2024" was failed as a lost name. "FY" before a four-digit year now just marks the year, so the year itself is checked; FY2024 changed to FY2025 fails.
 - "Q3 2024" rewritten as "the third quarter of 2024" was failed as a lost number and a lost name. Q1 to Q4, "the third quarter" and "the 3rd quarter" are now the same quarter of the year, and Q3 changed to Q4 fails. "A quarter of staff" is still a fraction.
