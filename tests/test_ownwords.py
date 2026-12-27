@@ -497,6 +497,14 @@ class Direction(unittest.TestCase):
 
 
 class Tells(unittest.TestCase):
+    def test_an_editors_note_in_brackets_is_not_a_placeholder(self):
+        found = lambda t: [f["id"] for f in tells.score(t)["found"]]
+        for fair in ("[Name withheld] said so.", "The [Date of birth unknown] entry.", "Your [sic] letter came."):
+            self.assertNotIn("chatbot-leftover", found(fair), fair)
+        for leftover in ("Dear [Name],", "Best, [Your Name]", "Visit [Company Name] today.", "Signed on [Date].",
+                         "[Insert link here]", "See [Link to the report].", "Best, [Your Name/Department]"):
+            self.assertIn("chatbot-leftover", found(leftover), leftover)
+
     def test_of_course_i_know_him_is_not_a_chatbot_leftover(self):
         found = lambda t: [f["id"] for f in tells.score(t)["found"]]
         for fair in ("Of course, I know him.", "Absolutely, I agree.", "Sure, I said, fine.", "Certainly, I went."):

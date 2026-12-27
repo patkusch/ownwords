@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- An editor's note in brackets, such as "[Name withheld]", was scored as a template placeholder left in by a chatbot. A placeholder now has to look like one: [Name], [Your Name/Department], [Insert link here].
 - "Of course, I know him" and "Absolutely, I agree" were scored as chatbot leftovers. That sign now needs the helper'\''s next words ("Sure, I can help", "Certainly! Here is"), not any "I".
 - "Here is the post office" or "Here is the email address for the school" was scored as a chatbot leftover. That sign now needs the colon a chatbot puts before its draft ("Here's a polished version of your post:"). The AI samples score the same as before.
 - "I hope this helps my brother with his homework" was scored as a chatbot leftover. "I hope this helps" now counts only as a sign-off, when the sentence ends there.

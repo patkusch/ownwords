@@ -23,7 +23,7 @@
         "\\bWould you like me to\\b",
         "\\b(?:Okay|Ok|Sure|Certainly|Absolutely),? here(?:'s|’s| is)\\b",
         "\\bHere(?:'s|’s| is) (?:a|an|the|your) [^.\\n:]{0,40}?\\b(?:draft|version|post|email|summary|description|paragraph)\\b(?:(?!\\.\\s)[^\\n:]){0,160}:",
-        "\\[(?:Insert|Link to|Mention|Your|Add|Company|Name|Date)\\b[^\\]\\n]{0,60}\\]"
+        "\\[(?:Insert|Link to|Mention|Add)\\b[^\\]\\n]{0,60}\\]|\\[(?:Your|Company|Name|Date)(?:[ /](?:(?-i:[A-Z])[A-Za-z]*|name|company|date|title|email|phone|number|address|role|position|website|link|here)){0,4}\\]"
       ]
     },
     {
