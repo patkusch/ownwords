@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "5 km" changed to "5 mi", or "5 ml" to "5 l", passed, because "mi" and "l" were not known as units. They now are, so the change is pointed at, and "5 mi" still matches "5 miles".
 - Dropping "approx.", "c.", "circa", "~", "or so" or "some" in front of a number ("~50 staff" to "50 staff") passed, though a rough number had become an exact one. It now fails like a dropped "about".
 - A social handle changed by a letter (@patkusch to @patkush) passed. An @handle is now checked like a name. Email addresses and "@ 5pm" are not taken for handles.
 - A citation range written with a long dash, [3–5], against the same range with a hyphen, [3-5], was failed as a changed citation. Any dash between the numbers now means the same.

@@ -1037,6 +1037,12 @@ class Moved(unittest.TestCase):
         self.assertEqual([(f["kind"], f["detail"]) for f in result["review"]],
                          [("unit-changed", "12 weeks before, 12 months after")])
 
+    def test_mi_and_l_are_units(self):
+        self.assertIn("unit-changed", kinds("The farm is 5 km away.", "The farm is 5 mi away."))
+        self.assertIn("unit-changed", kinds("Add 5 ml of oil.", "Add 5 l of oil."))
+        self.assertIn("unit-changed", kinds("Add 2 L of water.", "Add 2 ml of water."))
+        self.assertEqual(kinds("The farm is 5 mi away.", "The farm is 5 miles away."), set())
+
     def test_the_same_unit_written_another_way_is_left_alone(self):
         self.assertEqual(kinds("The 12-week pilot covered 40 km of road.",
                                "The pilot ran for 12 weeks and covered 40 kilometres of road."), set())

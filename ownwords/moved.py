@@ -176,9 +176,9 @@ def speakers_changed(before: str, after: str) -> list[str]:
 # Words that say what a number measures. Each line is one kind of measure.
 _UNIT_LINES = """
 second seconds sec secs | minute minutes min mins | hour hours hr hrs | day days | week weeks | month months | year years yr yrs | decade decades
-mm millimetre millimetres millimeter millimeters | cm centimetre centimetres centimeter centimeters | metre metres meter meters | km kilometre kilometres kilometer kilometers | mile miles | foot feet ft | inch inches | yard yards
+mm millimetre millimetres millimeter millimeters | cm centimetre centimetres centimeter centimeters | metre metres meter meters | km kilometre kilometres kilometer kilometers | mile miles mi | foot feet ft | inch inches | yard yards
 mg milligram milligrams | gram grams | kg kilogram kilograms kilo kilos | tonne tonnes ton tons | lb lbs | ounce ounces oz
-ml millilitre millilitres milliliter milliliters | litre litres liter liters | gallon gallons | pint pints
+ml millilitre millilitres milliliter milliliters | litre litres liter liters l | gallon gallons | pint pints
 """
 UNITS = {word: names.split()[0] for line in _UNIT_LINES.strip().splitlines()
          for names in line.split("|") for word in names.split()}
