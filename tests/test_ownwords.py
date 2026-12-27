@@ -322,6 +322,11 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.extract("A third of staff left.")["number"], {"1/3"})
         self.assertEqual(facts.extract("Third, we left.")["number"], set())
 
+    def test_per_cent_and_the_percent_sign_are_not_new_wording(self):
+        for before, after in (("It is 40 percent.", "It is 40 per cent."), ("It is 40%.", "It is 40 percent."),
+                              ("It is 40 per cent.", "It is 40%.")):
+            self.assertEqual(check(before, after)["verdict"], "pass", after)
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

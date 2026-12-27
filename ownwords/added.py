@@ -56,6 +56,7 @@ def _stem(word: str) -> str:
 
 
 def _content(text: str) -> list[str]:
+    text = re.sub(r"%|\bper\s+cent\b|\bpct\b", " percent", text, flags=re.I)   # one word, three spellings
     return [_stem(w) for w in WORD_RE.findall(text) if w.lower().strip("'’") not in SMALL and _stem(w) not in SMALL]
 
 
