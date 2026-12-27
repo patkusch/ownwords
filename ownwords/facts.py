@@ -137,6 +137,16 @@ def _numbers(text: str) -> tuple[set, bool]:
     # "twenty-first" is 21st. A one-word ordinal is still not read: "First," opens sentences and "a second" is time.
     text = re.sub(r"\b(" + "|".join(TENS) + r")[\s-](" + "|".join(ORDINAL_UNITS) + r")\b",
                   lambda m: f"{NUMBER_WORDS[m.group(1).lower()] + ORDINAL_UNITS[m.group(2).lower()]}th", text, flags=re.I)
+    # "third" to "twelfth" alone are 3rd to 12th: "finished third" and "finished 3rd" are the same.
+    # "First" and "second" stay words, "a third" or "two fifths" is a part, read below.
+    def one_ordinal(match: re.Match) -> str:
+        before = text[max(0, match.start() - 6):match.start()].lower().split()
+        if before and before[-1] in COUNTS:
+            return match.group(0)
+        if text[match.end():match.end() + 1] == "," and re.search(r"(?:^|[.!?:\n])\s*$", text[:match.start()]):
+            return match.group(0)   # "Third, we left" counts steps of a list, not a place
+        return f"{LONE_ORDINALS[match.group(1).lower()]}th"
+    text = re.sub(r"\b(" + "|".join(LONE_ORDINALS) + r")\b(?![\s-]+quarter)", one_ordinal, text, flags=re.I)
     # "doubled", "tripled" and "threefold" are 2 and 3, as "3x" already reads as 3. "Double room" is not a count.
     text = re.sub(r"\b(doubl|tripl|quadrupl)(?:ed|es|ing)\b|\b(two|three|four|five|ten)fold\b",
                   lambda m: str(TIMES[(m.group(1) or m.group(2)).lower()]), text, flags=re.I)
@@ -307,6 +317,8 @@ def _clock(found: str) -> str:
 
 ORDINAL_UNITS = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7,
                  "eighth": 8, "ninth": 9}
+LONE_ORDINALS = {"third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9,
+                 "tenth": 10, "eleventh": 11, "twelfth": 12}
 TIMES = {"doubl": 2, "tripl": 3, "quadrupl": 4, "two": 2, "three": 3, "four": 4, "five": 5, "ten": 10}
 QUARTER_WORDS = {"first": 1, "second": 2, "third": 3, "fourth": 4}
 CODE_SIGNS = {"USD": "$", "GBP": "£", "EUR": "€"}

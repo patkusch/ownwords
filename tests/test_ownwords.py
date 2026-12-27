@@ -35,8 +35,8 @@ class Facts(unittest.TestCase):
         self.assertIn("number-lost", kinds("A quarter of sales.", "A fifth of sales."))
         self.assertEqual(facts.extract("Two thirds agreed and half left; a quarter stayed.")["number"],
                          {"2/3", "1/2", "1/4"})
-        # a third place or a fifth attempt is not a fraction
-        self.assertEqual(facts.extract("She came third on her fifth try.")["number"], set())
+        # a third place or a fifth attempt is not a fraction: it is 3rd and 5th
+        self.assertEqual(facts.extract("She came third on her fifth try.")["number"], {"3", "5"})
 
     def test_money_shorthand_matches_the_number_written_out(self):
         for before, after in (("Budget of £10k.", "Budget of £10,000."), ("It raised $2m.", "It raised $2 million."),
@@ -313,6 +313,14 @@ class Facts(unittest.TestCase):
         self.assertEqual(kinds("Salaries of $5k-10k.", "Salaries of $5,000 to $10,000."), set())
         self.assertIn("number-lost", kinds("Tickets cost $5-10.", "Tickets cost $5 to $12."))
         self.assertEqual(facts.extract("It cost $5 for 10 days.")["number"], {"5$", "10"})
+
+    def test_ordinal_word_alone_is_a_number(self):
+        self.assertEqual(facts.extract("He finished third.")["number"], {"3"})
+        self.assertFalse(check("He finished third.", "He finished 3rd.")["fail"])
+        kinds = {f["kind"] for f in check("He finished third.", "He finished fourth.")["fail"]}
+        self.assertIn("number-lost", kinds)
+        self.assertEqual(facts.extract("A third of staff left.")["number"], {"1/3"})
+        self.assertEqual(facts.extract("Third, we left.")["number"], set())
 
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
