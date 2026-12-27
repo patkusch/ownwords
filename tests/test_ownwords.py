@@ -234,6 +234,13 @@ class Facts(unittest.TestCase):
         self.assertEqual(kinds("We had zero errors.", "We had 0 errors."), set())
         self.assertIn("number-lost", kinds("We had zero errors.", "We had 2 errors."))
 
+    def test_bn_with_a_space_and_tn_are_read(self):
+        self.assertEqual(kinds("It raised $3 bn.", "It raised $3 billion."), set())
+        self.assertEqual(kinds("A $1tn debt.", "A $1 trillion debt."), set())
+        self.assertEqual(kinds("A £2 m grant.", "A £2 million grant."), set())
+        self.assertIn("number-lost", kinds("It raised $3 bn.", "It raised $3 m."))
+        self.assertEqual(facts.extract("A 3 m wall.")["number"], {"3"})
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

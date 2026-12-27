@@ -48,7 +48,7 @@ NUMBER_RE = re.compile(
     r"(?:(?<![\w.%])(?P<neg>[-−])(?=[$€£]?\d))?"   # a minus, not the dash in 10-20, 5%-10% or COVID-19
     r"(?P<cur>[$€£])?\s?(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{1,3}(?:[\u00a0\u2009\u202f]\d{3})+(?![\d,])|\d+(?:\.\d+)?)"
     r"(?P<ord>st|nd|rd|th)?"
-    r"(?:(?P<short>k|m|bn)(?![A-Za-z]))?"   # £10k, $2m, €3bn: read only after a currency sign
+    r"(?:(?P<sp>\s?)(?P<short>k|m|bn|tn)(?![A-Za-z]))?"   # £10k, $2 m, €3bn, $1tn: read only after a currency sign
     r"(?:\s?(?P<scale>hundred|thousand|million|billion|trillion)\b)?"
     r"(?:\s?(?P<unit>%|percent\b|per cent\b|pct\b|dollars\b|euros\b|pounds\b))?",
     re.I,
@@ -158,7 +158,7 @@ def _numbers(text: str) -> tuple[set, bool]:
             value = -value
         short = (match.group("short") or "").lower()
         if short and match.group("cur"):
-            value *= {"k": 1000, "m": 10**6, "bn": 10**9}[short]
+            value *= {"k": 1000, "m": 10**6, "bn": 10**9, "tn": 10**12}[short]
         scale = (match.group("scale") or "").lower()
         if scale:
             value *= SCALES[scale]

@@ -2,6 +2,10 @@
 
 What changed, newest first.
 
+## Not yet released
+
+- "$3 bn" with a space, or "$1tn", rewritten as "$3 billion" or "$1 trillion" was failed as a changed number. After a currency sign, k, m, bn and now tn are read with or without a space.
+
 ## [0.1.3](https://github.com/patkusch/ownwords/releases/tag/v0.1.3) (2026-12-26)
 
 Twenty fixes: the fact check reads more ways of writing the same fact, catches a few more real changes, and four command options refuse values that made no sense.
