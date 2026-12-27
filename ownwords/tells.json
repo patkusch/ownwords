@@ -123,7 +123,7 @@
       "patterns": [
         "\\bdespite (?:these|its|their|the) (?:challenges|setbacks|obstacles)\\b",
         "\\bfuture (?:outlook|prospects)\\b",
-        "(?m)^\\s*(?:In conclusion|In summary|To sum up|Ultimately|Overall),",
+        "(?m)^\\s*(?:In conclusion|In summary|To sum up|Ultimately|Overall),(?![\\s\\S]*\\n[ \\t]*\\n\\s*\\S)",
         "\\bcontinues to (?:evolve|thrive|inspire|shape)\\b",
         "\\bthe (?:future|journey) (?:looks|is|remains) (?:bright|promising|just beginning)\\b"
       ]

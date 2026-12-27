@@ -497,6 +497,12 @@ class Direction(unittest.TestCase):
 
 
 class Tells(unittest.TestCase):
+    def test_overall_counts_as_a_stock_ending_only_in_the_last_paragraph(self):
+        found = lambda t: [f["id"] for f in tells.score(t)["found"]]
+        self.assertNotIn("stock-ending", found("Overall, sales rose 5%.\n\nCosts fell in the north.\n\nStaff numbers held."))
+        self.assertIn("stock-ending", found("Costs fell in the north.\n\nIn conclusion, it was a good year."))
+        self.assertIn("stock-ending", found("Costs fell.\n\nOverall, it was a good year.\n"))
+
     def test_a_cited_claim_is_not_an_unnamed_source(self):
         found = lambda t: [f["id"] for f in tells.score(t)["found"]]
         for cited in ("Studies show the drug works (Smith 2020).", "Research shows it helps [3].",

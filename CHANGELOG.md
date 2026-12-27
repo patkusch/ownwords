@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- A paragraph that opens with "Overall," or "Ultimately," was scored as a stock ending wherever it stood. Those openers now count only in the last paragraph, where a stock ending sits.
 - "Studies show the drug works (Smith 2020)" was scored as an unnamed source, though the citation names it. The unnamed-source sign no longer counts when the same sentence carries a citation such as [3] or (Smith 2020).
 - An editor's note in brackets, such as "[Name withheld]", was scored as a template placeholder left in by a chatbot. A placeholder now has to look like one: [Name], [Your Name/Department], [Insert link here].
 - "Of course, I know him" and "Absolutely, I agree" were scored as chatbot leftovers. That sign now needs the helper'\''s next words ("Sure, I can help", "Certainly! Here is"), not any "I".
