@@ -14,7 +14,8 @@ DOUBT = ["may", "might", "could", "possibly", "perhaps", "potentially", "likely"
          "indicated", "preliminary", "arguably", "reportedly", "allegedly"]
 ROUGHLY = ["approximately", "roughly", "nearly", "almost", "up to", "at least",
            "at most", "estimated", "an estimated", "more than", "less than",
-           "fewer than", "over", "under", "about", "around"]
+           "fewer than", "over", "under", "about", "around",
+           "approx", "c.", "circa", "~", "or so", "some (before a number)"]
 OFTEN = ["some", "most", "many", "few", "several", "often", "usually",
          "sometimes", "generally", "typically", "tends to", "tend to", "largely",
          "mainly", "mostly", "partly", "in part", "rarely", "occasionally"]
@@ -57,6 +58,15 @@ def _count(text: str, words: list[str]) -> dict:
         elif word in ("over", "under", "about", "around"):
             hits = sum(1 for m in re.finditer(rf"\b{word}\b", text, re.I)
                        if NUMBER_NEXT.match(text, m.end()))
+        elif word in ("approx", "c.", "circa"):
+            # "approx. 50", "c. 1850" and "circa 50": only right before a number
+            hits = len(re.findall(rf"(?<!\w){re.escape(word)}\.?\s?(?=[$€£]?\d)", text, re.I))
+        elif word == "~":
+            hits = len(re.findall(r"~\s?(?=[$€£]?\d)", text))
+        elif word == "or so":
+            hits = len(re.findall(r"\d[\d,.]*%?\s+(?:\w+\s+)?or so\b", text, re.I))
+        elif word == "some (before a number)":
+            hits = len(re.findall(r"\bsome\s+(?=[$€£]?\d)", text, re.I))
         elif word == "most":
             # "The most significant" is a comparison, not a count.
             hits = len(re.findall(r"(?<!\bthe )\bmost\b", text, re.I))

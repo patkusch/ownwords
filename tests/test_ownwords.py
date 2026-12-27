@@ -362,6 +362,13 @@ class Claims(unittest.TestCase):
         self.assertNotIn("negation-changed", kinds("Nobody came.", "No one came."))
         self.assertNotIn("negation-changed", kinds("The result was nothing short of amazing.", "The result was amazing."))
 
+    def test_dropping_approx_c_tilde_or_or_so_is_caught(self):
+        for before in ("Approx. 50 staff came.", "c. 50 staff came.", "~50 staff came.", "50 or so staff came.",
+                       "Circa 50 staff came.", "Some 50 staff came."):
+            self.assertIn("roughly-removed", kinds(before, "50 staff came."), before)
+        self.assertEqual(kinds("~50 staff came.", "About 50 staff came."), set())
+        self.assertEqual(kinds("Some staff came.", "Some staff came early."), set())
+
     def test_swapping_one_doubt_word_for_another_is_fine(self):
         self.assertEqual(claims.compare("It might rain.", "It may rain."), [])
 
