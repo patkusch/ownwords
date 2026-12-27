@@ -9,6 +9,8 @@ from pathlib import Path
 from .claims import words as count_words
 
 DATA = Path(__file__).with_name("tells.json")
+# The rest of the sentence holds a citation: [3], (Smith 2020), (Lee et al., 2019).
+CITED_RE = re.compile(r"[^.!?\n]*?(?:\[\d+(?:[,–-]\s*\d+)*\]|\([A-Z][^()\n]{0,60}?\d{4}[a-z]?\))")
 
 
 def load() -> dict:
@@ -52,6 +54,8 @@ def score(text: str, today: datetime.date | None = None) -> dict:
         else:
             for pattern in tell["patterns"]:
                 for match in re.finditer(pattern, text, re.I):
+                    if tell.get("unless_cited") and CITED_RE.match(text, match.end()):
+                        continue   # "studies show it works (Smith 2020)" names its source
                     hits.append({"line": _line(text, match.start()),
                                  "text": _excerpt(text, match.start(), match.end())})
             if len(hits) < tell.get("min_hits", 1):

@@ -81,6 +81,7 @@
     },
     {
       "id": "vague-source",
+      "unless_cited": true,
       "label": "Unnamed sources",
       "why": "Crediting a claim to nobody in particular.",
       "evidence": "catalogue",

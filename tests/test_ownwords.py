@@ -497,6 +497,14 @@ class Direction(unittest.TestCase):
 
 
 class Tells(unittest.TestCase):
+    def test_a_cited_claim_is_not_an_unnamed_source(self):
+        found = lambda t: [f["id"] for f in tells.score(t)["found"]]
+        for cited in ("Studies show the drug works (Smith 2020).", "Research shows it helps [3].",
+                      "Experts say it is safe (Lee et al., 2019)."):
+            self.assertNotIn("vague-source", found(cited), cited)
+        self.assertIn("vague-source", found("Studies show the drug works. Smith (2020) agreed later."))
+        self.assertIn("vague-source", found("Experts say it is safe."))
+
     def test_an_editors_note_in_brackets_is_not_a_placeholder(self):
         found = lambda t: [f["id"] for f in tells.score(t)["found"]]
         for fair in ("[Name withheld] said so.", "The [Date of birth unknown] entry.", "Your [sic] letter came."):
