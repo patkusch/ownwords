@@ -299,6 +299,14 @@ class Facts(unittest.TestCase):
         # a whole number with k and no currency sign may be a run: still read as it is
         self.assertEqual(facts.extract("A 5k run.")["number"], {"5"})
 
+    def test_a_temperature_written_out_matches(self):
+        for after in ("It was 20 degrees Celsius in the shade at noon.", "It was 20℃ in the shade at noon.",
+                      "It was 20 degrees C in the shade at noon."):
+            self.assertEqual(kinds("It was 20°C in the shade at noon.", after), set(), after)
+        self.assertEqual(kinds("It was 70°F in the shade.", "It was 70 degrees Fahrenheit in the shade."), set())
+        self.assertIn("number-lost", kinds("It was 20°C in the shade.", "It was 20°F in the shade."))
+        self.assertIn("number-lost", kinds("It was 20°C in the shade.", "It was 25°C in the shade."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

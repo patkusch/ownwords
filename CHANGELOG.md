@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "20°C" rewritten as "20 degrees Celsius", or written with the ℃ sign, was failed as a lost name. A temperature is now one fact with its scale, however it is written, and 20°C changed to 20°F still fails. Angles (90 degrees, 360°) are left as plain numbers.
 - "1.5k fans" rewritten as "1,500 fans" was failed as a changed number. A number with a decimal point and k after it is now read as thousands. A whole number with k and no currency sign ("a 5k run") is still read as it is.
 - "2019-20" rewritten as "2019 to 2020" was failed, because the 20 was read as twenty. A year followed by the next year in two digits (2019-20, 1998–99, 2019/20) is now read as both full years.
 - "5 km" changed to "5 mi", or "5 ml" to "5 l", passed, because "mi" and "l" were not known as units. They now are, so the change is pointed at, and "5 mi" still matches "5 miles".
