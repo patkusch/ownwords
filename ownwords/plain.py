@@ -85,7 +85,9 @@ def reading_grade(words: list[str], sentences: int) -> float:
 def measure(text: str) -> dict:
     prose = _prose(text)
     words = re.findall(r"[A-Za-z][A-Za-z'’-]*", prose)
-    sentences = [s for s in SENTENCE_RE.split(prose) if len(re.findall(r"[A-Za-z]+", s)) >= 3]
+    # A sentence has three words or more, or ends with . ! or ?: "Bo left." counts, a heading does not.
+    sentences = [s for s in SENTENCE_RE.split(prose)
+                 if len(re.findall(r"[A-Za-z]+", s)) >= 3 or (re.search(r"[A-Za-z]", s) and s.strip().endswith((".", "!", "?")))]
     lengths = [len(re.findall(r"[A-Za-z][A-Za-z'’-]*", s)) for s in sentences]
     heavy = []
     for phrase, simple in HEAVY.items():
@@ -101,7 +103,7 @@ def measure(text: str) -> dict:
     total = max(len(words), 1)
     return {
         "words": len(words),
-        "words_per_sentence": round(len(words) / max(len(sentences), 1), 1),
+        "words_per_sentence": round(sum(lengths) / max(len(sentences), 1), 1),   # words in headings are not in a sentence
         "longest_sentence": max(lengths, default=0),
         "reading_grade": reading_grade(words, len(sentences)),
         "sentences_over_30_words": sum(1 for n in lengths if n > LONG_SENTENCE),

@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- Words per sentence counted the words of very short sentences but not the sentences, so "Ana came to the big town today. Bo left." was 9 words per sentence instead of 4.5. Short sentences that end with a full stop now count; headings still do not.
 - "Tickets cost $5-10" rewritten as "$5 to $10" was failed, because the 10 had no dollar sign. In a money range, the currency sign now belongs to both ends.
 - "Tue, Thurs and Sat" rewritten as "Tuesday, Thursday and Saturday" was pointed at as new wording. The new-wording check now knows common short forms (day and month names, dept, govt, approx, info, admin, mgmt) as the same words spelled out.
 

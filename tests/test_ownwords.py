@@ -533,6 +533,13 @@ class Tells(unittest.TestCase):
 
 
 class Plain(unittest.TestCase):
+    def test_words_per_sentence_counts_short_sentences_too(self):
+        from ownwords import plain
+        self.assertEqual(plain.measure("Ana came to the big town today. Bo left.")["words_per_sentence"], 4.5)
+        self.assertEqual(plain.measure("Ana came. Bo left.")["words_per_sentence"], 2.0)
+        self.assertEqual(plain.measure("Ana came. Bo left.")["longest_sentence"], 2)
+        self.assertEqual(plain.measure("")["words_per_sentence"], 0.0)
+
     HEAVY = ("In order to facilitate the implementation of the new system, the team conducted an "
              "analysis of the requirements prior to the commencement of work.")
     LIGHT = "The team studied what the new system needed before they started work."
