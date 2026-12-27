@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "Great question, said the teacher" was scored as a sure chatbot leftover. "Great question" in quotation marks or followed by "said", "asked" and the like is now left alone.
 - "40 percent" rewritten as "40 per cent" or "40%" was flagged as new wording. The three spellings now count as one word.
 - "He finished third" changed to "He finished fourth" passed, because one-word ordinals were not read. "Third" to "twelfth" now read as 3rd to 12th. "A third" is still a part, and "Third," at the start of a list step is left alone.
 - A paragraph that opens with "Overall," or "Ultimately," was scored as a stock ending wherever it stood. Those openers now count only in the last paragraph, where a stock ending sits.

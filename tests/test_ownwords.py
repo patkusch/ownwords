@@ -510,6 +510,11 @@ class Direction(unittest.TestCase):
 
 
 class Tells(unittest.TestCase):
+    def test_great_question_in_reported_speech_is_not_a_chatbot_leftover(self):
+        for line in ("Great question, said the teacher.", "\"Great question,\" she said.", "“Great question!” he replied."):
+            self.assertNotIn("chatbot-leftover", {f["id"] for f in tells.score(line)["found"]}, line)
+        self.assertIn("chatbot-leftover", {f["id"] for f in tells.score("Great question! The answer is 4.")["found"]})
+
     def test_overall_counts_as_a_stock_ending_only_in_the_last_paragraph(self):
         found = lambda t: [f["id"] for f in tells.score(t)["found"]]
         self.assertNotIn("stock-ending", found("Overall, sales rose 5%.\n\nCosts fell in the north.\n\nStaff numbers held."))
