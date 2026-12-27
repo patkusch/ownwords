@@ -337,6 +337,13 @@ class Claims(unittest.TestCase):
         self.assertEqual(kinds("See no.12 for this.", "See number 12 for this."), set())
         self.assertIn("negation-changed", kinds("No. It is not free.", "It is free."))
 
+    def test_nobody_and_nothing_count_as_not(self):
+        self.assertIn("negation-changed", kinds("Nobody came to the meeting.", "Everybody came to the meeting."))
+        self.assertIn("negation-changed", kinds("Nothing changed after the vote.", "Everything changed after the vote."))
+        self.assertIn("negation-changed", kinds("It was found nowhere else.", "It was found elsewhere."))
+        self.assertNotIn("negation-changed", kinds("Nobody came.", "No one came."))
+        self.assertNotIn("negation-changed", kinds("The result was nothing short of amazing.", "The result was amazing."))
+
     def test_swapping_one_doubt_word_for_another_is_fine(self):
         self.assertEqual(claims.compare("It might rain.", "It may rain."), [])
 

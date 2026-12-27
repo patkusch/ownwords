@@ -37,13 +37,13 @@ DOWN = ["fall", "falls", "fell", "fallen", "falling", "decrease", "decreases", "
 # and "behind", "above", "later" (they mostly mean something else, as in "the reasons behind").
 NEGATION_RE = re.compile(
     r"\b(?:not|no(?!\.\s?\d)|never|none|neither|nor|without|cannot|lacks?|lacked|fails? to|failed to"
-    r"|hardly|barely|scarcely)\b"   # "it hardly rained" is nearly "it did not rain"
+    r"|hardly|barely|scarcely|nobody|nothing|nowhere)\b"   # "it hardly rained" is nearly "it did not rain"
     r"|n['’]t\b", re.I)
 # "Not just X but Y" is a figure of speech, not a real negation.
 RHETORICAL_RE = re.compile(
     r"\b(?:not|n['’]t)\s+(?:just|only|merely|simply|solely)\b|\bno longer just\b"
     r"|\b(?:do not|don['’]t)\s+(?:hesitate|miss|forget)\b|\bwithout further ado\b|\bno doubt\b"
-    r"|\blook no further\b", re.I)
+    r"|\blook no further\b|\bnothing (?:short of|less than)\b", re.I)
 SENTENCE_RE = re.compile(r"[^.!?\n]+[.!?]+|[^.!?\n]+$", re.M)
 NUMBER_NEXT = re.compile(r"\s+(?:[$€£]?\d|a\s|an\s|one\b|two\b|three\b|half\b)", re.I)
 
