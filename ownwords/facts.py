@@ -126,6 +126,12 @@ def _clean_quote(quote: str) -> str:
 
 def _numbers(text: str) -> tuple[set, bool]:
     found = set()
+    def year_range(match: re.Match) -> str:   # 2019-20 is 2019 to 2020; 2019-15 is not a range of years
+        first, last = match.group(1), match.group(3)
+        if int(last) != (int(first[2:]) + 1) % 100:
+            return match.group(0)
+        return f"{first}{match.group(2)}{first[:2]}{last}" if last != "00" else f"{first}{match.group(2)}{int(first[:2]) + 1}00"
+    text = re.sub(r"\b((?:19|20)\d{2})([-–/])(\d{2})\b(?![-–/]\d)", year_range, text)
     # "minus 5" is -5, but "10 minus 3" is a sum
     text = re.sub(r"(?<![\d%])(?<!\d )\bminus\s+(?=\d)", "-", text, flags=re.I)
     # "twenty-first" is 21st. A one-word ordinal is still not read: "First," opens sentences and "a second" is time.

@@ -286,6 +286,12 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.extract("Mail ana@example.com today.")["name"], set())
         self.assertEqual(facts.extract("Meet @ 5pm.")["name"], set())
 
+    def test_a_short_year_range_is_two_years(self):
+        self.assertEqual(kinds("Sales fell in 2019-20.", "Sales fell from 2019 to 2020."), set())
+        self.assertEqual(kinds("The 1998–99 season.", "The 1998 to 1999 season."), set())
+        self.assertIn("number-lost", kinds("Sales fell in 2019-20.", "Sales fell from 2019 to 2021."))
+        self.assertEqual(facts.extract("Ages 10-20 and 2019-15.")["number"], {"10", "20", "2019", "15"})
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
