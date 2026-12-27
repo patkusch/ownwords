@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- A social handle changed by a letter (@patkusch to @patkush) passed. An @handle is now checked like a name. Email addresses and "@ 5pm" are not taken for handles.
 - A citation range written with a long dash, [3–5], against the same range with a hyphen, [3-5], was failed as a changed citation. Any dash between the numbers now means the same.
 - A quotation in guillemets («comme ça», »so«) or German quotation marks („so“) was not checked, so changing its words passed. It is now checked like one in English quotation marks, and the same words in different marks still match.
 - "Over 50 staff" changed to "under 50 staff", "more than" to "less than", or "at least" to "at most", passed, because each side still had one word of the same kind. These are now pointed at for review, like "rose" turned into "fell".

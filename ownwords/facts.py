@@ -367,8 +367,10 @@ def extract(text: str) -> dict:
     work = re.sub(r"(?<=[A-Za-z])(\s+(?:Inc|Ltd|Limited|LLC|plc|PLC|Corp|GmbH)\b\.?)",
                   lambda m: " " * len(m.group(1)), work)
     facts["number"], has_one = _numbers(work)
+    handles = set(re.findall(r"(?<![\w.@])@[A-Za-z0-9_]{2,30}\b", work))   # @patkusch; emails are already masked
     names, words, lower_seen = _names(work)
-    facts["name"] = names
+    facts["name"] = names | handles
+    words = words | {h.lower() for h in handles}
     facts["_words"] = words
     facts["_lower"] = lower_seen
     facts["_has_one"] = has_one

@@ -280,6 +280,12 @@ class Facts(unittest.TestCase):
         self.assertEqual(kinds("As shown [3—5].", "As shown [3-5]."), set())
         self.assertIn("citation-lost", kinds("As shown [3-5].", "As shown [3-6]."))
 
+    def test_an_at_handle_is_a_name(self):
+        self.assertIn("name-lost", kinds("Ask @patkusch for help.", "Ask @patkush for help."))
+        self.assertEqual(kinds("Ask @patkusch for help.", "For help, ask @patkusch."), set())
+        self.assertEqual(facts.extract("Mail ana@example.com today.")["name"], set())
+        self.assertEqual(facts.extract("Meet @ 5pm.")["name"], set())
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
