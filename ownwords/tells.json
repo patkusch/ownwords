@@ -14,7 +14,7 @@
       "patterns": [
         "\\bI hope this (?:helps(?=\\s*(?:[.!]|$))|email finds you well)\\b",
         "\\bas an AI(?: language model| assistant)?\\b",
-        "\\b(?:Certainly|Absolutely|Of course|Sure)[!,] (?:here|I)\\b",
+        "\\b(?:Certainly|Absolutely|Of course|Sure)[!,] (?:here|I(?:'d|'ll|’d|’ll| can| could| would| will| have)\\b)",
         "\\bGreat question\\b",
         "\\blet me know if you(?:'d| would) like\\b",
         "\\bHere(?:'s| is) (?:a|an|the|your) (?:revised|rewritten|polished|updated|draft|breakdown|overview|summary)\\b",

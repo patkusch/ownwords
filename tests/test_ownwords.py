@@ -497,6 +497,14 @@ class Direction(unittest.TestCase):
 
 
 class Tells(unittest.TestCase):
+    def test_of_course_i_know_him_is_not_a_chatbot_leftover(self):
+        found = lambda t: [f["id"] for f in tells.score(t)["found"]]
+        for fair in ("Of course, I know him.", "Absolutely, I agree.", "Sure, I said, fine.", "Certainly, I went."):
+            self.assertNotIn("chatbot-leftover", found(fair), fair)
+        for leftover in ("Certainly! Here is the plan.", "Sure, I can help with that.", "Absolutely, I'd be happy to help.",
+                         "Of course! I will rewrite it."):
+            self.assertIn("chatbot-leftover", found(leftover), leftover)
+
     def test_here_is_the_post_office_is_not_a_chatbot_leftover(self):
         found = lambda t: [f["id"] for f in tells.score(t)["found"]]
         for fair in ("Here is the post office, on the left.", "Here is the email address for the school office.",
