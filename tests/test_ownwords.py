@@ -241,6 +241,12 @@ class Facts(unittest.TestCase):
         self.assertIn("number-lost", kinds("It raised $3 bn.", "It raised $3 m."))
         self.assertEqual(facts.extract("A 3 m wall.")["number"], {"3"})
 
+    def test_a_decimal_comma_before_a_per_cent_sign(self):
+        self.assertEqual(kinds("Prices rose 3,5%.", "Prices rose 3.5%."), set())
+        self.assertEqual(kinds("Prices rose 12,25 %.", "Prices rose 12.25%."), set())
+        self.assertIn("number-lost", kinds("Prices rose 3,5%.", "Prices rose 3.6%."))
+        self.assertEqual(facts.extract("It hit 1,500% growth.")["number"], {"1500%"})
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

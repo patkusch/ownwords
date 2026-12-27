@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "3,5%", as most of Europe writes it, rewritten as "3.5%" was failed. A comma followed by one or two digits and a per cent sign is now read as a decimal point; "1,500%" is still fifteen hundred per cent.
 - "$3 bn" with a space, or "$1tn", rewritten as "$3 billion" or "$1 trillion" was failed as a changed number. After a currency sign, k, m, bn and now tn are read with or without a space.
 
 ## [0.1.3](https://github.com/patkusch/ownwords/releases/tag/v0.1.3) (2026-12-26)

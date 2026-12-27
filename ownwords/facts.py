@@ -309,7 +309,8 @@ def extract(text: str) -> dict:
             facts["quote"].add(quote)
     work = _mask(text, URL_RE, facts["link"], clean=_clean_url)
     work = _mask(work, EMAIL_RE, facts["email"], clean=str.lower)
-    work = re.sub(r"(€\s?\d+),(\d{2})(?![\d,])", r"\1.\2", work)   # €3,50 is €3.50; €3,500 is still 3500
+    work = re.sub(r"(€\s?\d+),(\d{2})(?![\d,])", r"\1.\2", work)
+    work = re.sub(r"(?<![\d,.])(\d+),(\d{1,2})(?=\s?%)", r"\1.\2", work)   # 3,5% is 3.5%; 1,500% is still 1500   # €3,50 is €3.50; €3,500 is still 3500
     # 300 BC and 300 BCE are the same year, and a year before Christ is kept apart from AD 300.
     # The era letters are not names.
     work = re.sub(r"\b(\d{1,4})\s?(?:BCE|BC|B\.C\.)", lambda m: "-" + m.group(1), work)
