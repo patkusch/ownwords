@@ -2,7 +2,9 @@
 
 What changed, newest first.
 
-## Not yet released
+## [0.1.4](https://github.com/patkusch/ownwords/releases/tag/v0.1.4) (2026-12-27)
+
+Fifteen fixes to the fact check: more ways of writing the same fact are read as the same, and a few more real changes are caught.
 
 - "20°C" rewritten as "20 degrees Celsius", or written with the ℃ sign, was failed as a lost name. A temperature is now one fact with its scale, however it is written, and 20°C changed to 20°F still fails. Angles (90 degrees, 360°) are left as plain numbers.
 - "1.5k fans" rewritten as "1,500 fans" was failed as a changed number. A number with a decimal point and k after it is now read as thousands. A whole number with k and no currency sign ("a 5k run") is still read as it is.
