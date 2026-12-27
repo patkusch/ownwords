@@ -2,6 +2,10 @@
 
 What changed, newest first.
 
+## Not yet released
+
+- "Tue, Thurs and Sat" rewritten as "Tuesday, Thursday and Saturday" was pointed at as new wording. The new-wording check now knows common short forms (day and month names, dept, govt, approx, info, admin, mgmt) as the same words spelled out.
+
 ## [0.1.4](https://github.com/patkusch/ownwords/releases/tag/v0.1.4) (2026-12-27)
 
 Fifteen fixes to the fact check: more ways of writing the same fact are read as the same, and a few more real changes are caught.

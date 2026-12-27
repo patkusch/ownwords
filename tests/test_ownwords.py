@@ -1161,6 +1161,15 @@ class Versions(unittest.TestCase):
 
 
 class Added(unittest.TestCase):
+    def test_a_short_form_and_the_full_word_are_the_same_word(self):
+        from ownwords import added
+        before = "The office is shut on Tue, Thurs and Sat this month."
+        after = "The office is shut on Tuesday, Thursday and Saturday this month."
+        self.assertEqual(added.new_text(before, after), [])
+        self.assertEqual(added.new_text("The finance dept and the govt paid in Sept.",
+                                        "The finance department and the government paid in September."), [])
+        self.assertTrue(added.new_text("The office is shut on Tue.", "The office is shut on Tue. Staff enjoyed the long free weekend."))
+
     BEFORE = ("The pilot ran across 12 clinics. In order to facilitate this, the team utilized a scheduling tool. "
               "Wait times may have fallen by 15%.")
 

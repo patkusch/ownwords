@@ -37,8 +37,18 @@ CLAUSE_RE = re.compile(r"[,;:]\s+|\s+[—–-]\s+")
 WORD_RE = re.compile(r"[A-Za-z][A-Za-z'’-]*")
 
 
+# Short forms a rewrite often spells out: "Thurs" and "Thursday" are the same word.
+SHORT_FORMS = {"mon": "monday", "tue": "tuesday", "tues": "tuesday", "wed": "wednesday", "thu": "thursday",
+               "thur": "thursday", "thurs": "thursday", "fri": "friday", "sat": "saturday", "sun": "sunday",
+               "jan": "january", "feb": "february", "mar": "march", "apr": "april", "jun": "june", "jul": "july",
+               "aug": "august", "sep": "september", "sept": "september", "oct": "october", "nov": "november",
+               "dec": "december", "dept": "department", "govt": "government", "approx": "approximately",
+               "info": "information", "admin": "administration", "mgmt": "management"}
+
+
 def _stem(word: str) -> str:
     word = re.sub(r"['’](s|d|ll|ve|re|t|m)$", "", word.lower()).strip("'’-")
+    word = SHORT_FORMS.get(word, word)
     for ending in ("ies", "ing", "ed", "es", "ly", "s"):
         if word.endswith(ending) and len(word) - len(ending) >= 3:
             return word[: -len(ending)]
