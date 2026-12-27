@@ -262,6 +262,12 @@ class Facts(unittest.TestCase):
         self.assertIn("date-lost", kinds("Sales rose in Q3 2024.", "Sales rose in Q4 2024."))
         self.assertIn("date-lost", kinds("Sales rose in Q3 2024.", "Sales rose in the fourth quarter of 2024."))
 
+    def test_fy2024_is_fiscal_year_2024(self):
+        self.assertEqual(kinds("Profit rose in FY2024.", "Profit rose in fiscal year 2024."), set())
+        self.assertEqual(kinds("Profit rose in FY 2024.", "Profit rose in the 2024 financial year."), set())
+        self.assertIn("number-lost", kinds("Profit rose in FY2024.", "Profit rose in FY2025."))
+        self.assertEqual(kinds("Profit rose in FY24.", "Profit rose in FY24."), set())
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
