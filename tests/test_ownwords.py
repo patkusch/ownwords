@@ -497,6 +497,14 @@ class Direction(unittest.TestCase):
 
 
 class Tells(unittest.TestCase):
+    def test_i_hope_this_helps_counts_only_as_a_sign_off(self):
+        found = lambda t: [f["id"] for f in tells.score(t)["found"]]
+        self.assertIn("chatbot-leftover", found("Here is the plan. I hope this helps!"))
+        self.assertIn("chatbot-leftover", found("I hope this helps."))
+        self.assertIn("chatbot-leftover", found("I hope this email finds you well. The report is attached."))
+        self.assertNotIn("chatbot-leftover", found("I hope this helps my brother with his homework."))
+        self.assertNotIn("chatbot-leftover", found("I hope this helps the town recover."))
+
     def test_clean_text_scores_zero(self):
         self.assertEqual(tells.score("The boiler broke on Monday. We fixed it on Friday.")["points"], 0)
 
