@@ -147,6 +147,15 @@ def _numbers(text: str) -> tuple[set, bool]:
             return match.group(0)   # "Third, we left" counts steps of a list, not a place
         return f"{LONE_ORDINALS[match.group(1).lower()]}th"
     text = re.sub(r"\b(" + "|".join(LONE_ORDINALS) + r")\b(?![\s-]+quarter)", one_ordinal, text, flags=re.I)
+    # "50 cents" is $0.50 and "50 pence" is £0.50
+    def small(word: str) -> int:   # 50, "fifty" or "fifty-five"
+        if word.isdigit():
+            return int(word)
+        parts = re.split(r"[\s-]+", word.lower())
+        return sum(NUMBER_WORDS.get(p, UNITS.get(p, 0)) for p in parts)
+    words = "|".join(sorted([w for w in NUMBER_WORDS if w not in ("dozen", "twice", "thrice")] + list(UNITS), key=len, reverse=True))
+    text = re.sub(rf"(?<![\d.,])(\d{{1,2}}|(?:{'|'.join(TENS)})[\s-](?:{'|'.join(UNITS)})|\b(?:{words}))\s?(cents?\b|¢|pence\b)",
+                  lambda m: ("£" if m.group(2).lower() == "pence" else "$") + f"0.{small(m.group(1)):02d}", text, flags=re.I)
     # "two and a half" is 2.5 and "two dozen" is 24, not a half and a 2, or 12 and a 2
     count = r"\b(\d{1,3}|" + "|".join(CLOCK_HOURS) + r")"
     as_int = lambda x: int(x) if x.isdigit() else CLOCK_HOURS.index(x.lower()) + 1

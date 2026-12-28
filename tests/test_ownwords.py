@@ -375,6 +375,12 @@ class Facts(unittest.TestCase):
         self.assertEqual(check("It weighs 2 pounds.", "It weighs 2 lb.")["verdict"], "pass")
         self.assertIn("number-added", kinds("It weighs 2 lbs.", "It weighs 3 pounds."))
 
+    def test_cents_and_pence_are_money(self):
+        for before, after in (("It costs $0.50.", "It costs 50 cents."), ("It costs 50 cents.", "It costs fifty cents."),
+                              ("It costs £0.20.", "It costs twenty pence.")):
+            self.assertEqual(check(before, after)["verdict"], "pass", after)
+        self.assertIn("number-added", kinds("It costs 50 cents.", "It costs 60 cents."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
