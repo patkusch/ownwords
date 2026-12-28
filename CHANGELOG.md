@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "It weighs 2 lbs" rewritten as "2 pounds" was failed, because "pounds" was read as money. When the other text writes the same number with lb or lbs, the two now match.
 - "It took 2.5 hours" rewritten as "two and a half hours", and "24 staff" as "2 dozen staff", were failed. "Two and a half" now reads as 2.5, "two dozen" as 24 and "half a dozen" as 6.
 - "Temperatures hit 40C" rewritten as "40°C" was failed for a lost number and a lost name "C". A number with C or F right after it now reads as a temperature.
 - "The drug is effective" rewritten as "The drug is ineffective" passed. A word that one text writes with "un-", "non-", "in-" or "im-" and the other without now fails as an opposite word. "Unclear" rewritten as "not clear", and "inefficient" as "less efficient", still pass.

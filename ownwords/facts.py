@@ -464,6 +464,14 @@ def compare(before: str, after: str) -> list[dict]:
             if kind == "number" and item == "1" and a["_has_one"]:
                 continue
             findings.append({"level": "fail", "kind": f"{kind}-added", "detail": item})
+    # "2 lbs" and "2 pounds" are one weight: "pounds" is read as money, but here the other text says lbs.
+    texts = {"lost": before, "added": after}
+    for one, other in (("lost", "added"), ("added", "lost")):
+        for plain in [f for f in findings if f["kind"] == f"number-{one}" and re.fullmatch(r"\d+(?:\.\d+)?", f["detail"])]:
+            money = {"level": "fail", "kind": f"number-{other}", "detail": plain["detail"] + "£"}
+            if money in findings and re.search(rf"(?<![\d.]){re.escape(plain['detail'])}\s?lbs?\b", texts[one], re.I):
+                findings.remove(plain)
+                findings.remove(money)
     # "Half" is 50%, "a third" is 33%: a part written as a share is the same number.
     for one, other in (("lost", "added"), ("added", "lost")):
         parts = [f for f in findings if f["kind"] == f"number-{one}" and re.fullmatch(r"\d+/\d+", f["detail"])]

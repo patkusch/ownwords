@@ -370,6 +370,11 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.extract("Half a dozen came.")["number"], {"6"})
         self.assertEqual(facts.extract("It raised 2 and a half million.")["number"], {"2500000"})
 
+    def test_lbs_and_pounds_are_the_same_weight(self):
+        self.assertEqual(check("It weighs 2 lbs.", "It weighs 2 pounds.")["verdict"], "pass")
+        self.assertEqual(check("It weighs 2 pounds.", "It weighs 2 lb.")["verdict"], "pass")
+        self.assertIn("number-added", kinds("It weighs 2 lbs.", "It weighs 3 pounds."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
