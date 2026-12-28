@@ -37,6 +37,7 @@ PLAIN = {
     "certainty-added": "A word of certainty was added",
     "limit-removed": "A word such as \"only\", \"unless\" or \"except\" was removed, so the claim is now wider",
     "negation-changed": "The number of \"not\" words changed, so a meaning may have flipped",
+    "opposite-word": "A word became its opposite, such as safe and unsafe",
     "text-grew": "The text got more than a fifth longer",
     "text-gone": "The rewrite is empty",
     "text-halved": "More than half the words are gone",

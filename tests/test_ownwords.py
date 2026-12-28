@@ -353,6 +353,12 @@ class Facts(unittest.TestCase):
         self.assertIn("direction-changed", kinds("Prices have gone up.", "Prices have fallen."))
         self.assertEqual(check("Costs went up.", "Costs rose.")["verdict"], "pass")
 
+    def test_a_word_turned_into_its_opposite_with_un_or_in_fails(self):
+        self.assertIn("opposite-word", kinds("The drug is effective.", "The drug is ineffective."))
+        self.assertIn("opposite-word", kinds("It is unsafe for staff.", "It is safe for staff."))
+        self.assertEqual(check("The plan is unclear.", "The plan is not clear.")["verdict"], "pass")
+        self.assertEqual(check("Please inform staff.", "Please fill in the form.")["fail"], [])
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

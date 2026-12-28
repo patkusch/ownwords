@@ -178,6 +178,30 @@ def _limits(text: str) -> int:
     return len(LIMIT_RE.findall(text))
 
 
+# "Unsafe" and "safe", "ineffective" and "effective" say opposite things. "In-" and "im-" make an opposite
+# only on words shaped like adjectives, so "inform" is not "form" turned round.
+PREFIX_RE = re.compile(r"^(?:un|non-?)(?P<a>[a-z]{4,})$"
+                       r"|^(?:in|im|il|ir)(?P<b>[a-z]{3,}(?:ible|able|ive|ent|ant|al|ate|ete|ect|ure|ise|ure|ic|ar))$")
+
+
+def opposites(before: str, after: str) -> list[str]:
+    """Words one text writes with "un-" or "in-" and the other writes without."""
+    texts = {"before": before, "after": after}
+    a = {w.lower() for w in re.findall(r"[A-Za-z][a-z-]+", before)}
+    b = {w.lower() for w in re.findall(r"[A-Za-z][a-z-]+", after)}
+    out = []
+    for one, other, side, label in ((a, b, "after", "{w} before, {root} after"), (b, a, "before", "{root} before, {w} after")):
+        for w in sorted(one - other):
+            match = PREFIX_RE.match(w)
+            root = match and (match.group("a") or match.group("b"))
+            if not (root and root in other and root not in one):
+                continue
+            if re.search(rf"\bless\s+(?:and\s+less\s+)?{root}\b", texts[side], re.I):
+                continue   # "less efficient" is near enough "inefficient"
+            out.append(label.format(w=w, root=root))
+    return out
+
+
 def compare(before: str, after: str) -> list[dict]:
     findings = []
     doubt_a, doubt_b = _count(before, DOUBT), _count(after, DOUBT)
@@ -206,6 +230,13 @@ def compare(before: str, after: str) -> list[dict]:
     for detail in turned_round(before, after):
         findings.append({"level": "review", "kind": "direction-changed", "detail": detail})
     neg_a, neg_b = _negations(before), _negations(after)
+    # "unclear" rewritten as "not clear" keeps the meaning: the "un-" and the "not" are one negation each.
+    turned = opposites(before, after)
+    lost_prefix = sum(1 for d in turned if PREFIX_RE.match(d.split()[0]))
+    if neg_a + lost_prefix == neg_b + len(turned) - lost_prefix:
+        turned, neg_b = [], neg_a
+    for detail in turned:
+        findings.append({"level": "fail", "kind": "opposite-word", "detail": detail})
     if neg_a != neg_b:
         findings.append({"level": "fail", "kind": "negation-changed",
                          "detail": f"{neg_a} before, {neg_b} after"})
