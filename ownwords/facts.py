@@ -413,7 +413,7 @@ def extract(text: str) -> dict:
     # "Acme Inc." and "Acme Limited" are Acme: the ending is not a second name
     work = re.sub(r"(?<=[A-Za-z])(\s+(?:Inc|Ltd|Limited|LLC|plc|PLC|Corp|GmbH)\b\.?)",
                   lambda m: " " * len(m.group(1)), work)
-    # 20°C, 20 °C, 20℃, "20 degrees Celsius" and "20 degrees C" are one fact: 20°C
+    # 20°C, 20 °C, 20℃, 20C, "20 degrees Celsius" and "20 degrees C" are one fact: 20°C
     def temperature(match: re.Match) -> str:
         scale = "F" if (match.group(3) or "").upper().startswith("F") or match.group(2) == "℉" else "C"
         temps.add(f"{match.group(1)}°{scale}")
@@ -421,6 +421,10 @@ def extract(text: str) -> dict:
     temps: set = set()
     work = re.sub(r"(-?\d+(?:\.\d+)?)\s?(?:°\s?|degrees?\s+|(℃|℉))(?:(Celsius|centigrade|Fahrenheit|C|F)\b)?",
                   lambda m: temperature(m) if (m.group(2) or m.group(3)) else m.group(0), work)
+    def bare_temperature(match: re.Match) -> str:   # 40C, written with no degree sign, is 40°C
+        temps.add(f"{match.group(1)}°{match.group(2)}")
+        return " " * len(match.group(0))
+    work = re.sub(r"(?<![\w.,-])(-?\d{1,3}(?:\.\d+)?)([CF])\b(?!['’]s)", bare_temperature, work)
     facts["number"], has_one = _numbers(work)
     facts["number"] |= temps
     handles = set(re.findall(r"(?<![\w.@])@[A-Za-z0-9_]{2,30}\b", work))   # @patkusch; emails are already masked

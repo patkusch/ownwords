@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "Temperatures hit 40C" rewritten as "40°C" was failed for a lost number and a lost name "C". A number with C or F right after it now reads as a temperature.
 - "The drug is effective" rewritten as "The drug is ineffective" passed. A word that one text writes with "un-", "non-", "in-" or "im-" and the other without now fails as an opposite word. "Unclear" rewritten as "not clear", and "inefficient" as "less efficient", still pass.
 - "Costs went up" rewritten as "Costs went down" passed. "Go up", "went up", "gone up" and the same with "down" now count as a direction, like "rose" and "fell".
 - "In Q1 2024" rewritten as "In the first quarter of 2024" was pointed at as new wording. Q1 to Q4 now count as the same words as "first quarter" to "fourth quarter".

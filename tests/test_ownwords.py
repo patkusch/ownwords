@@ -359,6 +359,11 @@ class Facts(unittest.TestCase):
         self.assertEqual(check("The plan is unclear.", "The plan is not clear.")["verdict"], "pass")
         self.assertEqual(check("Please inform staff.", "Please fill in the form.")["fail"], [])
 
+    def test_40c_with_no_degree_sign_is_40_degrees(self):
+        self.assertEqual(check("Temperatures hit 40C.", "Temperatures hit 40°C.")["verdict"], "pass")
+        self.assertEqual(check("It was 70F out.", "It was 70°F out.")["verdict"], "pass")
+        self.assertIn("number-added", kinds("Temperatures hit 40C.", "Temperatures hit 40F."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
