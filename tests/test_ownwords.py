@@ -332,6 +332,12 @@ class Facts(unittest.TestCase):
         self.assertEqual(check("We met at 8:45.", "We met at quarter to nine.")["verdict"], "pass")
         self.assertIn("time-added", {f["kind"] for f in check("We met at 9:30.", "We met at half past ten.")["fail"]})
 
+    def test_a_part_matches_the_same_share_in_percent(self):
+        for before, after in (("Prices rose 50%.", "Prices rose by half."), ("A third left.", "33% left."),
+                              ("25% left.", "A quarter left.")):
+            self.assertEqual(check(before, after)["verdict"], "pass", after)
+        self.assertIn("number-added", kinds("A quarter left.", "30% left."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

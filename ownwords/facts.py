@@ -445,6 +445,16 @@ def compare(before: str, after: str) -> list[dict]:
             if kind == "number" and item == "1" and a["_has_one"]:
                 continue
             findings.append({"level": "fail", "kind": f"{kind}-added", "detail": item})
+    # "Half" is 50%, "a third" is 33%: a part written as a share is the same number.
+    for one, other in (("lost", "added"), ("added", "lost")):
+        parts = [f for f in findings if f["kind"] == f"number-{one}" and re.fullmatch(r"\d+/\d+", f["detail"])]
+        for part in parts:
+            top, bottom = (int(x) for x in part["detail"].split("/"))
+            for share in [f for f in findings if f["kind"] == f"number-{other}" and re.fullmatch(r"\d+(?:\.\d+)?%", f["detail"])]:
+                if abs(Decimal(share["detail"][:-1]) - Decimal(100 * top) / bottom) < Decimal("0.5"):
+                    findings.remove(part)
+                    findings.remove(share)
+                    break
     # The same amount in another unit is not a changed number, but a person should look.
     from . import moved
     for lost, added, detail in moved.conversions(before, after):
