@@ -348,6 +348,11 @@ class Facts(unittest.TestCase):
         self.assertEqual(check("In Q1 2024.", "In the first quarter of 2024.")["verdict"], "pass")
         self.assertEqual(check("Sales fell in the third quarter.", "Sales fell in Q3.")["verdict"], "pass")
 
+    def test_went_up_turned_into_went_down_is_a_changed_direction(self):
+        self.assertIn("direction-changed", kinds("Costs went up.", "Costs went down."))
+        self.assertIn("direction-changed", kinds("Prices have gone up.", "Prices have fallen."))
+        self.assertEqual(check("Costs went up.", "Costs rose.")["verdict"], "pass")
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

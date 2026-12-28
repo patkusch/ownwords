@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "Costs went up" rewritten as "Costs went down" passed. "Go up", "went up", "gone up" and the same with "down" now count as a direction, like "rose" and "fell".
 - "In Q1 2024" rewritten as "In the first quarter of 2024" was pointed at as new wording. Q1 to Q4 now count as the same words as "first quarter" to "fourth quarter".
 - "1 in 4 people" rewritten as "25% of people" or "one out of four people" was failed. "1 in 4" and "1 out of 4" now read as a quarter. "2 in 3 days" is still two numbers.
 - "Prices rose 50%" rewritten as "Prices rose by half" was failed. A part (half, a third, a quarter) now matches the same share written in percent, to the nearest whole percent.

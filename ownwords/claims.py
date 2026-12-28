@@ -29,11 +29,12 @@ CERTAIN = ["proves", "prove", "proved", "proven", "demonstrates", "demonstrate",
 # the other has turned the claim round.
 UP = ["rise", "rises", "rose", "risen", "rising", "increase", "increases", "increased", "increasing",
       "grow", "grows", "grew", "grown", "growing", "growth", "climb", "climbs", "climbed", "climbing",
-      "gain", "gains", "gained", "jump", "jumped", "surge", "surged", "higher", "faster"]
+      "gain", "gains", "gained", "jump", "jumped", "surge", "surged", "higher", "faster",
+      "go up", "goes up", "went up", "gone up", "going up"]
 DOWN = ["fall", "falls", "fell", "fallen", "falling", "decrease", "decreases", "decreased", "decreasing",
         "decline", "declines", "declined", "declining", "drop", "drops", "dropped", "dropping",
         "shrink", "shrinks", "shrank", "shrunk", "reduce", "reduces", "reduced", "reduction",
-        "lower", "slower"]
+        "lower", "slower", "go down", "goes down", "went down", "gone down", "going down"]
 # Left out on purpose: "better" and "worse" (more delays is worse, so the two axes cross),
 # and "behind", "above", "later" (they mostly mean something else, as in "the reasons behind").
 NEGATION_RE = re.compile(
