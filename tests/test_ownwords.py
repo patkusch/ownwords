@@ -344,6 +344,10 @@ class Facts(unittest.TestCase):
         self.assertIn("number-added", kinds("About 1 in 4 people.", "About 1 in 5 people."))
         self.assertEqual(check("Up 2 in 3 days.", "Up 2 within 3 days.")["verdict"], "pass")
 
+    def test_q1_and_first_quarter_are_the_same_words(self):
+        self.assertEqual(check("In Q1 2024.", "In the first quarter of 2024.")["verdict"], "pass")
+        self.assertEqual(check("Sales fell in the third quarter.", "Sales fell in Q3.")["verdict"], "pass")
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

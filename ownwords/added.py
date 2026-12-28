@@ -57,6 +57,8 @@ def _stem(word: str) -> str:
 
 def _content(text: str) -> list[str]:
     text = re.sub(r"%|\bper\s+cent\b|\bpct\b", " percent", text, flags=re.I)   # one word, three spellings
+    text = re.sub(r"\bQ([1-4])\b", lambda m: " " + ("first", "second", "third", "fourth")[int(m.group(1)) - 1] + " quarter",
+                  text, flags=re.I)   # Q1 is the first quarter
     return [_stem(w) for w in WORD_RE.findall(text) if w.lower().strip("'’") not in SMALL and _stem(w) not in SMALL]
 
 
