@@ -170,6 +170,15 @@ def _numbers(text: str) -> tuple[set, bool]:
     text = re.sub(r"(\bbetween\s+\d+(?:\.\d+)?)\s+and\s+" + pct_next, r"\1% and ", text, flags=re.I)
     # '90s is the 1990s. '10s and '20s are left alone, because they can be 1920s or 2020s.
     text = re.sub(r"(?<!\w)['’‘]([3-9]0)(?=['’]?s\b)", r"19\1", text)
+    def one_in(match: re.Match) -> str:   # "1 in 4 people" and "one out of four" are a quarter, so 25% matches
+        top, bottom = (int(x) if x.isdigit() else CLOCK_HOURS.index(x.lower()) + 1 for x in match.group(1, 2))
+        if not 0 < top < bottom:
+            return match.group(0)
+        found.add(f"{top}/{bottom}")
+        return " " * len(match.group(0))
+    text = re.sub(r"\b(\d{1,3}|" + "|".join(CLOCK_HOURS) + r")\s+(?:in|out\s+of)\s+(\d{1,4}|" + "|".join(CLOCK_HOURS)
+                  + r")\b(?!\s*(?:%|[.,:]\d|percent\b|per cent\b|(?:sec|min|hour|day|week|month|year|decade)s?\b))",
+                  one_in, text, flags=re.I)
     def digit_fraction(match: re.Match) -> str:
         top, bottom = int(match.group(1)), int(match.group(2))
         if not 0 < top < bottom <= 10:   # 50/50 is a split, not a part

@@ -338,6 +338,12 @@ class Facts(unittest.TestCase):
             self.assertEqual(check(before, after)["verdict"], "pass", after)
         self.assertIn("number-added", kinds("A quarter left.", "30% left."))
 
+    def test_one_in_four_is_a_quarter(self):
+        for after in ("About 25% of people.", "About one in four people.", "About one out of four people."):
+            self.assertEqual(check("About 1 in 4 people.", after)["verdict"], "pass", after)
+        self.assertIn("number-added", kinds("About 1 in 4 people.", "About 1 in 5 people."))
+        self.assertEqual(check("Up 2 in 3 days.", "Up 2 within 3 days.")["verdict"], "pass")
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
