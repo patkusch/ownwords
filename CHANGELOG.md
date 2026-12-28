@@ -2,7 +2,9 @@
 
 What changed, newest first.
 
-## Not yet released
+## [0.1.6](https://github.com/patkusch/ownwords/releases/tag/v0.1.6) (2026-12-28)
+
+Ten fixes to the fact and claim checks: more ways of writing the same number are read as the same, and words turned into their opposites are caught.
 
 - "It costs $0.50" rewritten as "It costs 50 cents" was failed. Cents and pence, in figures or in words, now read as $0.50 and £0.20.
 - "It weighs 2 lbs" rewritten as "2 pounds" was failed, because "pounds" was read as money. When the other text writes the same number with lb or lbs, the two now match.
