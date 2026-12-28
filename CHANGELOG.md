@@ -2,6 +2,9 @@
 
 What changed, newest first.
 
+## Not yet released
+
+- "We met at 9:30" rewritten as "We met at half past nine" was failed for a lost time and a new number. "Half past", "quarter past" and "quarter to" an hour now read as clock times.
 ## [0.1.5](https://github.com/patkusch/ownwords/releases/tag/v0.1.5) (2026-12-27)
 
 Twelve fixes: fewer false alarms from the signs of machine drafting, and the fact check reads ordinals, money ranges, short forms and percent spellings as the same facts.

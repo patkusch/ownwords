@@ -301,6 +301,22 @@ def _names(text: str) -> tuple[set, set]:
     return names, words, lower_seen
 
 
+CLOCK_HOURS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+CLOCK_WORDS_RE = re.compile(r"\b(half|quarter)\s+(past|to)\s+(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b"
+                            r"(?!\s*(?::|\.\d|%|percent\b|per cent\b))", re.I)
+
+
+def _clock_words(match: re.Match) -> str:
+    hour = match.group(3).lower()
+    hour = int(hour) if hour.isdigit() else CLOCK_HOURS.index(hour) + 1
+    if not 1 <= hour <= 12:
+        return match.group(0)
+    minutes = 30 if match.group(1).lower() == "half" else 15 if match.group(2).lower() == "past" else 45
+    if match.group(2).lower() == "to":
+        hour = hour - 1 or 12
+    return f"{hour}:{minutes:02d}".ljust(len(match.group(0)))
+
+
 def _clock(found: str) -> str:
     """'3pm', '3 p.m.' and '15:00' all become '15:00', so the same time written two ways matches."""
     text = re.sub(r"^(\d{1,2})\.(\d{2})", r"\1:\2", found.lower().strip())   # 3.30pm is 3:30pm
@@ -358,6 +374,7 @@ def extract(text: str) -> dict:
     work = _mask(work, SLASH_DATE_RE, facts["date"])
     work = re.sub(r"\b24/7\b", "    ", work)  # an idiom, not two numbers
     work = re.sub(r"\b(\d{1,2})\s?o['’]clock\b", lambda m: f"{m.group(1)}:00" + " " * (len(m.group(0)) - len(m.group(1)) - 3), work, flags=re.I)   # 3 o'clock is 3:00
+    work = re.sub(CLOCK_WORDS_RE, _clock_words, work)   # half past nine is 9:30, quarter to ten is 9:45
     work = _mask(work, TIME_RE, facts["time"], clean=_clock)
     for match in re.finditer(r"\b(noon|midday|midnight)\b", work, re.I):   # noon is 12:00, midnight 00:00
         facts["time"].add("00:00" if match.group(1).lower() == "midnight" else "12:00")

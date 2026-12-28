@@ -62,7 +62,7 @@ def _content(text: str) -> list[str]:
 
 def _prose(text: str) -> str:
     """Leave out links, email addresses and quotations. The fact lock covers those."""
-    for pattern in (facts.URL_RE, facts.EMAIL_RE, facts.QUOTE_RE):
+    for pattern in (facts.URL_RE, facts.EMAIL_RE, facts.QUOTE_RE, facts.CLOCK_WORDS_RE):
         text = pattern.sub(" ", text)
     return text
 
