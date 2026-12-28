@@ -364,6 +364,12 @@ class Facts(unittest.TestCase):
         self.assertEqual(check("It was 70F out.", "It was 70°F out.")["verdict"], "pass")
         self.assertIn("number-added", kinds("Temperatures hit 40C.", "Temperatures hit 40F."))
 
+    def test_and_a_half_and_dozens_are_one_number(self):
+        self.assertEqual(facts.extract("It took two and a half hours.")["number"], {"2.5"})
+        self.assertEqual(facts.extract("We hired 2 dozen staff.")["number"], {"24"})
+        self.assertEqual(facts.extract("Half a dozen came.")["number"], {"6"})
+        self.assertEqual(facts.extract("It raised 2 and a half million.")["number"], {"2500000"})
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

@@ -147,6 +147,12 @@ def _numbers(text: str) -> tuple[set, bool]:
             return match.group(0)   # "Third, we left" counts steps of a list, not a place
         return f"{LONE_ORDINALS[match.group(1).lower()]}th"
     text = re.sub(r"\b(" + "|".join(LONE_ORDINALS) + r")\b(?![\s-]+quarter)", one_ordinal, text, flags=re.I)
+    # "two and a half" is 2.5 and "two dozen" is 24, not a half and a 2, or 12 and a 2
+    count = r"\b(\d{1,3}|" + "|".join(CLOCK_HOURS) + r")"
+    as_int = lambda x: int(x) if x.isdigit() else CLOCK_HOURS.index(x.lower()) + 1
+    text = re.sub(count + r"\s+and\s+a\s+half\b", lambda m: f"{as_int(m.group(1))}.5", text, flags=re.I)
+    text = re.sub(count + r"\s+dozen\b", lambda m: str(as_int(m.group(1)) * 12), text, flags=re.I)
+    text = re.sub(r"\bhalf\s+a\s+dozen\b", "6", text, flags=re.I)
     # "doubled", "tripled" and "threefold" are 2 and 3, as "3x" already reads as 3. "Double room" is not a count.
     text = re.sub(r"\b(doubl|tripl|quadrupl)(?:ed|es|ing)\b|\b(two|three|four|five|ten)fold\b",
                   lambda m: str(TIMES[(m.group(1) or m.group(2)).lower()]), text, flags=re.I)
