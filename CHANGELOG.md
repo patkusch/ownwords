@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "That is a great question to ask your doctor" was scored as a sure chatbot leftover. "Great question" now counts only when it stands alone, followed by a stop, comma or the end of the line.
 - "As an AI researcher, I study models" was scored as a sure chatbot leftover. "As an AI" now counts only when a comma follows it, as in "As an AI language model, I cannot".
 - "It took 2 weeks" rewritten as "It took a fortnight" was failed for a lost number. "A fortnight" now reads as 2 weeks.
 - "Open Mon-Fri" rewritten as "Open Monday to Friday" was failed for a new date, because only "Mon" was read. The day after the dash in "Mon-Fri" or "Sat–Sun" now reads as a day too.
