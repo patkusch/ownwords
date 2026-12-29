@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "Let me know if you would like the blue one or the red one" was scored as a sure chatbot leftover. That sign now needs a helper'\''s offer after it, such as "me to", "any changes" or "a shorter version". The curly ’ in "you’d" now counts too.
 - "Certainly, I would never do that" was scored as a sure chatbot leftover. "Certainly," and "Sure," now count only before a helper'\''s offer: "I'\''d be happy to", "I can help", "I'\''ll rewrite", "I'\''ve revised".
 - "That is a great question to ask your doctor" was scored as a sure chatbot leftover. "Great question" now counts only when it stands alone, followed by a stop, comma or the end of the line.
 - "As an AI researcher, I study models" was scored as a sure chatbot leftover. "As an AI" now counts only when a comma follows it, as in "As an AI language model, I cannot".

@@ -16,7 +16,7 @@
         "\\bas an AI(?: language model| assistant| model)?,",
         "\\b(?:Certainly|Absolutely|Of course|Sure)[!,] (?:here|I(?:'d|’d| would) (?:be (?:happy|glad|delighted)|love to)|I can(?: certainly| definitely)? help|I(?:'ll|’ll| will) (?:help|rewrite|write|draft|create|explain|walk|provide|make|put|revise|polish|get|go)|I(?:'ve|’ve| have) (?:rewritten|revised|written|drafted|updated|created|made|put|polished))\\b",
         "(?<![\"“‘'])\\bGreat question\\b(?=\\s*(?:[!.,:;—–-]|$))(?![!,.]?[\"”’']?,?\\s+(?:said|says|asked|replied|added|he|she|they|I|we)\\b)",
-        "\\blet me know if you(?:'d| would) like\\b",
+        "\\blet me know if you(?:'d|’d| would) like (?:me to|any|more|further|another|additional|changes|adjustments|help|assistance|a (?:different|shorter|longer|revised|more)|to (?:explore|discuss|adjust|change|expand|refine))\\b",
         "\\bHere(?:'s| is) (?:a|an|the|your) (?:revised|rewritten|polished|updated|draft|breakdown|overview|summary)\\b",
         "\\bas of my (?:last|latest) (?:knowledge )?(?:update|training)\\b",
         "oaicite|turn0search|utm_source=chatgpt\\.com|contentReference",
