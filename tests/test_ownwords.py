@@ -386,6 +386,12 @@ class Facts(unittest.TestCase):
                               ("It took 3 mins.", "It took 3 minutes.")):
             self.assertEqual(check(before, after)["verdict"], "pass", after)
 
+    def test_first_of_may_is_the_1st(self):
+        self.assertEqual(facts.extract("We met on the first of May.")["number"], {"1"})
+        self.assertEqual(facts.extract("We met on March second.")["number"], {"2"})
+        self.assertEqual(facts.extract("At first, May came.")["number"], set())
+        self.assertIn("number-added", kinds("We met on the first of May.", "We met on the second of May."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

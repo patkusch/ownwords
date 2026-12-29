@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "We met on the first of May" rewritten as "We met on May 1" was failed for a new number, and "first" changed to "second" passed. "First" and "second" now read as 1st and 2nd next to a month name. On their own they are still words.
 - "He is 6ft" rewritten as "He is 6 feet" was pointed at as new wording. Short forms of units (ft, km, kg, lb, hrs, mins, secs, yrs, wk, mi, cm, mm, ml) now count as the same words spelled out.
 ## [0.1.6](https://github.com/patkusch/ownwords/releases/tag/v0.1.6) (2026-12-28)
 

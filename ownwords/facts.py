@@ -137,6 +137,10 @@ def _numbers(text: str) -> tuple[set, bool]:
     # "twenty-first" is 21st. A one-word ordinal is still not read: "First," opens sentences and "a second" is time.
     text = re.sub(r"\b(" + "|".join(TENS) + r")[\s-](" + "|".join(ORDINAL_UNITS) + r")\b",
                   lambda m: f"{NUMBER_WORDS[m.group(1).lower()] + ORDINAL_UNITS[m.group(2).lower()]}th", text, flags=re.I)
+    # "the first of May" and "May second" are dates: 1st and 2nd. Alone, "first" and "second" stay words.
+    month = "(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+    text = re.sub(r"\b((?i:first|second))(?=\s+(?i:of)\s+" + month + r"\b)", lambda m: "1st" if m.group(1).lower() == "first" else "2nd", text)
+    text = re.sub(r"\b(" + month + r")\s+(first|second)\b", lambda m: f"{m.group(1)} " + ("1st" if m.group(2).lower() == "first" else "2nd"), text)
     # "third" to "twelfth" alone are 3rd to 12th: "finished third" and "finished 3rd" are the same.
     # "First" and "second" stay words, "a third" or "two fifths" is a part, read below.
     def one_ordinal(match: re.Match) -> str:
