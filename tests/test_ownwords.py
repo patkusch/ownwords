@@ -598,6 +598,11 @@ class Tells(unittest.TestCase):
         self.assertNotIn("chatbot-leftover", {f["id"] for f in tells.score("That is a great question to ask your doctor.")["found"]})
         self.assertIn("chatbot-leftover", {f["id"] for f in tells.score("Great question. The answer is 4.")["found"]})
 
+    def test_certainly_i_would_never_is_not_a_chatbot_leftover(self):
+        self.assertNotIn("chatbot-leftover", {f["id"] for f in tells.score("Certainly, I would never do that.")["found"]})
+        for line in ("Sure, I can help with that.", "Of course! I will rewrite it.", "Absolutely, I would be happy to help."):
+            self.assertIn("chatbot-leftover", {f["id"] for f in tells.score(line)["found"]}, line)
+
     def test_overall_counts_as_a_stock_ending_only_in_the_last_paragraph(self):
         found = lambda t: [f["id"] for f in tells.score(t)["found"]]
         self.assertNotIn("stock-ending", found("Overall, sales rose 5%.\n\nCosts fell in the north.\n\nStaff numbers held."))

@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "Certainly, I would never do that" was scored as a sure chatbot leftover. "Certainly," and "Sure," now count only before a helper'\''s offer: "I'\''d be happy to", "I can help", "I'\''ll rewrite", "I'\''ve revised".
 - "That is a great question to ask your doctor" was scored as a sure chatbot leftover. "Great question" now counts only when it stands alone, followed by a stop, comma or the end of the line.
 - "As an AI researcher, I study models" was scored as a sure chatbot leftover. "As an AI" now counts only when a comma follows it, as in "As an AI language model, I cannot".
 - "It took 2 weeks" rewritten as "It took a fortnight" was failed for a lost number. "A fortnight" now reads as 2 weeks.
