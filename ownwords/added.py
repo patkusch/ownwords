@@ -43,7 +43,11 @@ SHORT_FORMS = {"mon": "monday", "tue": "tuesday", "tues": "tuesday", "wed": "wed
                "jan": "january", "feb": "february", "mar": "march", "apr": "april", "jun": "june", "jul": "july",
                "aug": "august", "sep": "september", "sept": "september", "oct": "october", "nov": "november",
                "dec": "december", "dept": "department", "govt": "government", "approx": "approximately",
-               "info": "information", "admin": "administration", "mgmt": "management"}
+               "info": "information", "admin": "administration", "mgmt": "management",
+               "ft": "feet", "foot": "feet", "km": "kilometre", "kms": "kilometre", "kg": "kilogram", "kgs": "kilogram",
+               "lb": "pound", "lbs": "pound", "hr": "hour", "hrs": "hour", "min": "minute", "mins": "minute",
+               "sec": "second", "secs": "second", "yr": "year", "yrs": "year", "wk": "week", "wks": "week",
+               "mi": "mile", "cm": "centimetre", "mm": "millimetre", "ml": "millilitre"}
 
 
 def _stem(word: str) -> str:

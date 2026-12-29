@@ -381,6 +381,11 @@ class Facts(unittest.TestCase):
             self.assertEqual(check(before, after)["verdict"], "pass", after)
         self.assertIn("number-added", kinds("It costs 50 cents.", "It costs 60 cents."))
 
+    def test_unit_short_forms_are_the_same_words(self):
+        for before, after in (("He is 6ft.", "He is 6 feet."), ("It took 3 hrs.", "It took 3 hours."),
+                              ("It took 3 mins.", "It took 3 minutes.")):
+            self.assertEqual(check(before, after)["verdict"], "pass", after)
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

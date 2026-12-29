@@ -2,6 +2,9 @@
 
 What changed, newest first.
 
+## Not yet released
+
+- "He is 6ft" rewritten as "He is 6 feet" was pointed at as new wording. Short forms of units (ft, km, kg, lb, hrs, mins, secs, yrs, wk, mi, cm, mm, ml) now count as the same words spelled out.
 ## [0.1.6](https://github.com/patkusch/ownwords/releases/tag/v0.1.6) (2026-12-28)
 
 Ten fixes to the fact and claim checks: more ways of writing the same number are read as the same, and words turned into their opposites are caught.
