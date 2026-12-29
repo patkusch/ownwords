@@ -13,7 +13,7 @@
       "review_by": "2027-11-26",
       "patterns": [
         "\\bI hope this (?:helps(?=\\s*(?:[.!]|$))|email finds you well)\\b",
-        "\\bas an AI(?: language model| assistant)?\\b",
+        "\\bas an AI(?: language model| assistant| model)?,",
         "\\b(?:Certainly|Absolutely|Of course|Sure)[!,] (?:here|I(?:'d|'ll|’d|’ll| can| could| would| will| have)\\b)",
         "(?<![\"“‘'])\\bGreat question\\b(?![!,.]?[\"”’']?,?\\s+(?:said|says|asked|replied|added|he|she|they|I|we)\\b)",
         "\\blet me know if you(?:'d| would) like\\b",
