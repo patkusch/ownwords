@@ -85,7 +85,8 @@ SHORT_DAYS = {"Mon": "monday", "Tue": "tuesday", "Tues": "tuesday", "Wed": "wedn
 # "Sat on it" and "Sun Microsystems" stay words.
 _SD = "(?:" + "|".join(sorted(SHORT_DAYS, key=len, reverse=True)) + ")"
 SHORT_DAY_RE = re.compile(
-    r"(?:(?<=\bon )|(?<=\bevery )|(?<=\bfrom )|(?<=\buntil )|(?<=\bto )|(?<=\band )|(?<=, )|(?<=– )|(?<=- ))"
+    r"(?:(?<=\bon )|(?<=\bevery )|(?<=\bfrom )|(?<=\buntil )|(?<=\bto )|(?<=\band )|(?<=, )|(?<=– )|(?<=- )|"
+    + "|".join(f"(?<={d}{dash})" for d in SHORT_DAYS for dash in "-–") + ")"   # the end of "Mon-Fri" too
     r"\b(" + _SD + r")\b\.?"
     r"|\b(" + _SD + r")\b\.?(?=\s*\d|,|\s+(?:to|and|or)\b|\s?[-–]\s?" + _SD + r")")
 TOKEN_RE = re.compile(r"[A-Za-z][A-Za-z0-9'’-]*")
