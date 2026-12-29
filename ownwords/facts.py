@@ -401,7 +401,8 @@ def extract(text: str) -> dict:
     work = re.sub(r"(?<![\w.,])(\d[\d,]*(?:\.\d+)?)\s?(USD|GBP|EUR)\b", lambda m: CODE_SIGNS[m.group(2)] + m.group(1), work)   # US$40 is $40: "US" here is not a name
     work = ISO_DATE_RE.sub(_iso_in_words, work)   # 2025-03-03 reads as 3 Mar 2025, so either form matches
     work = _mask(work, ISO_DATE_RE, facts["date"])     # what is left is not a real date
-    work = _mask(work, SLASH_DATE_RE, facts["date"])
+    work = _mask(work, SLASH_DATE_RE, facts["date"],
+                 clean=lambda d: "/".join(str(int(x)) for x in d.split("/")))   # 01/02/2024 is 1/2/2024
     work = re.sub(r"\b24/7\b", "    ", work)  # an idiom, not two numbers
     work = re.sub(r"\b(\d{1,2})\s?o['’]clock\b", lambda m: f"{m.group(1)}:00" + " " * (len(m.group(0)) - len(m.group(1)) - 3), work, flags=re.I)   # 3 o'clock is 3:00
     work = re.sub(CLOCK_WORDS_RE, _clock_words, work)   # half past nine is 9:30, quarter to ten is 9:45

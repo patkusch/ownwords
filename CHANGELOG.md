@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "On 01/02/2024" rewritten as "On 1/2/2024" was failed as a changed date. A leading zero in a slash date no longer makes it a different date.
 - "Up from 5 to 7" rewritten as "Up from five to seven" was pointed at as new wording. Numbers written as words (five, third, number) no longer count as new words: the fact check already compares them.
 ## [0.1.7](https://github.com/patkusch/ownwords/releases/tag/v0.1.7) (2026-12-29)
 

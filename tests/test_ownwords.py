@@ -410,6 +410,10 @@ class Facts(unittest.TestCase):
                               ("It is No. 1.", "It is number 1.")):
             self.assertEqual(check(before, after)["verdict"], "pass", after)
 
+    def test_a_leading_zero_in_a_slash_date_is_the_same_date(self):
+        self.assertEqual(check("On 01/02/2024.", "On 1/2/2024.")["verdict"], "pass")
+        self.assertIn("date-added", kinds("On 01/02/2024.", "On 1/3/2024."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
