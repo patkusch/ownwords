@@ -397,6 +397,10 @@ class Facts(unittest.TestCase):
         self.assertIn("date-lost", kinds("Open Mon-Fri.", "Open Monday to Thursday."))
         self.assertEqual(facts.extract("Mid-Sun belt.")["date"], set())
 
+    def test_a_fortnight_is_two_weeks(self):
+        self.assertEqual(check("It took 2 weeks.", "It took a fortnight.")["verdict"], "pass")
+        self.assertIn("number-added", kinds("It took 3 weeks.", "It took a fortnight."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())

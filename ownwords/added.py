@@ -47,7 +47,7 @@ SHORT_FORMS = {"mon": "monday", "tue": "tuesday", "tues": "tuesday", "wed": "wed
                "ft": "feet", "foot": "feet", "km": "kilometre", "kms": "kilometre", "kg": "kilogram", "kgs": "kilogram",
                "lb": "pound", "lbs": "pound", "hr": "hour", "hrs": "hour", "min": "minute", "mins": "minute",
                "sec": "second", "secs": "second", "yr": "year", "yrs": "year", "wk": "week", "wks": "week",
-               "mi": "mile", "cm": "centimetre", "mm": "millimetre", "ml": "millilitre"}
+               "fortnight": "week", "mi": "mile", "cm": "centimetre", "mm": "millimetre", "ml": "millilitre"}
 
 
 def _stem(word: str) -> str:

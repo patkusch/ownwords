@@ -167,6 +167,7 @@ def _numbers(text: str) -> tuple[set, bool]:
     text = re.sub(count + r"\s+and\s+a\s+half\b", lambda m: f"{as_int(m.group(1))}.5", text, flags=re.I)
     text = re.sub(count + r"\s+dozen\b", lambda m: str(as_int(m.group(1)) * 12), text, flags=re.I)
     text = re.sub(r"\bhalf\s+a\s+dozen\b", "6", text, flags=re.I)
+    text = re.sub(r"\b(?:a|one)\s+fortnight\b", "2 weeks", text, flags=re.I)   # a fortnight is 2 weeks
     # "doubled", "tripled" and "threefold" are 2 and 3, as "3x" already reads as 3. "Double room" is not a count.
     text = re.sub(r"\b(doubl|tripl|quadrupl)(?:ed|es|ing)\b|\b(two|three|four|five|ten)fold\b",
                   lambda m: str(TIMES[(m.group(1) or m.group(2)).lower()]), text, flags=re.I)
