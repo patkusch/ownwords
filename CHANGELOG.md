@@ -2,6 +2,9 @@
 
 What changed, newest first.
 
+## Not yet released
+
+- "Up from 5 to 7" rewritten as "Up from five to seven" was pointed at as new wording. Numbers written as words (five, third, number) no longer count as new words: the fact check already compares them.
 ## [0.1.7](https://github.com/patkusch/ownwords/releases/tag/v0.1.7) (2026-12-29)
 
 Ten fixes: fewer false alarms from the chatbot-leftover sign, and the fact and claim checks read more ways of writing the same day, length and amount.

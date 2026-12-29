@@ -59,11 +59,18 @@ def _stem(word: str) -> str:
     return word
 
 
+# Numbers written as words ("five", "third", "number") are facts: the fact lock checks them, so they
+# are not new wording when the other text writes them in figures.
+NUMBER_TALK = set(facts.NUMBER_WORDS) | set(facts.UNITS) | set(facts.ORDINAL_UNITS) | set(facts.LONE_ORDINALS) \
+    | set(facts.TENS) | {"number", "numb"}
+
+
 def _content(text: str) -> list[str]:
     text = re.sub(r"%|\bper\s+cent\b|\bpct\b", " percent", text, flags=re.I)   # one word, three spellings
     text = re.sub(r"\bQ([1-4])\b", lambda m: " " + ("first", "second", "third", "fourth")[int(m.group(1)) - 1] + " quarter",
                   text, flags=re.I)   # Q1 is the first quarter
-    return [_stem(w) for w in WORD_RE.findall(text) if w.lower().strip("'’") not in SMALL and _stem(w) not in SMALL]
+    return [_stem(w) for w in WORD_RE.findall(text) if w.lower().strip("'’") not in SMALL | NUMBER_TALK
+            and _stem(w) not in SMALL]
 
 
 def _prose(text: str) -> str:
