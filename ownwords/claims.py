@@ -125,9 +125,11 @@ MUST = ["must", "required", "mandatory", "compulsory"]
 MAY = ["may", "optional", "voluntary"]   # "must sign" turned into "may sign" is no longer a rule
 ALL = ["all", "every", "everyone", "always"]
 SOME = ["some", "sometimes", "occasionally"]   # "all staff" turned into "some staff" is a smaller claim
+MANY = ["many", "most", "lots of", "a lot of"]
+FEW = ["few", "hardly any"]   # "few agree" turned into "many agree" says the opposite
 ABOVE = ["more than", "over", "at least", "above", "upwards of"]
 BELOW = ["less than", "fewer than", "under", "at most", "below", "up to"]   # "over 50" turned into "under 50"
-PAIRS = [(ABOVE, BELOW), (ALL, SOME), (MUST, MAY), (UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER), (FASTER, SLOWER), (LARGER, SMALLER), (WON, LOST),
+PAIRS = [(ABOVE, BELOW), (ALL, SOME), (MANY, FEW), (MUST, MAY), (UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER), (FASTER, SLOWER), (LARGER, SMALLER), (WON, LOST),
          (APPROVED, REFUSED)]
 
 

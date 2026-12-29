@@ -4,6 +4,7 @@ What changed, newest first.
 
 ## Not yet released
 
+- "Few people agree" rewritten as "Many people agree" passed. "Many", "most" and "lots of" against "few" now count as a pair of opposites, so the turn is pointed out.
 - "Studies show that coffee helps.[1]" was scored as an unnamed source, because the citation sat after the full stop. A citation right after the stop now counts for the sentence before it.
 - "Let me know if you would like the blue one or the red one" was scored as a sure chatbot leftover. That sign now needs a helper'\''s offer after it, such as "me to", "any changes" or "a shorter version". The curly ’ in "you’d" now counts too.
 - "Certainly, I would never do that" was scored as a sure chatbot leftover. "Certainly," and "Sure," now count only before a helper'\''s offer: "I'\''d be happy to", "I can help", "I'\''ll rewrite", "I'\''ve revised".

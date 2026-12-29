@@ -401,6 +401,10 @@ class Facts(unittest.TestCase):
         self.assertEqual(check("It took 2 weeks.", "It took a fortnight.")["verdict"], "pass")
         self.assertIn("number-added", kinds("It took 3 weeks.", "It took a fortnight."))
 
+    def test_few_turned_into_many_is_a_changed_direction(self):
+        self.assertIn("direction-changed", kinds("Few people agree.", "Many people agree."))
+        self.assertIn("direction-changed", kinds("Most staff left.", "Few staff left."))
+
     def test_number_inside_link_is_not_a_number(self):
         got = facts.extract("See https://example.org/v2/report-2024.pdf for more.")
         self.assertEqual(got["number"], set())
