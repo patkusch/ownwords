@@ -608,6 +608,11 @@ class Tells(unittest.TestCase):
         for line in ("Let me know if you would like me to shorten it.", "Let me know if you’d like any changes."):
             self.assertIn("chatbot-leftover", {f["id"] for f in tells.score(line)["found"]}, line)
 
+    def test_a_citation_after_the_full_stop_names_the_source(self):
+        for line in ("Studies show that coffee helps. [1]", "Studies show that coffee helps.[2]"):
+            self.assertNotIn("vague-source", {f["id"] for f in tells.score(line)["found"]}, line)
+        self.assertIn("vague-source", {f["id"] for f in tells.score("Studies show that coffee helps. Tea [1] is fine.")["found"]})
+
     def test_overall_counts_as_a_stock_ending_only_in_the_last_paragraph(self):
         found = lambda t: [f["id"] for f in tells.score(t)["found"]]
         self.assertNotIn("stock-ending", found("Overall, sales rose 5%.\n\nCosts fell in the north.\n\nStaff numbers held."))

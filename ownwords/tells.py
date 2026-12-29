@@ -10,7 +10,7 @@ from .claims import words as count_words
 
 DATA = Path(__file__).with_name("tells.json")
 # The rest of the sentence holds a citation: [3], (Smith 2020), (Lee et al., 2019).
-CITED_RE = re.compile(r"[^.!?\n]*?(?:\[\d+(?:[,–-]\s*\d+)*\]|\([A-Z][^()\n]{0,60}?\d{4}[a-z]?\))")
+CITED_RE = re.compile(r"[^.!?\n]*?(?:[.!?]\s?)?(?:\[\d+(?:[,–-]\s*\d+)*\]|\([A-Z][^()\n]{0,60}?\d{4}[a-z]?\))")
 
 
 def load() -> dict:
