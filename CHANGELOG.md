@@ -2,7 +2,9 @@
 
 What changed, newest first.
 
-## Not yet released
+## [0.1.7](https://github.com/patkusch/ownwords/releases/tag/v0.1.7) (2026-12-29)
+
+Ten fixes: fewer false alarms from the chatbot-leftover sign, and the fact and claim checks read more ways of writing the same day, length and amount.
 
 - "Few people agree" rewritten as "Many people agree" passed. "Many", "most" and "lots of" against "few" now count as a pair of opposites, so the turn is pointed out.
 - "Studies show that coffee helps.[1]" was scored as an unnamed source, because the citation sat after the full stop. A citation right after the stop now counts for the sentence before it.
