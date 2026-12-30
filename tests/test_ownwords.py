@@ -73,6 +73,12 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.compare("¾ of staff agreed.", "Three quarters of staff agreed."), [])
         self.assertTrue(facts.compare("Rates fell to 4½%.", "Rates fell to 4%."))
 
+    def test_the_nineties_in_words(self):
+        self.assertEqual(facts.compare("It was the 1990s.", "It was the nineties."), [])
+        self.assertEqual(facts.compare("In the late '80s it grew.", "In the late eighties it grew."), [])
+        self.assertTrue(facts.compare("She is in her nineties.", "She is in the 1990s."))
+        self.assertEqual(check("It was the 1990s.", "It was the nineties.")["verdict"], "pass")
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"

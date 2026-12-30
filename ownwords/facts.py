@@ -54,6 +54,8 @@ NUMBER_RE = re.compile(
     r"(?:\s?(?P<unit>%|percent\b|per cent\b|pct\b|pc\b(?!['’])|dollars\b|euros\b|pounds\b))?",
     re.I,
 )
+DECADE_WORDS = {"thirties": 30, "forties": 40, "fifties": 50, "sixties": 60, "seventies": 70,
+                "eighties": 80, "nineties": 90}
 TENS = ("twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety")
 UNITS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9}
 WORD_NUMBER_RE = re.compile(
@@ -200,6 +202,8 @@ def _numbers(text: str) -> tuple[set, bool]:
     text = re.sub(r"(?<!\w)['’‘]([3-9]0)(?=['’]?s\b)", r"19\1", text)
     # "the late 90s" is the 1990s. "Her 30s" is an age, so only "the" in front counts.
     text = re.sub(r"\b(the\s+(?:(?:early|mid|late)[\s-]+)?)([3-9]0)(?=['’]?s\b)", r"\g<1>19\2", text, flags=re.I)
+    text = re.sub(r"\b(the\s+(?:(?:early|mid|late)[\s-]+)?)(" + "|".join(DECADE_WORDS) + r")\b",
+                  lambda m: f"{m.group(1)}19{DECADE_WORDS[m.group(2).lower()]}s", text, flags=re.I)   # "the nineties"
     # "in '99" is 1999 and "since '05" is 2005: a year only after a word that leads into one.
     text = re.sub(r"\b((?:in|since|from|until|till|by|of|to|and|through)\s+)['’‘](\d{2})\b(?!['’]?s\b)",
                   lambda m: m.group(1) + ("19" if int(m.group(2)) >= 30 else "20") + m.group(2), text, flags=re.I)
