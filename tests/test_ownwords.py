@@ -46,6 +46,11 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.compare("See example.org/a.", "See https://example.org/a."), [])
         self.assertTrue(facts.compare("See https://example.org/a.", "See example.org/b."))
 
+    def test_pc_after_a_number_is_percent(self):
+        self.assertEqual(facts.compare("Sales rose 3 pc.", "Sales rose 3%."), [])
+        self.assertEqual(facts.compare("Sales rose 3pc.", "Sales rose 3 per cent."), [])
+        self.assertTrue(facts.compare("We bought 3 PCs.", "We bought 3% of them."))
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"

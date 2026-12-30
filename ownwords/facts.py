@@ -51,7 +51,7 @@ NUMBER_RE = re.compile(
     r"(?P<ord>st|nd|rd|th)?"
     r"(?:(?P<sp>\s?)(?P<short>k|m|bn|tn)(?![A-Za-z]))?"   # £10k, $2 m, €3bn, $1tn: read only after a currency sign
     r"(?:\s?(?P<scale>hundred|thousand|million|billion|trillion)\b)?"
-    r"(?:\s?(?P<unit>%|percent\b|per cent\b|pct\b|dollars\b|euros\b|pounds\b))?",
+    r"(?:\s?(?P<unit>%|percent\b|per cent\b|pct\b|pc\b(?!['’])|dollars\b|euros\b|pounds\b))?",
     re.I,
 )
 TENS = ("twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety")
@@ -91,7 +91,7 @@ SHORT_DAY_RE = re.compile(
     r"|\b(" + _SD + r")\b\.?(?=\s*\d|,|\s+(?:to|and|or)\b|\s?[-–]\s?" + _SD + r")")
 TOKEN_RE = re.compile(r"[A-Za-z][A-Za-z0-9'’-]*")
 SENTENCE_END = set(".!?:")
-UNIT_NAMES = {"percent": "%", "per cent": "%", "pct": "%", "%": "%", "dollars": "$",
+UNIT_NAMES = {"percent": "%", "per cent": "%", "pct": "%", "pc": "%", "%": "%", "dollars": "$",
               "euros": "€", "pounds": "£"}
 
 # Capitalised words that are not names when they appear mid-sentence.
