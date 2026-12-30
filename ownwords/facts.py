@@ -127,6 +127,10 @@ def _clean_quote(quote: str) -> str:
 
 def _numbers(text: str) -> tuple[set, bool]:
     found = set()
+    # "4½" is 4.5; a "½" on its own reads like the word "half", "¼" like "a quarter"
+    glyphs = {"½": (".5", "half"), "¼": (".25", "a quarter"), "¾": (".75", "three quarters")}
+    text = re.sub(r"(\d)([½¼¾])", lambda m: m.group(1) + glyphs[m.group(2)][0], text)
+    text = re.sub(r"[½¼¾]", lambda m: glyphs[m.group(0)][1], text)
     def year_range(match: re.Match) -> str:   # 2019-20 is 2019 to 2020; 2019-15 is not a range of years
         first, last = match.group(1), match.group(3)
         if int(last) != (int(first[2:]) + 1) % 100:

@@ -67,6 +67,12 @@ class Facts(unittest.TestCase):
         self.assertTrue(facts.compare("Phase II starts now.", "Phase 3 starts now."))
         self.assertIn("VIII", facts.extract("Henry VIII ruled.")["name"])
 
+    def test_fraction_signs(self):
+        self.assertEqual(facts.compare("Rates fell to 4.5%.", "Rates fell to 4½%."), [])
+        self.assertEqual(facts.compare("It took ½ hour.", "It took half an hour."), [])
+        self.assertEqual(facts.compare("¾ of staff agreed.", "Three quarters of staff agreed."), [])
+        self.assertTrue(facts.compare("Rates fell to 4½%.", "Rates fell to 4%."))
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"
