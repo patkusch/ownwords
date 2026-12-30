@@ -443,6 +443,9 @@ def extract(text: str) -> dict:
     for match in DAY_RE.finditer(work):
         if match.group(1)[0].isupper():
             facts["date"].add(match.group(1).lower())
+    # U.S., U.K. and E.U. are US, UK and EU: the dots are not ends of sentences
+    work = re.sub(r"(?<![\w.])((?:[A-Z]\.){2,4})(?![\w])",
+                  lambda m: m.group(1).replace(".", "").ljust(len(m.group(1))), work)
     # "Acme Inc." and "Acme Limited" are Acme: the ending is not a second name
     work = re.sub(r"(?<=[A-Za-z])(\s+(?:Inc|Ltd|Limited|LLC|plc|PLC|Corp|GmbH)\b\.?)",
                   lambda m: " " * len(m.group(1)), work)

@@ -36,6 +36,11 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.compare("Music of the 80s.", "Music of the 1980s."), [])
         self.assertTrue(facts.compare("She is in her 30s.", "She is in her 1930s."))
 
+    def test_dotted_short_forms(self):
+        self.assertEqual(facts.compare("The U.S. economy grew.", "The US economy grew."), [])
+        self.assertEqual(facts.compare("It left the E.U. in 2020.", "It left the EU in 2020."), [])
+        self.assertTrue(facts.compare("The U.S. economy grew.", "The UK economy grew."))
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"
