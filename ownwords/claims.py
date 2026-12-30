@@ -45,7 +45,8 @@ NEGATION_RE = re.compile(
 RHETORICAL_RE = re.compile(
     r"(?:\bnot|n['’]t)\s+(?:just|only|merely|simply|solely)\b|\bno longer just\b"   # "isn’t just" too
     r"|\b(?:do not|don['’]t)\s+(?:hesitate|miss|forget)\b|\bwithout further ado\b|\bno doubt\b"
-    r"|\blook no further\b|\bnothing (?:short of|less than)\b", re.I)
+    r"|\blook no further\b|\bnothing (?:short of|less than)\b"
+    r"|\b(?:do not|don['’]t) let\s+(?:\S+\s+){0,4}?hold you back\b", re.I)   # a sales slogan
 SENTENCE_RE = re.compile(r"[^.!?\n]+[.!?]+|[^.!?\n]+$", re.M)
 NUMBER_NEXT = re.compile(r"\s+(?:[$€£]?\d|a\s|an\s|one\b|two\b|three\b|half\b)", re.I)
 

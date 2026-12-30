@@ -468,6 +468,14 @@ class Facts(unittest.TestCase):
 
 
 class Claims(unittest.TestCase):
+    def test_dont_let_it_hold_you_back_is_a_slogan(self):
+        from ownwords import claims
+        before = "Don’t let the darkness hold you back! The light gives 800 lumens."
+        self.assertFalse([f for f in claims.compare(before, "The light gives 800 lumens.")
+                          if f["kind"] == "negation-changed"])
+        self.assertTrue([f for f in claims.compare("Don't let staff hold the door.", "Let staff hold the door.")
+                         if f["kind"] == "negation-changed"])
+
     def test_isnt_just_is_a_figure_of_speech(self):
         from ownwords import claims
         before = "But the real story isn’t just about the numbers. Staff sleep better."
