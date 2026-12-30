@@ -51,6 +51,10 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.compare("Sales rose 3pc.", "Sales rose 3 per cent."), [])
         self.assertTrue(facts.compare("We bought 3 PCs.", "We bought 3% of them."))
 
+    def test_a_name_with_a_curly_or_straight_apostrophe(self):
+        self.assertEqual(facts.compare("He met O’Brien.", "He met O'Brien."), [])
+        self.assertTrue(facts.compare("He met O’Brien.", "He met O'Neill."))
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"

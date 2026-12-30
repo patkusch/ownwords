@@ -446,6 +446,7 @@ def extract(text: str) -> dict:
     # U.S., U.K. and E.U. are US, UK and EU: the dots are not ends of sentences
     work = re.sub(r"(?<![\w.])((?:[A-Z]\.){2,4})(?![\w])",
                   lambda m: m.group(1).replace(".", "").ljust(len(m.group(1))), work)
+    work = work.replace("’", "'")   # O’Brien and O'Brien are one name
     # "Acme Inc." and "Acme Limited" are Acme: the ending is not a second name
     work = re.sub(r"(?<=[A-Za-z])(\s+(?:Inc|Ltd|Limited|LLC|plc|PLC|Corp|GmbH)\b\.?)",
                   lambda m: " " * len(m.group(1)), work)
