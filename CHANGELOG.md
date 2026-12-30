@@ -2,6 +2,24 @@
 
 What changed, newest first.
 
+## Not yet released
+
+Thirteen fixes. Each was a fair rewrite that failed, or a change that was missed.
+
+- "2.5m units" and "3bn users" now match "2.5 million" and "3 billion". "Bn" and "tn" always mean billions and trillions. "M" means million only before a plural such as "units" or "people", so "2.5m tall" stays metres.
+- "FY24" now matches "fiscal 2024".
+- "In '99" now matches 1999, and "since '05" matches 2005. A short year is read only after a word like "in", "since" or "from".
+- "The late 90s" now matches "the late 1990s". "Her 30s" is an age, so only "the" in front counts.
+- "U.S." now matches "US", and "E.U." matches "EU".
+- "https://example.org/a" written as "example.org/a" now matches. Changing http to https still counts as a change.
+- "3 pc" now matches 3%. "3 PCs" is left alone.
+- "Ana thanked Bo" turned into "Bo thanked Ana" passed, because names of two letters were skipped. It is now pointed out. Mr, Dr and St are not names on their own.
+- "O’Brien" with a curly apostrophe now matches "O'Brien".
+- "5p" now matches "5 pence", and "5 bucks" matches "$5". "5pm" is still a time.
+- "Phase II" and "World War II" now match "Phase 2" and "World War Two". "Henry VIII" stays a name.
+- "4½%" now matches 4.5%, and "½ hour" matches "half an hour".
+- "The nineties" now matches "the 1990s", and is no longer pointed at as new wording.
+
 ## [0.1.8](https://github.com/patkusch/ownwords/releases/tag/v0.1.8) (2026-12-30)
 
 Five fixes: fewer false alarms on fair rewrites, from slash dates, numbers written as words, "isn't just", a sales slogan and "Featuring" before a name.
