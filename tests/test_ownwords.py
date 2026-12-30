@@ -31,6 +31,11 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.compare("Open since ’05.", "Open since 2005."), [])
         self.assertTrue(facts.compare("It began in '99.", "It began in 1998."))
 
+    def test_the_90s_without_an_apostrophe(self):
+        self.assertEqual(facts.compare("It was built in the late 90s.", "It was built in the late 1990s."), [])
+        self.assertEqual(facts.compare("Music of the 80s.", "Music of the 1980s."), [])
+        self.assertTrue(facts.compare("She is in her 30s.", "She is in her 1930s."))
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"

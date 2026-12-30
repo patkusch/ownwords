@@ -191,6 +191,8 @@ def _numbers(text: str) -> tuple[set, bool]:
     text = re.sub(r"(\bbetween\s+\d+(?:\.\d+)?)\s+and\s+" + pct_next, r"\1% and ", text, flags=re.I)
     # '90s is the 1990s. '10s and '20s are left alone, because they can be 1920s or 2020s.
     text = re.sub(r"(?<!\w)['’‘]([3-9]0)(?=['’]?s\b)", r"19\1", text)
+    # "the late 90s" is the 1990s. "Her 30s" is an age, so only "the" in front counts.
+    text = re.sub(r"\b(the\s+(?:(?:early|mid|late)[\s-]+)?)([3-9]0)(?=['’]?s\b)", r"\g<1>19\2", text, flags=re.I)
     # "in '99" is 1999 and "since '05" is 2005: a year only after a word that leads into one.
     text = re.sub(r"\b((?:in|since|from|until|till|by|of|to|and|through)\s+)['’‘](\d{2})\b(?!['’]?s\b)",
                   lambda m: m.group(1) + ("19" if int(m.group(2)) >= 30 else "20") + m.group(2), text, flags=re.I)
