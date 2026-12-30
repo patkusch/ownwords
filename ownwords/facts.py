@@ -191,6 +191,9 @@ def _numbers(text: str) -> tuple[set, bool]:
     text = re.sub(r"(\bbetween\s+\d+(?:\.\d+)?)\s+and\s+" + pct_next, r"\1% and ", text, flags=re.I)
     # '90s is the 1990s. '10s and '20s are left alone, because they can be 1920s or 2020s.
     text = re.sub(r"(?<!\w)['’‘]([3-9]0)(?=['’]?s\b)", r"19\1", text)
+    # "in '99" is 1999 and "since '05" is 2005: a year only after a word that leads into one.
+    text = re.sub(r"\b((?:in|since|from|until|till|by|of|to|and|through)\s+)['’‘](\d{2})\b(?!['’]?s\b)",
+                  lambda m: m.group(1) + ("19" if int(m.group(2)) >= 30 else "20") + m.group(2), text, flags=re.I)
     def one_in(match: re.Match) -> str:   # "1 in 4 people" and "one out of four" are a quarter, so 25% matches
         top, bottom = (int(x) if x.isdigit() else CLOCK_HOURS.index(x.lower()) + 1 for x in match.group(1, 2))
         if not 0 < top < bottom:

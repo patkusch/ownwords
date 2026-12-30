@@ -26,6 +26,11 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.compare("Revenue grew in FY24.", "Revenue grew in fiscal 2024."), [])
         self.assertTrue(facts.compare("Revenue grew in FY24.", "Revenue grew in fiscal 2025."))
 
+    def test_a_short_year_after_in_or_since(self):
+        self.assertEqual(facts.compare("It began in '99.", "It began in 1999."), [])
+        self.assertEqual(facts.compare("Open since ’05.", "Open since 2005."), [])
+        self.assertTrue(facts.compare("It began in '99.", "It began in 1998."))
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"
