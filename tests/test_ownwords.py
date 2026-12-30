@@ -22,6 +22,10 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.compare("It has 3bn users.", "It has 3 billion users."), [])
         self.assertTrue(facts.compare("The wall is 2.5m tall.", "The wall is 2.5 million tall."))
 
+    def test_fy24_is_2024(self):
+        self.assertEqual(facts.compare("Revenue grew in FY24.", "Revenue grew in fiscal 2024."), [])
+        self.assertTrue(facts.compare("Revenue grew in FY24.", "Revenue grew in fiscal 2025."))
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"

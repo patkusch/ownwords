@@ -424,6 +424,7 @@ def extract(text: str) -> dict:
     if MAY_RE.search(work):
         facts["date"].add("may")
     work = re.sub(r"\bFY\s?(?=\d{4}\b)", lambda m: " " * len(m.group(0)), work)   # FY2024 is the year 2024, not a name
+    work = re.sub(r"\bFY(\s?)(\d{2})\b", r"\g<1>20\2", work)   # FY24 is the year 2024
     # Q3, "the third quarter" and "the 3rd quarter" are one fact: quarter 3
     def quarter(match: re.Match) -> str:
         n = match.group(1) or match.group(2) or str(QUARTER_WORDS[match.group(3).lower()])
