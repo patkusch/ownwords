@@ -476,6 +476,12 @@ def extract(text: str) -> dict:
 def compare(before: str, after: str) -> list[dict]:
     """List every fact that was lost or added between two versions."""
     a, b = extract(before), extract(after)
+    # https://example.org/a written as example.org/a is the same link with the start left off.
+    for one, other_text, text_one in ((a["link"], after, before), (b["link"], before, after)):
+        for link in list(one):
+            bare = link.split("://", 1)[-1]
+            if "://" in link and not bare.lower().startswith("www.") and re.search(rf"(?<![\w./]){re.escape(bare)}(?![\w/])", other_text, re.I):
+                one.discard(link)
     # www.example.com is the same link with https:// or http:// put in front of it, or taken off.
     # http:// changed to https:// is still a changed link.
     for one, other in ((a["link"], b["link"]), (b["link"], a["link"])):
