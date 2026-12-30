@@ -17,6 +17,12 @@ def kinds(before, after):
 
 
 class Facts(unittest.TestCase):
+    def test_featuring_is_not_a_name(self):
+        from ownwords import facts
+        before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"
+        self.assertNotIn("Featuring", facts.extract(before)["name"])
+        self.assertIn("Nadia", facts.extract(before)["name"])
+
     def test_numbers_normalise(self):
         got = facts.extract("It cost $1,200, up 3.50% on 3 million users and twelve sites.")["number"]
         self.assertEqual(got, {"1200$", "3.5%", "3000000", "12"})
@@ -462,6 +468,15 @@ class Facts(unittest.TestCase):
 
 
 class Claims(unittest.TestCase):
+    def test_isnt_just_is_a_figure_of_speech(self):
+        from ownwords import claims
+        before = "But the real story isn’t just about the numbers. Staff sleep better."
+        after = "Staff sleep better."
+        self.assertFalse([f for f in claims.compare(before, after) if f["kind"] == "negation-changed"])
+        # A real "isn't" still counts.
+        self.assertTrue([f for f in claims.compare("The trial isn't over.", "The trial is over.")
+                         if f["kind"] == "negation-changed"])
+
     def test_same_text_is_clean(self):
         text = "It may help some people, but about 40 did not respond."
         self.assertEqual(claims.compare(text, text), [])

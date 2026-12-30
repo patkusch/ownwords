@@ -261,7 +261,8 @@ after before during over under about against between through all any both each e
 more most many much some such no not only own same other another new please thank thanks
 dear hi hello yes ok okay get let see note also however therefore meanwhile then now today
 tomorrow yesterday is are was were be been has have had do does did will would can could
-should may might must first second third next last finally overall once one two three""".split())
+should may might must first second third next last finally overall once one two three
+featuring starring introducing presenting including""".split())   # words that lead into a name
 
 BOLD_RE = re.compile(r"\*\*[^*\n]+\*\*|__[^_\n]+__")
 HASHTAG_RE = re.compile(r"#\w+")
