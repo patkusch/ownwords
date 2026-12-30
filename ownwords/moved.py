@@ -128,7 +128,8 @@ def _name_like(text: str) -> set:
     """Names, plus capitalised words that open a sentence and are never written small."""
     found = facts.extract(text)
     openers = {m.group(1) for m in re.finditer(r"(?:^|[.!?]\s+|\n)([A-Z][a-z]{2,})\b", text)}
-    return {n for n in found["name"] if len(n) > 2} | {
+    titles = {"Mr", "Ms", "Dr", "St", "Jr", "Sr", "Mt", "Mx"}   # "Bo" is a name; "Dr" is not one on its own
+    return {n for n in found["name"] if len(n) > 1 and n not in titles} | {
         w for w in openers if w.lower() not in found["_lower"] and w.lower() not in facts.FUNCTION_WORDS
         and w.lower() not in SMALL and w.lower() not in facts.MONTHS}
 

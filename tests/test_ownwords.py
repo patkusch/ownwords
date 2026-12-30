@@ -1236,6 +1236,11 @@ class CommandLine(unittest.TestCase):
 
 
 class Moved(unittest.TestCase):
+    def test_a_two_letter_name_swap(self):
+        from ownwords import moved
+        self.assertEqual(moved.names_swapped("Ana thanked Bo.", "Bo thanked Ana."), ["Ana and Bo"])
+        self.assertEqual(moved.names_swapped("Dr Osei thanked Bo.", "Dr Osei thanked Bo warmly."), [])
+
     """Facts that are still on the page but no longer in the right place."""
 
     def test_a_date_that_lost_its_year_is_pointed_at(self):
