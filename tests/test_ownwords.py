@@ -55,6 +55,12 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.compare("He met O’Brien.", "He met O'Brien."), [])
         self.assertTrue(facts.compare("He met O’Brien.", "He met O'Neill."))
 
+    def test_5p_is_pence_and_5_bucks_is_dollars(self):
+        self.assertEqual(facts.compare("Each costs 5p.", "Each costs 5 pence."), [])
+        self.assertEqual(facts.compare("It cost 5 bucks.", "It cost $5."), [])
+        self.assertEqual(facts.compare("Doors open at 5pm.", "Doors open at 5 pm."), [])
+        self.assertTrue(facts.compare("Each costs 5p.", "Each costs 6 pence."))
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"

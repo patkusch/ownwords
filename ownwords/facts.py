@@ -161,6 +161,9 @@ def _numbers(text: str) -> tuple[set, bool]:
     words = "|".join(sorted([w for w in NUMBER_WORDS if w not in ("dozen", "twice", "thrice")] + list(UNITS), key=len, reverse=True))
     text = re.sub(rf"(?<![\d.,])(\d{{1,2}}|(?:{'|'.join(TENS)})[\s-](?:{'|'.join(UNITS)})|\b(?:{words}))\s?(cents?\b|¢|pence\b)",
                   lambda m: ("£" if m.group(2).lower() == "pence" else "$") + f"0.{small(m.group(1)):02d}", text, flags=re.I)
+    # "5p" is 5 pence (but "5pm" is a time); "5 bucks" is $5
+    text = re.sub(r"(?<![\d.,£$€])(\d{1,2})p\b(?![.'’]?\w)", lambda m: f"£0.{int(m.group(1)):02d}", text)
+    text = re.sub(r"(?<![\d.,£$€])(\d+(?:\.\d+)?)\s+bucks\b", r"$\1", text, flags=re.I)
     # "two and a half" is 2.5 and "two dozen" is 24, not a half and a 2, or 12 and a 2
     count = r"\b(\d{1,3}|" + "|".join(CLOCK_HOURS) + r")"
     as_int = lambda x: int(x) if x.isdigit() else CLOCK_HOURS.index(x.lower()) + 1
