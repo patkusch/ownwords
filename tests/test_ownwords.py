@@ -61,6 +61,12 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.compare("Doors open at 5pm.", "Doors open at 5 pm."), [])
         self.assertTrue(facts.compare("Each costs 5p.", "Each costs 6 pence."))
 
+    def test_roman_numerals_after_phase_or_war(self):
+        self.assertEqual(facts.compare("Phase II starts now.", "Phase 2 starts now."), [])
+        self.assertEqual(facts.compare("World War II ended.", "World War Two ended."), [])
+        self.assertTrue(facts.compare("Phase II starts now.", "Phase 3 starts now."))
+        self.assertIn("VIII", facts.extract("Henry VIII ruled.")["name"])
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"

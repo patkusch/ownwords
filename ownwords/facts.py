@@ -450,6 +450,12 @@ def extract(text: str) -> dict:
     work = re.sub(r"(?<![\w.])((?:[A-Z]\.){2,4})(?![\w])",
                   lambda m: m.group(1).replace(".", "").ljust(len(m.group(1))), work)
     work = work.replace("’", "'")   # O’Brien and O'Brien are one name
+    # "Phase II" and "World War II" are Phase 2 and World War 2. "Henry VIII" is left as a name.
+    roman = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10,
+             "XI": 11, "XII": 12}
+    work = re.sub(r"\b((?:Phase|Stage|Part|Chapter|Volume|Vol\.|Book|Act|Season|Series|Level|Grade|Type|Class"
+                  r"|Article|Title|War)\s+)(XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)\b(?!['’]\w)",
+                  lambda m: m.group(1) + str(roman[m.group(2)]), work)
     # "Acme Inc." and "Acme Limited" are Acme: the ending is not a second name
     work = re.sub(r"(?<=[A-Za-z])(\s+(?:Inc|Ltd|Limited|LLC|plc|PLC|Corp|GmbH)\b\.?)",
                   lambda m: " " * len(m.group(1)), work)
