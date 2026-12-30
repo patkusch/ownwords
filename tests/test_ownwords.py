@@ -17,6 +17,11 @@ def kinds(before, after):
 
 
 class Facts(unittest.TestCase):
+    def test_millions_and_billions_without_a_currency_sign(self):
+        self.assertEqual(facts.compare("Sales hit 2.5m units.", "Sales hit 2.5 million units."), [])
+        self.assertEqual(facts.compare("It has 3bn users.", "It has 3 billion users."), [])
+        self.assertTrue(facts.compare("The wall is 2.5m tall.", "The wall is 2.5 million tall."))
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"

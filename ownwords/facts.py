@@ -217,7 +217,11 @@ def _numbers(text: str) -> tuple[set, bool]:
             value = -value
         short = (match.group("short") or "").lower()
         # after a currency sign, or "1.5k" with a decimal (a 1.5k run is rare; a 5k run is not)
-        if short and (match.group("cur") or (short == "k" and "." in match.group("num") and not match.group("sp"))):
+        # "3bn people" and "2.5m users" are counts too; "2.5m tall" and "2m wide" stay metres.
+        count_next = re.match(r"\s+(?:people|(?!(?:metres|meters|miles|feet|yards|inches|steps)\b)[a-z]{3,}s)\b",
+                              text[match.end():match.end() + 30])
+        if short and (match.group("cur") or (short == "k" and "." in match.group("num") and not match.group("sp"))
+                      or short in ("bn", "tn") or (short == "m" and not match.group("sp") and count_next)):
             value *= {"k": 1000, "m": 10**6, "bn": 10**9, "tn": 10**12}[short]
         scale = (match.group("scale") or "").lower()
         if scale:
