@@ -6,6 +6,10 @@ What changed, newest first.
 
 - "On 01/02/2024" rewritten as "On 1/2/2024" was failed as a changed date. A leading zero in a slash date no longer makes it a different date.
 - "Up from 5 to 7" rewritten as "Up from five to seven" was pointed at as new wording. Numbers written as words (five, third, number) no longer count as new words: the fact check already compares them.
+- "The real story isn't just about the numbers", cut from a rewrite, failed as a lost "not". "Isn't just" is now a figure of speech, like "is not just" already was.
+- "Don't let the darkness hold you back!", cut from a rewrite, failed as a lost "not". That sales line no longer counts. A real "don't" still does.
+- "Featuring Nadia Halabi" was read as the name "Featuring", so rewording it failed. Featuring, starring, introducing, presenting and including are no longer read as names.
+- The bench now catches 12 of 26 removed sentences with no number or name, not 13. The one lost was only ever caught through the "isn't just" false alarm.
 ## [0.1.7](https://github.com/patkusch/ownwords/releases/tag/v0.1.7) (2026-12-29)
 
 Ten fixes: fewer false alarms from the chatbot-leftover sign, and the fact and claim checks read more ways of writing the same day, length and amount.

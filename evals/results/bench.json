@@ -82,14 +82,12 @@
     },
     {
       "plant": "A word turned into its opposite, such as rose to fell",
-      "tried": 25,
+      "tried": 26,
       "failed": 1,
-      "flagged_for_review": 21,
-      "missed": 3,
+      "flagged_for_review": 24,
+      "missed": 1,
       "missed_in": [
-        "wiki-printing-press.txt",
-        "wiki-tide.txt",
-        "09-abstract.txt"
+        "wiki-tide.txt"
       ]
     },
     {
@@ -132,8 +130,8 @@
     {
       "plant": "Two numbers swapped with each other",
       "tried": 30,
-      "failed": 11,
-      "flagged_for_review": 19,
+      "failed": 13,
+      "flagged_for_review": 17,
       "missed": 0,
       "missed_in": []
     },
@@ -162,9 +160,9 @@
     {
       "plant": "A sentence with no hard fact removed",
       "tried": 26,
-      "failed": 10,
+      "failed": 9,
       "flagged_for_review": 3,
-      "missed": 13,
+      "missed": 14,
       "missed_in": [
         "wiki-bread.txt",
         "wiki-canal.txt",
