@@ -251,6 +251,10 @@ def _numbers(text: str) -> tuple[set, bool]:
         return " " * len(match.group(0))
     text = re.sub(r"\bhalf an?\s+(hundred|thousand|million|billion|trillion)\b"
                   r"(?:\s(percent\b|per cent\b|dollars\b|euros\b|pounds\b))?", half_scale, text, flags=re.I)
+    def half_point(match: re.Match) -> str:   # "half a percent" is 0.5%
+        found.add("0.5%")
+        return " " * len(match.group(0))
+    text = re.sub(r"\bhalf\s+(?:a|one)\s+(?:percent|per\s+cent|percentage\s+point)\b", half_point, text, flags=re.I)
     def fraction(match: re.Match) -> str:
         count, part = (match.group(1) or "").lower(), match.group(2).lower()
         if not count and part != "half":
