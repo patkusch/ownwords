@@ -1441,6 +1441,11 @@ class Versions(unittest.TestCase):
 
 
 class Added(unittest.TestCase):
+    def test_dotted_short_form_does_not_end_a_sentence(self):
+        from ownwords import added
+        self.assertEqual(added.new_sentences("The NHS agreed.", "The N.H.S. agreed."), [])
+        self.assertEqual(check("The NHS agreed.", "The N.H.S. agreed.")["verdict"], "pass")
+
     def test_a_short_form_and_the_full_word_are_the_same_word(self):
         from ownwords import added
         before = "The office is shut on Tue, Thurs and Sat this month."

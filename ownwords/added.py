@@ -77,7 +77,8 @@ def _prose(text: str) -> str:
     """Leave out links, email addresses and quotations. The fact lock covers those."""
     for pattern in (facts.URL_RE, facts.EMAIL_RE, facts.QUOTE_RE, facts.CLOCK_WORDS_RE):
         text = pattern.sub(" ", text)
-    return text
+    # N.H.S. is NHS: its dots do not end a sentence
+    return re.sub(r"(?<![\w.])((?:[A-Z]\.){2,4})(?=\s+[a-z])", lambda m: m.group(1).replace(".", ""), text)
 
 
 def new_sentences(before: str, after: str, share: float = MOSTLY_NEW) -> list[str]:
