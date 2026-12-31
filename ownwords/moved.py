@@ -243,3 +243,38 @@ def conversions(before: str, after: str) -> list[tuple]:
                 break
     return out
 
+
+
+_SENTENCE_RE = re.compile(r"[^.!?\n]+[.!?]?")
+
+
+def _openers(text: str) -> dict:
+    """For each sentence of four words or more: the words after the first, and the first word."""
+    out: dict = {}
+    for sentence in _SENTENCE_RE.findall(text.replace("’", "'")):
+        words = re.findall(r"[A-Za-z][\w'-]*", sentence)
+        if len(words) >= 4:
+            out.setdefault(tuple(w.lower() for w in words[1:]), []).append(words[0])
+    return out
+
+
+def openers_changed(before: str, after: str) -> list[str]:
+    """A sentence that is the same but for its first word, where that word looks like a name.
+
+    "Acme paid the fine" to "Bolt paid the fine". A name that opens a sentence is not counted as
+    a name by the fact lock, because every sentence opens with a capital letter.
+    """
+    plain = before.replace("’", "'")
+    small_words = {w.lower() for w in re.findall(r"\b[a-z][\w'-]*", plain)}
+    every_word = {w.lower() for w in re.findall(r"[A-Za-z][\w'-]*", plain)}
+    common = facts.FUNCTION_WORDS | SMALL | set(facts.MONTHS) | set(facts.DAYS)
+    was, now = _openers(before), _openers(after)
+    out = []
+    for rest, firsts in now.items():
+        for old in was.get(rest, []):
+            for new in firsts:
+                if (old != new and old[0].isupper() and new[0].isupper() and old.lower() not in small_words
+                        and old.lower() not in common and new.lower() not in common
+                        and new.lower() not in every_word):
+                    out.append(f"{old} before, {new} after")
+    return out

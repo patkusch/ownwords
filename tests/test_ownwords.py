@@ -1281,6 +1281,13 @@ class CommandLine(unittest.TestCase):
 
 
 class Moved(unittest.TestCase):
+    def test_a_changed_name_at_the_start_of_a_sentence(self):
+        from ownwords import moved
+        self.assertEqual(moved.openers_changed("Acme paid the fine.", "Bolt paid the fine."), ["Acme before, Bolt after"])
+        self.assertIn("opener-changed", kinds("Acme paid the fine.", "Bolt paid the fine."))
+        self.assertEqual(moved.openers_changed("Let’s meet at noon today.", "Let's meet at noon today."), [])
+        self.assertEqual(moved.openers_changed("However the team paid the fine.", "Still the team paid the fine."), [])
+
     def test_a_two_letter_name_swap(self):
         from ownwords import moved
         self.assertEqual(moved.names_swapped("Ana thanked Bo.", "Bo thanked Ana."), ["Ana and Bo"])

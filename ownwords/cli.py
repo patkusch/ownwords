@@ -32,6 +32,7 @@ PLAIN = {
     "quote-lost": "A quotation was changed or removed", "quote-added": "A quotation appeared",
     "name-lost": "A name is missing", "name-added": "A name appeared",
     "initial-changed": "A person's initial changed",
+    "opener-changed": "The first word of a sentence changed. If it is a name, a fact changed",
     "doubt-removed": "A word of doubt was removed, so the claim is now stronger",
     "roughly-removed": "A word such as \"about\" or \"at least\" was removed, so a figure is now exact",
     "how-often-removed": "A word such as \"some\" or \"often\" was removed",
