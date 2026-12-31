@@ -2,7 +2,7 @@
 
 What changed, newest first.
 
-## Not yet released
+## [0.1.10](https://github.com/patkusch/ownwords/releases/tag/v0.1.10) (2026-12-31)
 
 Two new checks, and nine fair rewrites that no longer fail.
 
