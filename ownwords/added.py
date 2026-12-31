@@ -62,7 +62,7 @@ def _stem(word: str) -> str:
 # Numbers written as words ("five", "third", "number") are facts: the fact lock checks them, so they
 # are not new wording when the other text writes them in figures.
 NUMBER_TALK = set(facts.NUMBER_WORDS) | set(facts.UNITS) | set(facts.ORDINAL_UNITS) | set(facts.LONE_ORDINALS) \
-    | set(facts.TENS) | set(facts.DECADE_WORDS) | {_stem(w) for w in facts.DECADE_WORDS} | {"number", "numb"}
+    | set(facts.TENS) | set(facts.DECADE_WORDS) | {_stem(w) for w in facts.DECADE_WORDS} | set(facts.FRACTIONS) | {"number", "numb"}
 
 
 def _content(text: str) -> list[str]:
