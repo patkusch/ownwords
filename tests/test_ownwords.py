@@ -96,6 +96,10 @@ class Facts(unittest.TestCase):
         self.assertEqual(kinds("J. R. Smith wrote it.", "J. Smith wrote it."), set())
         self.assertEqual(kinds("J.R. Smith wrote it.", "J. R. Smith wrote it."), set())
 
+    def test_a_range_of_short_months(self):
+        self.assertEqual(facts.compare("It ran Jan-Mar 2025.", "It ran from January to March 2025."), [])
+        self.assertTrue(facts.compare("It ran Jan-Mar 2025.", "It ran from January to April 2025."))
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"

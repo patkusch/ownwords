@@ -445,6 +445,9 @@ def extract(text: str) -> dict:
             facts["date"].add(MONTHS[word.lower()])
     if MAY_RE.search(work):
         facts["date"].add("may")
+    # "Jan-Mar" is two months, not a name
+    month_word = "(?:" + "|".join(sorted([*MONTHS, "may"], key=len, reverse=True)) + r")\.?"
+    work = re.sub(rf"\b({month_word})([-–])(?={month_word}\b)", lambda m: m.group(1) + " ", work, flags=re.I)
     work = re.sub(r"\bFY\s?(?=\d{4}\b)", lambda m: " " * len(m.group(0)), work)   # FY2024 is the year 2024, not a name
     work = re.sub(r"\bFY(\s?)(\d{2})\b", r"\g<1>20\2", work)   # FY24 is the year 2024
     # Q3, "the third quarter" and "the 3rd quarter" are one fact: quarter 3
