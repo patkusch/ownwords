@@ -1411,6 +1411,17 @@ class Moved(unittest.TestCase):
 
 
 class Docs(unittest.TestCase):
+    def test_every_kind_of_finding_has_a_plain_label(self):
+        import re
+        from ownwords.cli import PLAIN
+        found = set()
+        for source in (ROOT / "ownwords").glob("*.py"):
+            found |= set(re.findall(r'"kind":\s*"([a-z-]+)"', source.read_text()))
+        found |= {f"{k}-{way}" for k in ("number", "date", "time", "link", "email", "citation", "quote")
+                  for way in ("lost", "added")}
+        self.assertGreater(len(found), 20)
+        self.assertEqual(sorted(k for k in found if k not in PLAIN), [])
+
     def test_every_link_between_pages_leads_somewhere(self):
         import re
         pages = [p for p in ROOT.rglob("*.md") if ".git" not in p.parts and "evals" not in p.parts]
