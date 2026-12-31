@@ -90,6 +90,12 @@ class Facts(unittest.TestCase):
         self.assertTrue(facts.compare("The meeting is at 10.30.", "The meeting is at 11:30."))
         self.assertIn("10.3", facts.extract("It rose to 10.30 points.")["number"])
 
+    def test_a_changed_initial(self):
+        self.assertIn("initial-changed", kinds("J. Smith wrote it.", "K. Smith wrote it."))
+        self.assertEqual(kinds("J. Smith wrote it.", "Smith wrote it."), set())
+        self.assertEqual(kinds("J. R. Smith wrote it.", "J. Smith wrote it."), set())
+        self.assertEqual(kinds("J.R. Smith wrote it.", "J. R. Smith wrote it."), set())
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"

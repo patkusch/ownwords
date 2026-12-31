@@ -461,7 +461,7 @@ def extract(text: str) -> dict:
         if match.group(1)[0].isupper():
             facts["date"].add(match.group(1).lower())
     # U.S., U.K. and E.U. are US, UK and EU: the dots are not ends of sentences
-    work = re.sub(r"(?<![\w.])((?:[A-Z]\.){2,4})(?![\w])",
+    work = re.sub(r"(?<![\w.])((?:[A-Z]\.){2,4})(?![\w])(?!\s+[A-Z][a-z])",   # "J.R. Smith" keeps its initials
                   lambda m: m.group(1).replace(".", "").ljust(len(m.group(1))), work)
     work = work.replace("’", "'")   # O’Brien and O'Brien are one name
     # "Phase II" and "World War II" are Phase 2 and World War 2. "Henry VIII" is left as a name.
@@ -575,4 +575,29 @@ def compare(before: str, after: str) -> list[dict]:
         findings.append({"level": "review", "kind": "unit-changed", "detail": detail})
     for detail in moved.speakers_changed(before, after):
         findings.append({"level": "review", "kind": "speaker-changed", "detail": detail})
+    for detail in initials_changed(before, after):
+        findings.append({"level": "fail", "kind": "initial-changed", "detail": detail})
     return findings
+
+
+INITIALS_RE = re.compile(r"\b((?:[A-Z]\.\s?){1,3})([A-Z][a-z'’-]{1,})")
+
+
+def initials_changed(before: str, after: str) -> list[str]:
+    """J. Smith written as K. Smith. Leaving the initial off, or one of two, is fine."""
+    def found(text: str) -> dict:
+        out: dict = {}
+        for match in INITIALS_RE.finditer(text):
+            out.setdefault(match.group(2), []).append((re.sub(r"[\s.]", "", match.group(1)), match.group(0).strip()))
+        return out
+    was, now = found(before), found(after)
+    out = []
+    for surname in sorted(set(was) & set(now)):
+        for letters, written in now[surname]:
+            # each letter kept must have stood in front of this surname in the original, in the same order
+            def kept_in(old: str) -> bool:
+                rest = iter(old)
+                return all(letter in rest for letter in letters)
+            if not any(kept_in(old) for old, _ in was[surname]):
+                out.append(f"{was[surname][0][1]} before, {written} after")
+    return out
