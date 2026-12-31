@@ -407,6 +407,20 @@ def _iso_in_words(match: re.Match) -> str:
     return f"{day} {MONTH_ABBR[month - 1]} {year}"
 
 
+def _slash_in_words(match: re.Match) -> str:
+    """31/12/2025 and 12/31/2025 can only be 31 December 2025. 5/3/2025 could be March or May, so it stays."""
+    first, second, year = (int(x) for x in match.group(0).split("/"))
+    if len(match.group(0).split("/")[2]) != 4:
+        return match.group(0)
+    if 12 < first <= 31 and 1 <= second <= 12:
+        day, month = first, second
+    elif 12 < second <= 31 and 1 <= first <= 12:
+        day, month = second, first
+    else:
+        return match.group(0)
+    return f"{day} {MONTH_ABBR[month - 1]} {year}"
+
+
 def extract(text: str) -> dict:
     """Pull every hard fact out of a text, grouped by kind."""
     facts = {k: set() for k in ("link", "email", "date", "time", "citation",
@@ -430,6 +444,7 @@ def extract(text: str) -> dict:
     work = re.sub(r"(?<![\w.,])(\d[\d,]*(?:\.\d+)?)\s?(USD|GBP|EUR)\b", lambda m: CODE_SIGNS[m.group(2)] + m.group(1), work)   # US$40 is $40: "US" here is not a name
     work = ISO_DATE_RE.sub(_iso_in_words, work)   # 2025-03-03 reads as 3 Mar 2025, so either form matches
     work = _mask(work, ISO_DATE_RE, facts["date"])     # what is left is not a real date
+    work = SLASH_DATE_RE.sub(_slash_in_words, work)
     work = _mask(work, SLASH_DATE_RE, facts["date"],
                  clean=lambda d: "/".join(str(int(x)) for x in d.split("/")))   # 01/02/2024 is 1/2/2024
     work = re.sub(r"\b24/7\b", "    ", work)  # an idiom, not two numbers

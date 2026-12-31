@@ -111,6 +111,12 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.compare("It is the 20th anniversary.", "It is the twentieth anniversary."), [])
         self.assertTrue(facts.compare("The 19th century saw it.", "The eighteenth century saw it."))
 
+    def test_a_slash_date_that_can_only_be_one_day(self):
+        self.assertEqual(facts.compare("Due 31/12/2025.", "Due 31 December 2025."), [])
+        self.assertEqual(facts.compare("Due 12/31/2025.", "Due December 31, 2025."), [])
+        self.assertTrue(facts.compare("Due 31/12/2025.", "Due 30 December 2025."))
+        self.assertTrue(facts.compare("Due 5/3/2025.", "Due 5 March 2025."))   # could be May
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"
