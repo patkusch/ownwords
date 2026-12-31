@@ -35,6 +35,8 @@ ISO_DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 SLASH_DATE_RE = re.compile(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b")
 TIME_RE = re.compile(r"\b\d{1,2}:\d{2}(?::\d{2})?(?:\s?[ap]\.?m\.?)?"
                      r"|\b\d{1,2}\.\d{2}\s?[ap]\.?m\.?(?![A-Za-z])"   # 3.30pm: a dot is a time only with am or pm
+                     # "at 10.30" and "until 17.45" are times too: a clock hour and minutes after "at", "until" or "by"
+                     r"|(?:(?<=\bat )|(?<=\buntil )|(?<=\btill )|(?<=\bby ))(?:[01]?\d|2[0-3])\.[0-5]\d\b(?![.,]?\d|\s?%)"
                      r"|\b\d{1,2}\s?[ap]\.?m\.?(?![A-Za-z])", re.I)
 BRACKET_CITE_RE = re.compile(r"\[\d+(?:\s*[,–—-]\s*\d+)*\]")
 AUTHOR_CITE_RE = re.compile(

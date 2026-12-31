@@ -84,6 +84,12 @@ class Facts(unittest.TestCase):
         self.assertTrue(facts.compare("Growth was 1.5%.", "Growth was half a percent."))
         self.assertEqual(check("It was 50 percent.", "It was half.")["verdict"], "pass")
 
+    def test_a_dot_time_after_at(self):
+        self.assertEqual(facts.compare("The meeting is at 10.30.", "The meeting is at 10:30."), [])
+        self.assertEqual(facts.compare("Open until 17.45 daily.", "Open until 5:45pm daily."), [])
+        self.assertTrue(facts.compare("The meeting is at 10.30.", "The meeting is at 11:30."))
+        self.assertIn("10.3", facts.extract("It rose to 10.30 points.")["number"])
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"
