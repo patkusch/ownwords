@@ -17,6 +17,8 @@
 | New sentence, new part | A sentence, or a part of one between commas, made mostly of words the original did not use. Reported for review. |
 | Reshaped date | A date that lost its day or year, while that day or year is still elsewhere in the text. Reported for review. |
 | Swapped numbers, swapped names | Two numbers, or two names, that have each taken the other's place. Reported for review. |
+| Changed initial | The letter in front of a surname changed, such as J. Smith written as K. Smith. Fails. Leaving the letter off is fine. |
+| Changed first word | A sentence that is the same except for its first word, where that word looks like a name. Reported for review. |
 | Out of place | Every fact is still in the rewrite, but one may now sit beside the wrong thing. The headline says so. |
 | Unit converted | The same amount written in another unit, such as 90 minutes as 1.5 hours. Reported for review, so a person checks the sum. |
 | Kept word | A word or phrase you told the tool to leave exactly as it is. If it goes missing, the rewrite fails. |
