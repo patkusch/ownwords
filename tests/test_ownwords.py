@@ -100,6 +100,12 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.compare("It ran Jan-Mar 2025.", "It ran from January to March 2025."), [])
         self.assertTrue(facts.compare("It ran Jan-Mar 2025.", "It ran from January to April 2025."))
 
+    def test_in_the_afternoon_and_morning(self):
+        self.assertEqual(facts.compare("Meet at 2 in the afternoon.", "Meet at 2pm."), [])
+        self.assertEqual(facts.compare("Meet at 9 in the morning.", "Meet at 9am."), [])
+        self.assertEqual(facts.compare("Meet at 7.30 in the evening.", "Meet at 19:30."), [])
+        self.assertTrue(facts.compare("Meet at 9 in the morning.", "Meet at 9pm."))
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"

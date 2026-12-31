@@ -433,6 +433,16 @@ def extract(text: str) -> dict:
     work = re.sub(r"\b24/7\b", "    ", work)  # an idiom, not two numbers
     work = re.sub(r"\b(\d{1,2})\s?o['’]clock\b", lambda m: f"{m.group(1)}:00" + " " * (len(m.group(0)) - len(m.group(1)) - 3), work, flags=re.I)   # 3 o'clock is 3:00
     work = re.sub(CLOCK_WORDS_RE, _clock_words, work)   # half past nine is 9:30, quarter to ten is 9:45
+    # "2 in the afternoon" is 2pm and "9 in the morning" is 9am ("at night" can be either side of midnight)
+    def part_of_day(match: re.Match) -> str:
+        hour, minutes, part = int(match.group(1)), match.group(2) or "00", match.group(3).lower()
+        if not 1 <= hour <= 12:
+            return match.group(0)
+        if part != "morning" and hour < 12:
+            hour += 12
+        facts["time"].add(f"{hour:02d}:{minutes}")
+        return " " * len(match.group(0))
+    work = re.sub(r"\b(\d{1,2})(?:[:.](\d{2}))?\s+in\s+the\s+(morning|afternoon|evening)\b", part_of_day, work, flags=re.I)
     work = _mask(work, TIME_RE, facts["time"], clean=_clock)
     for match in re.finditer(r"\b(noon|midday|midnight)\b", work, re.I):   # noon is 12:00, midnight 00:00
         facts["time"].add("00:00" if match.group(1).lower() == "midnight" else "12:00")
