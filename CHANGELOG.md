@@ -2,6 +2,23 @@
 
 What changed, newest first.
 
+## Not yet released
+
+Two new checks, and nine fair rewrites that no longer fail.
+
+- **New:** "J. Smith" written as "K. Smith" fails as a changed initial. Leaving the initial off, or one of two, is fine.
+- **New:** "Acme paid the fine" turned into "Bolt paid the fine" is pointed out. A name that opens a sentence was not counted before. Only a sentence that is the same apart from its first word is looked at, and on the 120 saved rewrites it raised no false alarm.
+- "The N.H.S. agreed" was pointed at as a new sentence, because its dots were read as full stops.
+- "Half a percent" now matches 0.5%.
+- "Half", "third" and "quarter" no longer count as new wording when the original gives the figure.
+- "At 10.30" and "until 17.45" now match 10:30 and 17:45. A dot is read as a time only after "at", "until", "till" or "by".
+- "J.R. Smith" against "J. R. Smith" failed as a lost name since 0.1.9. Initials in front of a name are no longer squeezed into one word.
+- "Jan-Mar" was read as a name. It is now two months.
+- "2 in the afternoon" now matches 2pm, and "9 in the morning" matches 9am.
+- "Nineteenth" now matches 19th, up to "thirtieth".
+- "31/12/2025" now matches "31 December 2025". A slash date is read this way only when one part is above 12, so "5/3/2025" still could be March or May.
+- A test now fails if a kind of finding has no plain-English label.
+
 ## [0.1.9](https://github.com/patkusch/ownwords/releases/tag/v0.1.9) (2026-12-30)
 
 Thirteen fixes. Each was a fair rewrite that failed, or a change that was missed.
