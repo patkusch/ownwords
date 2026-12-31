@@ -106,6 +106,11 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.compare("Meet at 7.30 in the evening.", "Meet at 19:30."), [])
         self.assertTrue(facts.compare("Meet at 9 in the morning.", "Meet at 9pm."))
 
+    def test_teen_ordinals_in_words(self):
+        self.assertEqual(facts.compare("The 19th century saw it.", "The nineteenth century saw it."), [])
+        self.assertEqual(facts.compare("It is the 20th anniversary.", "It is the twentieth anniversary."), [])
+        self.assertTrue(facts.compare("The 19th century saw it.", "The eighteenth century saw it."))
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"
