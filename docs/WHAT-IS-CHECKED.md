@@ -11,7 +11,7 @@ The lock compares the original with the rewrite. It reports each of these if it 
 - Email addresses
 - Citations
 - Quotations, word for word
-- Names
+- Names, and a person's initial: "J. Smith" written as "K. Smith" fails. Leaving the initial off is fine.
 
 ## Claims
 
