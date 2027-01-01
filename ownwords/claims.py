@@ -134,8 +134,12 @@ ABOVE = ["more than", "over", "at least", "above", "upwards of"]
 BELOW = ["less than", "fewer than", "under", "at most", "below", "up to"]   # "over 50" turned into "under 50"
 TRUE = ["true", "correct", "accurate"]
 FALSE = ["false", "incorrect", "inaccurate", "untrue"]   # "the claim is true" turned into "the claim is false"
+FOR = ["supported", "support", "supports", "backed", "backs", "favoured", "favored", "endorsed", "welcomed"]
+AGAINST = ["opposed", "oppose", "opposes", "resisted", "objected", "criticised", "criticized"]   # staff backed the plan, or fought it
+HIRED = ["hired", "hires", "hiring", "recruited", "recruits", "took on"]
+FIRED = ["fired", "fires", "dismissed", "sacked", "laid off", "lays off", "let go"]
 PAIRS = [(ABOVE, BELOW), (ALL, SOME), (MANY, FEW), (MUST, MAY), (UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER), (FASTER, SLOWER), (LARGER, SMALLER), (WON, LOST),
-         (APPROVED, REFUSED), (TRUE, FALSE)]
+         (APPROVED, REFUSED), (TRUE, FALSE), (FOR, AGAINST), (HIRED, FIRED)]
 
 
 NOT_JUST_BEFORE = re.compile(r"\b(?:not|never|no|n['’]t)\s+(?:\w+\s+)?$", re.I)
