@@ -157,7 +157,7 @@ All 16 documents together:
 | Skill with plain words | 12.2 | 12.6% | 1.3 | 0 |
 | Rewrite without the skill | 10.6 | 4.3% | 0.0 | 0 |
 
-A long word has nine letters or more. With the plain-words step, 13 of 16 rewrites passed the fact lock outright, and the other 3 were known false alarms. The rewrite without the skill is plainest of all, and it is also the one that changed a fact or claim in 14 of 16 drafts.
+A long word has nine letters or more. With the plain-words step, 13 of 16 rewrites passed the fact lock outright, and the other 3 were known false alarms. Those three false alarms were fixed in 0.1.8. Checked again on 2027-01-01, none of the 16 fails: 13 pass and 3 are points to look at. The rewrite without the skill is plainest of all, and it is also the one that changed a fact or claim in 14 of 16 drafts.
 
 The heavy-word list is this project's own. Fewer heavy words did not make the blind reader prefer the text, as the table above shows.
 
