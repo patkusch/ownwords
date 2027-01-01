@@ -1471,6 +1471,14 @@ class PageGuide(unittest.TestCase):
 
 
 class TrialReport(unittest.TestCase):
+    def test_trial_check_counts_every_saved_rewrite(self):
+        out = subprocess.run([sys.executable, str(ROOT / "scripts" / "trial_check.py")], capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0)
+        self.assertRegex(out.stdout, r"\nwith\s+\d+\s+\d+\s+0\n")   # no skill rewrite fails
+        listed = subprocess.run([sys.executable, str(ROOT / "scripts" / "trial_check.py"), "--list"],
+                                capture_output=True, text=True).stdout.splitlines()
+        self.assertGreaterEqual(len(listed), 100)
+
     def test_the_report_finds_the_repeat_runs(self):
         done = subprocess.run([sys.executable, str(ROOT / "scripts" / "trial_report.py")],
                               capture_output=True, text=True)
