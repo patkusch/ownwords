@@ -11,7 +11,8 @@ import re
 DOUBT = ["may", "might", "could", "possibly", "perhaps", "potentially", "likely",
          "unlikely", "probably", "appears", "appear", "appeared", "seems", "seem",
          "seemed", "suggests", "suggest", "suggested", "indicates", "indicate",
-         "indicated", "preliminary", "arguably", "reportedly", "allegedly"]
+         "indicated", "preliminary", "arguably", "reportedly", "allegedly",
+         "thought to", "believed to", "said to be"]   # "it is thought to work" is not "it works"
 ROUGHLY = ["approximately", "roughly", "nearly", "almost", "up to", "at least",
            "at most", "estimated", "an estimated", "more than", "less than",
            "fewer than", "over", "under", "about", "around",

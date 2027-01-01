@@ -568,6 +568,11 @@ class Facts(unittest.TestCase):
 
 
 class Claims(unittest.TestCase):
+    def test_thought_to_and_believed_to_are_doubt(self):
+        self.assertIn("doubt-removed", kinds("The drug is thought to work.", "The drug works."))
+        self.assertIn("doubt-removed", kinds("The site is believed to be Roman.", "The site is Roman."))
+        self.assertEqual(kinds("The drug is thought to work.", "Experts think the drug is thought to work."), set())
+
     def test_dont_let_it_hold_you_back_is_a_slogan(self):
         from ownwords import claims
         before = "Don’t let the darkness hold you back! The light gives 800 lumens."
