@@ -27,6 +27,12 @@ Every number, name and quotation is still there, but one may now say something d
 **I wrote 90 minutes as 1.5 hours. Why does it ask me to look?**
 The number changed, so it cannot be sure the amount did not. It checks the sum for time, metric length, weight and volume, and only asks you to look. If the sum is wrong, it fails.
 
+**I wrote 5/3/2025 as 5 March 2025. Why did it fail?**
+Because 5/3/2025 could also be 3 May. The checker does not guess which way round you meant. When one part is above 12, such as 31/12/2025, there is only one answer, and it matches 31 December 2025.
+
+**Why did "J. Smith" to "K. Smith" fail, when "Smith" on its own passes?**
+Leaving an initial off keeps the person the same. Changing it may name someone else.
+
 **It passed, but a sentence was added. How?**
 The check only compares words. A new sentence built from words the original already used is not noticed.
 
