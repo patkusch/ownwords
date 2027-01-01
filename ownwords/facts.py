@@ -487,6 +487,12 @@ def extract(text: str) -> dict:
         return " " * len(match.group(0))
     work = re.sub(r"\bQ([1-4])\b|\b([1-4])(?:st|nd|rd|th)\s+quarter\b|\b(first|second|third|fourth)\s+quarter\b",
                   quarter, work, flags=re.I)
+    # H1 2025 and "the first half of 2025" are one fact: half-year 1
+    def half_year(match: re.Match) -> str:
+        facts["date"].add("h" + (match.group(1) or ("1" if match.group(2).lower() == "first" else "2")))
+        return " " * len(match.group(0))
+    work = re.sub(r"\bH([12])\b(?=\s+(?:of\s+)?\d{4}\b)|\b(first|second)\s+half(?=\s+of\s+\d{4}\b)",
+                  half_year, work, flags=re.I)
     for match in SHORT_DAY_RE.finditer(work):
         facts["date"].add(SHORT_DAYS[match.group(1) or match.group(2)])
     work = SHORT_DAY_RE.sub(lambda m: " " * len(m.group(0)), work)   # so "Mon" is not also a name
