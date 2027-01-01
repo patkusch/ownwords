@@ -157,6 +157,8 @@ UPHELD = ["upheld", "upholds"]
 OVERTURNED = ["overturned", "overturns", "quashed", "struck down"]   # a court that kept a ruling, or threw it out
 INCLUDED = ["included", "includes"]
 EXCLUDED = ["excluded", "excludes"]   # who was in the study, or left out
+MAXIMUM = ["maximum", "max"]
+MINIMUM = ["minimum", "min"]   # the top fee, or the bottom one
 PAIRS = [(ABOVE, BELOW), (ALL, SOME), (MANY, FEW), (MUST, MAY), (UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER), (FASTER, SLOWER), (LARGER, SMALLER), (WON, LOST),
          (APPROVED, REFUSED), (TRUE, FALSE), (FOR, AGAINST), (HIRED, FIRED), (GENTLY, SHARPLY),
          (OPENED, CLOSED),
@@ -164,7 +166,8 @@ PAIRS = [(ABOVE, BELOW), (ALL, SOME), (MANY, FEW), (MUST, MAY), (UP, DOWN), (BET
          (POSITIVE, NEGATIVE),
          (MAJORITY, MINORITY),
          (UPHELD, OVERTURNED),
-         (INCLUDED, EXCLUDED)]
+         (INCLUDED, EXCLUDED),
+         (MAXIMUM, MINIMUM)]
 
 
 NOT_JUST_BEFORE = re.compile(r"\b(?:not|never|no|n['’]t)\s+(?:\w+\s+)?$", re.I)
