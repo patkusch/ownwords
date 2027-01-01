@@ -707,6 +707,10 @@ class Direction(unittest.TestCase):
         self.assertIn("direction-changed", kinds("The court upheld the ruling.", "The court overturned the ruling."))
         self.assertEqual(kinds("The court upheld the ruling.", "The court upheld the earlier ruling."), set())
 
+    def test_included_turned_into_excluded(self):
+        self.assertIn("direction-changed", kinds("The test included adults.", "The test excluded adults."))
+        self.assertEqual(kinds("The test included adults.", "The test included adults only."), set())
+
     def test_hired_turned_into_fired(self):
         self.assertIn("direction-changed", kinds("The firm hired 20 staff.", "The firm fired 20 staff."))
         self.assertIn("direction-changed", kinds("The firm recruited 20 staff.", "The firm laid off 20 staff."))
