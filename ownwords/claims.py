@@ -151,11 +151,14 @@ PROFIT = ["profit", "profits", "surplus"]
 LOSS = ["loss", "losses", "deficit"]   # a profit is not a loss
 POSITIVE = ["positive"]
 NEGATIVE = ["negative"]   # a positive result, or a negative one
+MAJORITY = ["majority"]
+MINORITY = ["minority"]   # most people, or a few
 PAIRS = [(ABOVE, BELOW), (ALL, SOME), (MANY, FEW), (MUST, MAY), (UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER), (FASTER, SLOWER), (LARGER, SMALLER), (WON, LOST),
          (APPROVED, REFUSED), (TRUE, FALSE), (FOR, AGAINST), (HIRED, FIRED), (GENTLY, SHARPLY),
          (OPENED, CLOSED),
          (PROFIT, LOSS),
-         (POSITIVE, NEGATIVE)]
+         (POSITIVE, NEGATIVE),
+         (MAJORITY, MINORITY)]
 
 
 NOT_JUST_BEFORE = re.compile(r"\b(?:not|never|no|n['’]t)\s+(?:\w+\s+)?$", re.I)
