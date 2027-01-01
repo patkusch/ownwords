@@ -149,10 +149,13 @@ OPENED = ["opened", "opens", "reopened", "launched"]
 CLOSED = ["closed", "closes", "shut", "shuts"]   # a shop that opened, or one that closed
 PROFIT = ["profit", "profits", "surplus"]
 LOSS = ["loss", "losses", "deficit"]   # a profit is not a loss
+POSITIVE = ["positive"]
+NEGATIVE = ["negative"]   # a positive result, or a negative one
 PAIRS = [(ABOVE, BELOW), (ALL, SOME), (MANY, FEW), (MUST, MAY), (UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER), (FASTER, SLOWER), (LARGER, SMALLER), (WON, LOST),
          (APPROVED, REFUSED), (TRUE, FALSE), (FOR, AGAINST), (HIRED, FIRED), (GENTLY, SHARPLY),
          (OPENED, CLOSED),
-         (PROFIT, LOSS)]
+         (PROFIT, LOSS),
+         (POSITIVE, NEGATIVE)]
 
 
 NOT_JUST_BEFORE = re.compile(r"\b(?:not|never|no|n['’]t)\s+(?:\w+\s+)?$", re.I)
