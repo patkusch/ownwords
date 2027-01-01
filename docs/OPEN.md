@@ -13,6 +13,10 @@ What is still open, so nobody has to guess.
 - **Some honest conversions still fail.** "90 minutes" to "1.5 hours" is now a point to look at. "3 months" to "90 days", or km to miles, still fails, because those do not convert exactly.
 - **A fact moved to the wrong subject in any other way.** The checker does not read for meaning.
 - **A reshaped date written in digits,** such as 03/03/2025. Only dates with the month as a word are looked at part by part.
+- **A slash date that could be two days.** "5/3/2025" could be 5 March or 3 May, so it is not matched with either in words. "31/12/2025" can only be one day, and is matched.
+- **The same amount of time in other words.** "24 hours" against "a day" fails as a lost number.
+- **Half-years.** "H1 2025" against "the first half of 2025" fails.
+- **A changed name at the start of a sentence** is seen only when the rest of the sentence is word for word the same.
 
 The [results page](RESULTS.md#what-it-does-not-catch) has the counts.
 
