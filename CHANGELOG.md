@@ -2,7 +2,9 @@
 
 What changed, newest first.
 
-## Not yet released
+## [0.1.11](https://github.com/patkusch/ownwords/releases/tag/v0.1.11) (2027-01-01)
+
+Claim checks catch more doubt words, limits and opposites, and a new script re-checks the saved trial rewrites.
 
 - "The drug is thought to work" turned into "The drug works" passed. "Thought to", "believed to" and "said to be" now count as words of doubt.
 - "As much as $5" turned into "$5" passed. "As much as", "as many as", "as high as" and their opposites now count like "up to".
