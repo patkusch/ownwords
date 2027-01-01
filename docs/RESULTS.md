@@ -77,6 +77,8 @@ Two assistants each rewrote the same 16 machine drafts. One was told only to mak
 
 On the 8 drafts kept aside as a held-out set, the count was 1 of 8 without the skill and 7 of 8 with it.
 
+Checked again on 2027-01-01 with the checker as of 0.1.10: with the skill, 14 of 16 pass and 2 are points to look at, and none fails. Without the skill, 14 of 16 still fail. The skill's earlier fails were false alarms that have since been fixed.
+
 Read these numbers with care.
 
 - **The with-skill arm was allowed to run the checker, so it is no surprise it passes the checker.** The useful number is the other column: a capable assistant, asked plainly to humanize, changed a fact or claim in 14 of 16 drafts. Checked by hand, these included "suggests a small benefit" becoming "that is a small effect", and a shortened quotation.
