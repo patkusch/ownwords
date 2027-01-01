@@ -715,6 +715,10 @@ class Direction(unittest.TestCase):
         self.assertIn("direction-changed", kinds("The maximum fee applies.", "The minimum fee applies."))
         self.assertEqual(kinds("The maximum fee applies.", "The maximum fee still applies."), set())
 
+    def test_strengthen_turned_into_weaken(self):
+        self.assertIn("direction-changed", kinds("The rules strengthen the law.", "The rules weaken the law."))
+        self.assertEqual(kinds("The rules strengthen the law.", "The rules strengthen the old law."), set())
+
     def test_hired_turned_into_fired(self):
         self.assertIn("direction-changed", kinds("The firm hired 20 staff.", "The firm fired 20 staff."))
         self.assertIn("direction-changed", kinds("The firm recruited 20 staff.", "The firm laid off 20 staff."))

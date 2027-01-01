@@ -159,6 +159,8 @@ INCLUDED = ["included", "includes"]
 EXCLUDED = ["excluded", "excludes"]   # who was in the study, or left out
 MAXIMUM = ["maximum", "max"]
 MINIMUM = ["minimum", "min"]   # the top fee, or the bottom one
+STRONGER = ["strengthen", "strengthens", "strengthened", "stronger"]
+WEAKER = ["weaken", "weakens", "weakened", "weaker"]   # rules that made a law stronger, or weaker
 PAIRS = [(ABOVE, BELOW), (ALL, SOME), (MANY, FEW), (MUST, MAY), (UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER), (FASTER, SLOWER), (LARGER, SMALLER), (WON, LOST),
          (APPROVED, REFUSED), (TRUE, FALSE), (FOR, AGAINST), (HIRED, FIRED), (GENTLY, SHARPLY),
          (OPENED, CLOSED),
@@ -167,7 +169,8 @@ PAIRS = [(ABOVE, BELOW), (ALL, SOME), (MANY, FEW), (MUST, MAY), (UP, DOWN), (BET
          (MAJORITY, MINORITY),
          (UPHELD, OVERTURNED),
          (INCLUDED, EXCLUDED),
-         (MAXIMUM, MINIMUM)]
+         (MAXIMUM, MINIMUM),
+         (STRONGER, WEAKER)]
 
 
 NOT_JUST_BEFORE = re.compile(r"\b(?:not|never|no|n['’]t)\s+(?:\w+\s+)?$", re.I)
