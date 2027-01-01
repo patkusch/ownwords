@@ -572,6 +572,11 @@ class Claims(unittest.TestCase):
         self.assertIn("roughly-removed", kinds("It cost as much as $5.", "It cost $5."))
         self.assertIn("roughly-removed", kinds("As many as 40 staff left.", "40 staff left."))
 
+    def test_one_of_the_largest_is_a_limit(self):
+        self.assertIn("limit-removed", kinds("Acme is one of the largest firms.", "Acme is the largest firm."))
+        self.assertIn("limit-removed", kinds("Acme was among the first to sign.", "Acme was the first to sign."))
+        self.assertEqual(kinds("One of the staff signed.", "A member of staff signed."), set())
+
     def test_thought_to_and_believed_to_are_doubt(self):
         self.assertIn("doubt-removed", kinds("The drug is thought to work.", "The drug works."))
         self.assertIn("doubt-removed", kinds("The site is believed to be Roman.", "The site is Roman."))

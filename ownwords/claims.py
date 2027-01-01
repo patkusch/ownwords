@@ -176,7 +176,9 @@ def turned_round(before: str, after: str) -> list[str]:
 
 # Words that narrow a claim: "only Ana came" and "staff sign unless exempt" say less than
 # "Ana came" and "staff sign". "Not only" is a figure of speech, so it is not counted.
-LIMIT_RE = re.compile(r"(?<!\bnot )(?<!\bif )\b(?:only|unless|except|excluding|apart from|solely)\b", re.I)
+LIMIT_RE = re.compile(r"(?<!\bnot )(?<!\bif )\b(?:only|unless|except|excluding|apart from|solely)\b"
+                      # "one of the largest" and "among the first" say less than "the largest" and "the first"
+                      r"|\b(?:one of the|among the)\s+(?:\w+est|first|last|best|worst|top|leading|biggest)\b", re.I)
 
 
 def _limits(text: str) -> int:
