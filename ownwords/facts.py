@@ -472,6 +472,9 @@ def extract(text: str) -> dict:
             facts["date"].add(MONTHS[word.lower()])
     if MAY_RE.search(work):
         facts["date"].add("may")
+    # "spring 2024" and "autumn 2024" are different dates; "fall 2024" is autumn
+    for match in re.finditer(r"\b(spring|summer|autumn|fall|winter)(?:\s+of)?\s+(?=(?:19|20)\d{2}\b)", work, re.I):
+        facts["date"].add({"fall": "autumn"}.get(match.group(1).lower(), match.group(1).lower()))
     # "Jan-Mar" is two months, not a name
     month_word = "(?:" + "|".join(sorted([*MONTHS, "may"], key=len, reverse=True)) + r")\.?"
     work = re.sub(rf"\b({month_word})([-–])(?={month_word}\b)", lambda m: m.group(1) + " ", work, flags=re.I)

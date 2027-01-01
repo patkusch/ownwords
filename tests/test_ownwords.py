@@ -117,6 +117,11 @@ class Facts(unittest.TestCase):
         self.assertTrue(facts.compare("Due 31/12/2025.", "Due 30 December 2025."))
         self.assertTrue(facts.compare("Due 5/3/2025.", "Due 5 March 2025."))   # could be May
 
+    def test_a_season_before_a_year(self):
+        self.assertTrue(facts.compare("It opened in spring 2024.", "It opened in autumn 2024."))
+        self.assertEqual(facts.compare("It opens in fall 2025.", "It opens in autumn 2025."), [])
+        self.assertEqual(facts.compare("It opened in the spring.", "It opened in the summer."), [])   # no year: not read
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"
