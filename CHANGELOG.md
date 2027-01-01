@@ -2,6 +2,12 @@
 
 What changed, newest first.
 
+## Not yet released
+
+- "H1 2025" against "the first half of 2025" failed as a lost date. H1 and H2 now match the first and second half of a year.
+- "Sales soared" turned into "Sales slumped" passed. Soared, surged, plunged, slumped, tumbled and similar words now count as a rise or a fall.
+- Eight more pairs of opposites are pointed out: opened and closed, profit and loss, positive and negative, majority and minority, upheld and overturned, included and excluded, maximum and minimum, strengthen and weaken.
+
 ## [0.1.11](https://github.com/patkusch/ownwords/releases/tag/v0.1.11) (2027-01-01)
 
 Claim checks catch more doubt words, limits and opposites, and a new script re-checks the saved trial rewrites.
