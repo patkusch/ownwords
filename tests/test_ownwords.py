@@ -660,6 +660,11 @@ class Claims(unittest.TestCase):
 
 
 class Direction(unittest.TestCase):
+    def test_true_turned_into_false(self):
+        self.assertIn("direction-changed", kinds("The claim is true.", "The claim is false."))
+        self.assertIn("direction-changed", kinds("The figure was correct.", "The figure was incorrect."))
+        self.assertEqual(kinds("The claim is true.", "The claim is correct."), set())
+
     def test_rose_turned_into_fell_is_pointed_at(self):
         result = check("Wait times rose by 15% after the change.", "After the change, wait times fell by 15%.")
         self.assertEqual(result["verdict"], "review")

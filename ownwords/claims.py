@@ -132,8 +132,10 @@ MANY = ["many", "most", "lots of", "a lot of"]
 FEW = ["few", "hardly any"]   # "few agree" turned into "many agree" says the opposite
 ABOVE = ["more than", "over", "at least", "above", "upwards of"]
 BELOW = ["less than", "fewer than", "under", "at most", "below", "up to"]   # "over 50" turned into "under 50"
+TRUE = ["true", "correct", "accurate"]
+FALSE = ["false", "incorrect", "inaccurate", "untrue"]   # "the claim is true" turned into "the claim is false"
 PAIRS = [(ABOVE, BELOW), (ALL, SOME), (MANY, FEW), (MUST, MAY), (UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER), (FASTER, SLOWER), (LARGER, SMALLER), (WON, LOST),
-         (APPROVED, REFUSED)]
+         (APPROVED, REFUSED), (TRUE, FALSE)]
 
 
 NOT_JUST_BEFORE = re.compile(r"\b(?:not|never|no|n['’]t)\s+(?:\w+\s+)?$", re.I)
