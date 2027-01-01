@@ -668,6 +668,10 @@ class Direction(unittest.TestCase):
         self.assertIn("direction-changed", kinds("The firm hired 20 staff.", "The firm fired 20 staff."))
         self.assertIn("direction-changed", kinds("The firm recruited 20 staff.", "The firm laid off 20 staff."))
 
+    def test_slightly_turned_into_sharply(self):
+        self.assertIn("direction-changed", kinds("Sales rose slightly last year.", "Sales rose sharply last year."))
+        self.assertEqual(kinds("Sales rose slightly last year.", "Sales rose a little last year."), set())
+
     def test_true_turned_into_false(self):
         self.assertIn("direction-changed", kinds("The claim is true.", "The claim is false."))
         self.assertIn("direction-changed", kinds("The figure was correct.", "The figure was incorrect."))

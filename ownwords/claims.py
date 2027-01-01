@@ -138,8 +138,10 @@ FOR = ["supported", "support", "supports", "backed", "backs", "favoured", "favor
 AGAINST = ["opposed", "oppose", "opposes", "resisted", "objected", "criticised", "criticized"]   # staff backed the plan, or fought it
 HIRED = ["hired", "hires", "hiring", "recruited", "recruits", "took on"]
 FIRED = ["fired", "fires", "dismissed", "sacked", "laid off", "lays off", "let go"]
+GENTLY = ["slightly", "marginally", "modestly", "a little", "somewhat"]
+SHARPLY = ["sharply", "dramatically", "substantially", "steeply", "markedly", "hugely"]   # "rose slightly" is not "rose sharply"
 PAIRS = [(ABOVE, BELOW), (ALL, SOME), (MANY, FEW), (MUST, MAY), (UP, DOWN), (BETTER, WORSE), (MORE, FEWER), (HIGHER, LOWER), (FASTER, SLOWER), (LARGER, SMALLER), (WON, LOST),
-         (APPROVED, REFUSED), (TRUE, FALSE), (FOR, AGAINST), (HIRED, FIRED)]
+         (APPROVED, REFUSED), (TRUE, FALSE), (FOR, AGAINST), (HIRED, FIRED), (GENTLY, SHARPLY)]
 
 
 NOT_JUST_BEFORE = re.compile(r"\b(?:not|never|no|n['’]t)\s+(?:\w+\s+)?$", re.I)
