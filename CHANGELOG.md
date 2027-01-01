@@ -2,6 +2,11 @@
 
 What changed, newest first.
 
+## Not yet released
+
+- `scripts/trial_check.py`, or `make trial`, checks every saved trial rewrite again and counts pass, review and fail for each set. A test fails if a rewrite made with the skill ever fails again.
+- The results page, open list, FAQ and security policy are brought up to date. With the checker as of 0.1.10, no saved rewrite made with the skill fails.
+
 ## [0.1.10](https://github.com/patkusch/ownwords/releases/tag/v0.1.10) (2026-12-31)
 
 Two new checks, and nine fair rewrites that no longer fail.
