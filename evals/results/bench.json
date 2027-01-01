@@ -161,14 +161,14 @@
       "plant": "A sentence with no hard fact removed",
       "tried": 26,
       "failed": 9,
-      "flagged_for_review": 3,
-      "missed": 14,
+      "flagged_for_review": 4,
+      "missed": 13,
       "missed_in": [
-        "wiki-bread.txt",
         "wiki-canal.txt",
         "wiki-compost.txt",
         "wiki-great-fire-of-london.txt",
-        "wiki-marie-curie.txt"
+        "wiki-marie-curie.txt",
+        "wiki-sourdough.txt"
       ]
     },
     {

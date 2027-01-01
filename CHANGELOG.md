@@ -4,6 +4,14 @@ What changed, newest first.
 
 ## Not yet released
 
+- "The drug is thought to work" turned into "The drug works" passed. "Thought to", "believed to" and "said to be" now count as words of doubt.
+- "As much as $5" turned into "$5" passed. "As much as", "as many as", "as high as" and their opposites now count like "up to".
+- "One of the largest firms" turned into "the largest firm" passed. "One of the" and "among the" before a word like "largest" or "first" now count as a limit.
+- Four more pairs of opposites are pointed out: true and false, supported and opposed, hired and fired, slightly and sharply.
+- "Spring 2024" turned into "autumn 2024" passed. A season before a year is now part of the date. "Fall" is autumn.
+- "In May", opening a sentence, was not read as the month, so moving it failed as a lost date.
+- "As many as 40" was counted as the how-often word "many".
+- The bench now catches 13 of 26 removed sentences with no number or name, up from 12.
 - `scripts/trial_check.py`, or `make trial`, checks every saved trial rewrite again and counts pass, review and fail for each set. A test fails if a rewrite made with the skill ever fails again.
 - The results page, open list, FAQ and security policy are brought up to date. With the checker as of 0.1.10, no saved rewrite made with the skill fails.
 
