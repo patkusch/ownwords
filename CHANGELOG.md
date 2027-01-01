@@ -2,7 +2,9 @@
 
 What changed, newest first.
 
-## Not yet released
+## [0.1.12](https://github.com/patkusch/ownwords/releases/tag/v0.1.12) (2027-01-01)
+
+Half-years like H1 2025 now match, and more words turned into their opposites are pointed out.
 
 - "H1 2025" against "the first half of 2025" failed as a lost date. H1 and H2 now match the first and second half of a year.
 - "Sales soared" turned into "Sales slumped" passed. Soared, surged, plunged, slumped, tumbled and similar words now count as a rise or a fall.
