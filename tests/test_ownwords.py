@@ -586,6 +586,10 @@ class Claims(unittest.TestCase):
         self.assertIn("limit-removed", kinds("Acme was among the first to sign.", "Acme was the first to sign."))
         self.assertEqual(kinds("One of the staff signed.", "A member of staff signed."), set())
 
+    def test_as_many_as_is_not_a_how_often_word(self):
+        self.assertEqual(kinds("As many as 40 staff left.", "Up to 40 staff left."), set())
+        self.assertIn("how-often-removed", kinds("Many staff left.", "Staff left."))
+
     def test_thought_to_and_believed_to_are_doubt(self):
         self.assertIn("doubt-removed", kinds("The drug is thought to work.", "The drug works."))
         self.assertIn("doubt-removed", kinds("The site is believed to be Roman.", "The site is Roman."))

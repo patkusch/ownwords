@@ -74,6 +74,9 @@ def _count(text: str, words: list[str]) -> dict:
         elif word == "most":
             # "The most significant" is a comparison, not a count.
             hits = len(re.findall(r"(?<!\bthe )\bmost\b", text, re.I))
+        elif word in ("many", "few"):
+            # "as many as 40" limits a figure; it is not a how-often word
+            hits = len(re.findall(rf"(?<!\bas )\b{word}\b(?!\s+as\b)", text, re.I))
         elif word == "all":
             hits = len(re.findall(r"\ball\b(?!\s+(?:right|in all))", text, re.I))
         else:
