@@ -16,7 +16,8 @@ DOUBT = ["may", "might", "could", "possibly", "perhaps", "potentially", "likely"
 ROUGHLY = ["approximately", "roughly", "nearly", "almost", "up to", "at least",
            "at most", "estimated", "an estimated", "more than", "less than",
            "fewer than", "over", "under", "about", "around",
-           "approx", "c.", "circa", "~", "or so", "some (before a number)"]
+           "approx", "c.", "circa", "~", "or so", "some (before a number)",
+           "as much as", "as many as", "as high as", "as little as", "as few as", "as low as"]
 OFTEN = ["some", "most", "many", "few", "several", "often", "usually",
          "sometimes", "generally", "typically", "tends to", "tend to", "largely",
          "mainly", "mostly", "partly", "in part", "rarely", "occasionally"]

@@ -568,6 +568,10 @@ class Facts(unittest.TestCase):
 
 
 class Claims(unittest.TestCase):
+    def test_as_much_as_is_a_limit_on_a_figure(self):
+        self.assertIn("roughly-removed", kinds("It cost as much as $5.", "It cost $5."))
+        self.assertIn("roughly-removed", kinds("As many as 40 staff left.", "40 staff left."))
+
     def test_thought_to_and_believed_to_are_doubt(self):
         self.assertIn("doubt-removed", kinds("The drug is thought to work.", "The drug works."))
         self.assertIn("doubt-removed", kinds("The site is believed to be Roman.", "The site is Roman."))
