@@ -78,7 +78,7 @@ ONE_SCALE_RE = re.compile(r"\b(?:one|a)\s+(hundred|thousand|million|billion|tril
                           r"(?:\s(percent\b|per cent\b|dollars\b|euros\b|pounds\b))?", re.I)
 MONTH_RE = re.compile(r"\b(" + "|".join(sorted(MONTHS, key=len, reverse=True)) + r")\b\.?", re.I)
 MAY_RE = re.compile(
-    r"(?:\b(?:in|of|on|since|during|until|by|last|next|early|late|mid)\s+May\b)"
+    r"(?:\b(?i:in|of|on|since|during|until|by|last|next|early|late|mid)\s+May\b)"   # "In May" opening a sentence too
     r"|(?:\bMay\s+\d)|(?:\d(?:st|nd|rd|th)?\s+May\b)"
 )
 DAY_RE = re.compile(r"\b(" + "|".join(DAYS) + r")\b", re.I)

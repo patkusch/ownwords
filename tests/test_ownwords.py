@@ -122,6 +122,10 @@ class Facts(unittest.TestCase):
         self.assertEqual(facts.compare("It opens in fall 2025.", "It opens in autumn 2025."), [])
         self.assertEqual(facts.compare("It opened in the spring.", "It opened in the summer."), [])   # no year: not read
 
+    def test_in_may_at_the_start_of_a_sentence(self):
+        self.assertIn("may", facts.extract("In May prices rose.")["date"])
+        self.assertNotIn("may", facts.extract("It may rise. In may be a typo.")["date"])
+
     def test_featuring_is_not_a_name(self):
         from ownwords import facts
         before = "* **Authors:** Featuring Nadia Halabi, Tom Reece & many more!"
